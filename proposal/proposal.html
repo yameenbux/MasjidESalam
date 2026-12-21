@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Masjid-e-Salaam App Proposal | MasjidOne</title>
+<style>
+  /* Brand tokens: swap these for the official MasjidOne colours */
+  :root {
+    --brand: #0F3B34;        /* MasjidOne primary (deep green) */
+    --brand-2: #1C5C50;      /* MasjidOne secondary */
+    --gold: #B08F45;         /* Masjid-e-Salaam gold, taken from their logo */
+    --gold-soft: #F6F0E2;
+    --ink: #1E2423;
+    --muted: #5D6866;
+    --line: #E3E6E4;
+    --bg-soft: #F5F7F6;
+  }
+  @page { size: A4; margin: 18mm 18mm 22mm 18mm; }
+  @page :first { margin-top: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Inter", Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.55; margin: 0; }
+  h1, h2, h3 { font-family: "Inter Display", "Inter", sans-serif; margin: 0; }
+  h2 { font-size: 17pt; font-weight: 700; color: var(--brand); margin: 0 0 4mm; display: flex; align-items: center; gap: 3mm; }
+  h2::before { content: ""; width: 5mm; height: 1.2mm; background: var(--gold); border-radius: 1mm; }
+  h3 { font-size: 11.5pt; font-weight: 700; color: var(--brand); margin-bottom: 2mm; }
+  p { margin: 0 0 3mm; }
+  .lead { font-size: 11.5pt; color: var(--ink); }
+  .muted { color: var(--muted); }
+  section { margin-bottom: 9mm; break-inside: avoid; }
+  .page-break { break-before: page; }
+  .ph { background: #FFF1B8; padding: 0 1mm; border-radius: 1mm; }
+
+  /* Cover */
+  .cover-band { background: var(--brand); color: #fff; margin: 0 -18mm; padding: 14mm 18mm 12mm; position: relative; }
+  .cover-band::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5mm; background: var(--gold); }
+  .wordmark { font-family: "Inter Display", sans-serif; font-weight: 800; font-size: 15pt; letter-spacing: -0.2pt; }
+  .wordmark span { color: var(--gold); }
+  .cover-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16mm; }
+  .doc-tag { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 1.5pt; opacity: .8; }
+  .cover-title { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; }
+  .cover-title h1 { font-size: 30pt; line-height: 1.1; font-weight: 700; letter-spacing: -0.5pt; }
+  .cover-title h1 small { display: block; font-size: 12pt; font-weight: 500; opacity: .85; margin-top: 3mm; letter-spacing: 0; }
+  .client-logo { background: #fff; border-radius: 3mm; padding: 3mm; width: 34mm; height: 34mm; flex: none; }
+  .client-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+  .meta { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm; margin: 9mm 0 9mm; }
+  .meta div { border-left: 0.8mm solid var(--gold); padding-left: 3mm; }
+  .meta .label { font-size: 8pt; text-transform: uppercase; letter-spacing: 1pt; color: var(--muted); margin-bottom: 1mm; }
+  .meta .value { font-weight: 600; font-size: 10pt; line-height: 1.4; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 6mm 0 2mm; }
+  .stat { background: var(--bg-soft); border-radius: 3mm; padding: 4mm 5mm; }
+  .stat .k { font-size: 8pt; text-transform: uppercase; letter-spacing: 1pt; color: var(--muted); }
+  .stat .v { font-family: "Inter Display", sans-serif; font-size: 18pt; font-weight: 700; color: var(--brand); line-height: 1.2; }
+  .stat .s { font-size: 8.5pt; color: var(--muted); }
+
+  /* Packages */
+  .packages { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 4mm; }
+  .pkg { border: 0.3mm solid var(--line); border-radius: 3mm; padding: 6mm; position: relative; display: flex; flex-direction: column; }
+  .pkg.featured { border: 0.6mm solid var(--gold); }
+  .pkg .badge { position: absolute; top: -3mm; right: 5mm; background: var(--gold); color: #fff; font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 1pt; padding: 1mm 3mm; border-radius: 5mm; }
+  .pkg h3 { font-size: 14pt; margin-bottom: 1mm; }
+  .pkg .desc { color: var(--muted); font-size: 9.5pt; margin-bottom: 4mm; min-height: 9mm; }
+  .price { background: var(--brand); color: #fff; border-radius: 2mm; padding: 4mm 5mm; margin-bottom: 4mm; }
+  .price .label { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 1pt; opacity: .85; }
+  .price .amount { font-family: "Inter Display", sans-serif; font-size: 24pt; font-weight: 700; line-height: 1.1; }
+  .price .amount small { font-size: 10pt; font-weight: 500; opacity: .85; }
+  .price .monthly { font-size: 10pt; margin-top: 1mm; }
+  .price .monthly b { color: #E9D6A8; }
+  .was { font-size: 8.5pt; color: var(--muted); margin: -2mm 0 4mm; }
+  .was s { color: var(--muted); }
+  ul.check { list-style: none; padding: 0; margin: 0; }
+  ul.check li { padding: 1.3mm 0 1.3mm 6.5mm; position: relative; border-bottom: 0.2mm solid var(--line); font-size: 9.8pt; }
+  ul.check li:last-child { border-bottom: 0; }
+  ul.check li::before { content: ""; position: absolute; left: 0; top: 2.6mm; width: 3.4mm; height: 3.4mm; border-radius: 50%; background: var(--brand-2); }
+  ul.check li::after { content: ""; position: absolute; left: 1.15mm; top: 3.3mm; width: 0.9mm; height: 1.6mm; border: solid #fff; border-width: 0 0.4mm 0.4mm 0; transform: rotate(45deg); }
+  ul.check li.no { color: #A3ABA9; }
+  ul.check li.no::before { background: #E3E6E4; }
+  ul.check li.no::after { border: 0; content: "\2013"; color: #9AA3A1; top: 1.1mm; left: 1mm; width: auto; height: auto; transform: none; font-size: 9pt; }
+  .note { background: var(--gold-soft); border-radius: 2mm; padding: 3.5mm 5mm; font-size: 9.5pt; margin-top: 5mm; }
+
+  /* Care plan */
+  .two-col { display: grid; grid-template-columns: 1.3fr 1fr; gap: 5mm; }
+  .box { background: var(--bg-soft); border-radius: 3mm; padding: 5mm; }
+  ul.cross li::before { background: #C9CFCD; }
+
+  /* Timeline */
+  .timeline { position: relative; margin: 2mm 0 0; padding-left: 8mm; }
+  .timeline::before { content: ""; position: absolute; left: 2.2mm; top: 2mm; bottom: 2mm; width: 0.5mm; background: var(--line); }
+  .step { position: relative; display: grid; grid-template-columns: 28mm 1fr auto; gap: 4mm; align-items: baseline; padding: 2.2mm 0; border-bottom: 0.2mm solid var(--line); }
+  .step:last-child { border-bottom: 0; }
+  .step::before { content: ""; position: absolute; left: -7.6mm; top: 3.4mm; width: 3.4mm; height: 3.4mm; border-radius: 50%; background: #fff; border: 0.6mm solid var(--brand-2); }
+  .step.mosque::before { border-color: var(--gold); background: var(--gold); }
+  .step.live::before { background: var(--brand); border-color: var(--brand); width: 4.4mm; height: 4.4mm; left: -8.1mm; top: 2.9mm; }
+  .step .date { font-weight: 700; color: var(--brand); }
+  .step.live .what { font-weight: 700; }
+  .tag { font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8pt; padding: 0.6mm 2.2mm; border-radius: 5mm; white-space: nowrap; }
+  .tag.m { background: var(--gold-soft); color: #8A6D2B; }
+  .tag.y { background: #E4EFEC; color: var(--brand-2); }
+  .legend { font-size: 9pt; color: var(--muted); margin-bottom: 3mm; }
+
+  .needs { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .need { border: 0.3mm solid var(--line); border-radius: 3mm; padding: 4mm 5mm; }
+  .need h3 { font-size: 10.5pt; margin-bottom: 1mm; }
+  .need p { font-size: 9.5pt; color: var(--muted); margin: 0; }
+  .need .cost { color: var(--ink); font-weight: 600; }
+
+  /* Terms */
+  dl.terms { margin: 0; display: grid; grid-template-columns: 38mm 1fr; gap: 0; }
+  dl.terms dt { font-weight: 700; color: var(--brand); padding: 3mm 0; border-top: 0.2mm solid var(--line); }
+  dl.terms dd { margin: 0; padding: 3mm 0; border-top: 0.2mm solid var(--line); font-size: 10pt; }
+
+  /* Acceptance */
+  .accept { border: 0.6mm solid var(--brand); border-radius: 3mm; padding: 6mm; }
+  .choice { display: flex; gap: 8mm; margin: 2mm 0 6mm; }
+  .choice label { display: flex; gap: 2.5mm; align-items: center; font-weight: 600; }
+  .choice .tick { width: 4.5mm; height: 4.5mm; border: 0.4mm solid var(--brand); border-radius: 1mm; }
+  .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm 10mm; }
+  .sign div { border-bottom: 0.3mm solid var(--ink); padding-top: 8mm; font-size: 8.5pt; color: var(--muted); }
+  .sign div span { position: relative; top: 5mm; }
+  .supplier { margin-top: 10mm; font-size: 9pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<div class="cover-band">
+  <div class="cover-top">
+    <div class="wordmark">Masjid<span>One</span></div>
+    <div class="doc-tag">Proposal &middot; 21 December 2026</div>
+  </div>
+  <div class="cover-title">
+    <h1>A mobile app for<br>Masjid-e-Salaam
+      <small>Branded iPhone and Android app, live before Ramadan 2027</small></h1>
+    <div class="client-logo"><img src="mes-logo.png" alt="Masjid-e-Salaam logo"></div>
+  </div>
+</div>
+
+<div class="meta">
+  <div><div class="label">Prepared for</div><div class="value">The Committee<br>Masjid-e-Salaam, Bolton</div></div>
+  <div><div class="label">Prepared by</div><div class="value">Yaameen Bux<br>MasjidOne (YSB Ventures Ltd)</div></div>
+  <div><div class="label">Contact</div><div class="value"><span class="ph">[phone]</span><br><span class="ph">[email]</span></div></div>
+</div>
+
+<section>
+  <h2>Overview</h2>
+  <p class="lead">Masjid-e-Salaam can have its own branded app on iPhone and Android, live before Ramadan 2027 (expected around 8 February 2027).</p>
+  <p>The app is built on the same proven platform as the Taiyabah app, which took three months to develop and is already used by its community. Because the platform already exists, Masjid-e-Salaam receives a finished, tested product at a community rate, well below the cost of building from scratch. The discount is offered as sadaqah. <strong>The community rate is the price the mosque pays.</strong></p>
+  <div class="stats">
+    <div class="stat"><div class="k">Live by</div><div class="v">4 Feb 2027</div><div class="s">Before Ramadan, if the mosque's dates are met</div></div>
+    <div class="stat"><div class="k">One-off fee from</div><div class="v">&pound;1,250</div><div class="s">Community rate, Essential package</div></div>
+    <div class="stat"><div class="k">Care plan from</div><div class="v">&pound;25/mo</div><div class="s">Updates, hosting and support</div></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="page-break">
+  <h2>Packages</h2>
+  <p>Choose one package. Both include Masjid-e-Salaam branding, publishing on the Apple App Store and Google Play, and the first month of the care plan free.</p>
+  <div class="packages">
+    <div class="pkg">
+      <h3>Essential</h3>
+      <div class="desc">Everything the community uses every day.</div>
+      <div class="price">
+        <div class="label">Community rate &middot; you pay</div>
+        <div class="amount">&pound;1,250 <small>one-off</small></div>
+        <div class="monthly">+ <b>&pound;25/month</b> care plan</div>
+      </div>
+      <div class="was">Standard price <s>&pound;4,000+</s></div>
+      <ul class="check">
+        <li>Prayer times and Jama'ah times</li>
+        <li>Push notifications and announcements</li>
+        <li>Events</li>
+        <li>Donations</li>
+        <li class="no">Hall bookings</li>
+        <li class="no">Nikaah requests</li>
+      </ul>
+    </div>
+    <div class="pkg featured">
+      <div class="badge">Full platform</div>
+      <h3>Complete</h3>
+      <div class="desc">Everything in Essential, plus bookings and requests run through the app.</div>
+      <div class="price">
+        <div class="label">Community rate &middot; you pay</div>
+        <div class="amount">&pound;1,950 <small>one-off</small></div>
+        <div class="monthly">+ <b>&pound;35/month</b> care plan</div>
+      </div>
+      <div class="was">Standard price <s>&pound;5,500+</s></div>
+      <ul class="check">
+        <li>Prayer times and Jama'ah times</li>
+        <li>Push notifications and announcements</li>
+        <li>Events</li>
+        <li>Donations</li>
+        <li>Hall bookings</li>
+        <li>Nikaah requests</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><strong>Add later:</strong> hall bookings or nikaah requests can be added to Essential at any time for &pound;400 per module, plus &pound;5/month on the care plan. Anything not listed, such as a Madrasah portal, is quoted in writing before work starts.</div>
+</section>
+
+<section>
+  <h2>Care plan</h2>
+  <p>The care plan keeps the app working, up to date and supported. Billed monthly, 12-month minimum term.</p>
+  <div class="two-col">
+    <div class="box">
+      <h3>Included</h3>
+      <ul class="check">
+        <li>Yearly prayer timetable and Ramadan timetable loaded</li>
+        <li>Updates for new iPhone and Android versions</li>
+        <li>Hosting and push notification services</li>
+        <li>Small text, image and content changes</li>
+        <li>Fault reports answered within 48 hours</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Quoted separately</h3>
+      <ul class="check cross">
+        <li class="no">New features or redesigns</li>
+        <li class="no">Same-day urgent changes</li>
+      </ul>
+      <p class="muted" style="font-size:9pt;margin-top:4mm">If the care plan is cancelled, the mosque receives its app's code and all accounts, and support ends.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 3 ============ -->
+<section class="page-break">
+  <h2>Timeline to Ramadan</h2>
+  <p>The app can be live by <strong>4 February 2027</strong> if the mosque meets its dates below. If any of those slip, launch moves back by the same amount and cannot be guaranteed before Ramadan.</p>
+  <div class="timeline">
+    <div class="step mosque"><div class="date">3 January</div><div class="what">Proposal accepted and 50% deposit paid</div><span class="tag m">Mosque</span></div>
+    <div class="step mosque"><div class="date">5 January</div><div class="what">Apple and Google developer accounts applied for</div><span class="tag m">Mosque</span></div>
+    <div class="step mosque"><div class="date">10 January</div><div class="what">Logo, colours, contact details and 2027 timetable sent</div><span class="tag m">Mosque</span></div>
+    <div class="step"><div class="date">25 January</div><div class="what">Test version shared with the committee</div><span class="tag y">MasjidOne</span></div>
+    <div class="step mosque"><div class="date">28 January</div><div class="what">Final feedback returned</div><span class="tag m">Mosque</span></div>
+    <div class="step"><div class="date">29 January</div><div class="what">App submitted to Apple and Google for review</div><span class="tag y">MasjidOne</span></div>
+    <div class="step live"><div class="date">4 February</div><div class="what">App live in both stores</div><span class="tag y">Launch</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>What we need from the mosque</h2>
+  <div class="needs">
+    <div class="need"><h3>Apple developer account</h3><p>Registered as an organisation. <span class="cost">About &pound;79/year.</span> Apple needs a free D-U-N-S number first, which can take one to two weeks, so please start immediately.</p></div>
+    <div class="need"><h3>Google Play developer account</h3><p>In the mosque's name. <span class="cost">About &pound;20, one-off.</span></p></div>
+    <div class="need"><h3>A named contact</h3><p>One committee member who can approve content and reply within two days.</p></div>
+    <div class="need"><h3>Content</h3><p>High-resolution logo, brand colours, address, contact details, Jama'ah times and the prayer timetable.</p></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 4 ============ -->
+<section class="page-break">
+  <h2>Terms</h2>
+  <dl class="terms">
+    <dt>Payment</dt><dd>50% of the one-off fee on acceptance, 50% when the app goes live. The care plan starts in the second month after launch.</dd>
+    <dt>Accounts and ownership</dt><dd>App store accounts are held in the mosque's name and paid for by the mosque. The app's name, logo and content belong to Masjid-e-Salaam. The underlying platform remains the property of YSB Ventures Ltd and is licensed to the mosque while the care plan runs; if the care plan ends, the mosque receives a copy of its app's code.</dd>
+    <dt>Donations</dt><dd>All donations go directly into the mosque's own payment account (for example Stripe), set up in the mosque's name. MasjidOne never handles donation money. Gift Aid and charity registration are the mosque's responsibility.</dd>
+    <dt>Changes to scope</dt><dd>Requests outside the chosen package are quoted in writing before any work starts.</dd>
+    <dt>Validity</dt><dd>This proposal is valid until 3 January 2027, as the Ramadan timeline depends on starting by then.</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Acceptance</h2>
+  <div class="accept">
+    <h3>Package chosen</h3>
+    <div class="choice">
+      <label><span class="tick"></span> Essential: &pound;1,250 + &pound;25/month</label>
+      <label><span class="tick"></span> Complete: &pound;1,950 + &pound;35/month</label>
+    </div>
+    <h3>Signed on behalf of Masjid-e-Salaam</h3>
+    <div class="sign">
+      <div><span>Name</span></div>
+      <div><span>Role</span></div>
+      <div><span>Signature</span></div>
+      <div><span>Date</span></div>
+    </div>
+    <div class="supplier"><strong style="color:var(--brand)">Supplier:</strong> MasjidOne (YSB Ventures Ltd), Yaameen Bux</div>
+  </div>
+</section>
+
+</body>
+</html>
