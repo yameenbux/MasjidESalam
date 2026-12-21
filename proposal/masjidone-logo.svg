@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" fill="none" stroke="#B89F5B" stroke-linecap="square">
+  <!-- MasjidOne mark: dome with finial between two minarets (redrawn from brand assets) -->
+  <rect x="2.2" y="10.5" width="3.6" height="2" fill="#B89F5B" stroke="none"/>
+  <rect x="3" y="12" width="2" height="25" fill="#B89F5B" stroke="none"/>
+  <rect x="54.2" y="10.5" width="3.6" height="2" fill="#B89F5B" stroke="none"/>
+  <rect x="55" y="12" width="2" height="25" fill="#B89F5B" stroke="none"/>
+  <line x1="30" y1="1" x2="30" y2="9" stroke-width="1.6"/>
+  <rect x="28.6" y="9.2" width="2.8" height="2.2" fill="#B89F5B" stroke="none"/>
+  <path d="M18 27 A12 12 0 0 1 42 27" stroke-width="1.8"/>
+  <line x1="16" y1="27.5" x2="44" y2="27.5" stroke-width="1.8"/>
+  <path d="M17 37 V30 H43 V37" stroke-width="1.8"/>
+</svg>
