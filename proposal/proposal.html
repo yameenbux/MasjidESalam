@@ -49,15 +49,19 @@
   .need p { font-size: 9.4pt; }
 
   /* Collab cover */
-  .cover .collab { position: absolute; left: 20mm; right: 20mm; top: 50mm; z-index: 1; display: grid; grid-template-columns: 1fr 24mm 1fr; align-items: end; height: 62mm; }
+  .cover .collab { position: absolute; left: 20mm; right: 20mm; top: 50mm; z-index: 1; display: grid; grid-template-columns: 1fr 16mm 1fr; align-items: end; height: 62mm; }
   .cover .collab .side { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 62mm; }
-  .cover .collab .mo img { width: 46mm; margin-bottom: 7mm; }
+  .cover .collab .mo img { width: 76mm; margin-bottom: 1mm; }
   .cover .collab .mo .nm { font-family: "Inter Display", sans-serif; font-weight: 700; font-size: 22pt; letter-spacing: .4pt; color: var(--cream); line-height: 1; margin-bottom: 1.5mm; }
   .cover .collab .mo .nm b { color: var(--gold); font-weight: 700; }
   .cover .collab .mes img { height: 62mm; }
   .cover .collab .x { font-family: "Inter Display", sans-serif; font-weight: 300; font-size: 46pt; color: var(--gold); text-align: center; align-self: center; }
   .cover .hero { top: 148mm; }
   .cover h1 { font-size: 42pt; }
+
+  .mo-logo { display: block; }
+  .mo-logo.sm { height: 8mm; }
+  .mo-logo.lg { height: 13mm; }
 </style>
 </head>
 <body>
@@ -70,8 +74,7 @@
   </div>
   <div class="collab">
     <div class="side mo">
-      <img src="masjidone-logo.svg" alt="">
-      <div class="nm">MASJID<b>ONE</b></div>
+      <img src="masjidone-logo-dark.png" alt="MasjidOne">
     </div>
     <div class="x">&times;</div>
     <div class="side mes">
@@ -92,7 +95,7 @@
 
 <!-- 2. AT A GLANCE -->
 <div class="page">
-  <div class="run-head"><div class="lockup sm"><img src="masjidone-logo.svg" alt=""><div class="wm">MASJID<b>ONE</b></div></div><div class="t">Masjid-e-Salaam &middot; Proposal</div></div>
+  <div class="run-head"><img class="mo-logo sm" src="masjidone-logo-light.png" alt="MasjidOne"><div class="t">Masjid-e-Salaam &middot; Proposal</div></div>
 
   <div class="sec-head"><div class="sec-num">01</div><h2>At a glance</h2></div>
   <div class="indent">
@@ -123,7 +126,7 @@
 
 <!-- 3. WHAT WE MAKE -->
 <div class="page">
-  <div class="run-head"><div class="lockup sm"><img src="masjidone-logo.svg" alt=""><div class="wm">MASJID<b>ONE</b></div></div><div class="t">Masjid-e-Salaam &middot; Proposal</div></div>
+  <div class="run-head"><img class="mo-logo sm" src="masjidone-logo-light.png" alt="MasjidOne"><div class="t">Masjid-e-Salaam &middot; Proposal</div></div>
 
   <div class="sec-head"><div class="sec-num">02</div><h2>What we will make</h2></div>
   <div class="indent">
@@ -173,7 +176,7 @@
 
 <!-- 4. LATER -->
 <div class="page">
-  <div class="run-head"><div class="lockup sm"><img src="masjidone-logo.svg" alt=""><div class="wm">MASJID<b>ONE</b></div></div><div class="t">Masjid-e-Salaam &middot; Proposal</div></div>
+  <div class="run-head"><img class="mo-logo sm" src="masjidone-logo-light.png" alt="MasjidOne"><div class="t">Masjid-e-Salaam &middot; Proposal</div></div>
 
   <div class="sec-head"><div class="sec-num">03</div><h2>Later, when you are ready</h2></div>
   <div class="indent">
@@ -227,7 +230,7 @@
 
 <!-- 5. TIMELINE + WHAT WE NEED -->
 <div class="page">
-  <div class="run-head"><div class="lockup sm"><img src="masjidone-logo.svg" alt=""><div class="wm">MASJID<b>ONE</b></div></div><div class="t">Masjid-e-Salaam &middot; Proposal</div></div>
+  <div class="run-head"><img class="mo-logo sm" src="masjidone-logo-light.png" alt="MasjidOne"><div class="t">Masjid-e-Salaam &middot; Proposal</div></div>
 
   <div class="sec-head"><div class="sec-num">04</div><h2>Ready before Ramadan</h2></div>
   <div class="indent">
@@ -260,7 +263,7 @@
 
 <!-- 6. TERMS -->
 <div class="page">
-  <div class="run-head"><div class="lockup sm"><img src="masjidone-logo.svg" alt=""><div class="wm">MASJID<b>ONE</b></div></div><div class="t">Masjid-e-Salaam &middot; Proposal</div></div>
+  <div class="run-head"><img class="mo-logo sm" src="masjidone-logo-light.png" alt="MasjidOne"><div class="t">Masjid-e-Salaam &middot; Proposal</div></div>
 
   <div class="sec-head"><div class="sec-num">06</div><h2>The agreement, in plain words</h2></div>
   <div class="indent">
@@ -281,7 +284,7 @@
 
 <!-- 7. SIGN -->
 <div class="page">
-  <div class="run-head"><div class="lockup sm"><img src="masjidone-logo.svg" alt=""><div class="wm">MASJID<b>ONE</b></div></div><div class="t">Masjid-e-Salaam &middot; Proposal</div></div>
+  <div class="run-head"><img class="mo-logo sm" src="masjidone-logo-light.png" alt="MasjidOne"><div class="t">Masjid-e-Salaam &middot; Proposal</div></div>
 
   <div class="sec-head"><div class="sec-num">07</div><h2>Saying yes</h2></div>
   <div class="indent">
@@ -302,7 +305,7 @@
 
   <div class="closing">
     <div>
-      <div class="lockup lg" style="margin-bottom:7mm"><img src="masjidone-logo.svg" alt=""><div class="wm">MASJID<b>ONE</b></div></div>
+      <img class="mo-logo lg" src="masjidone-logo-dark.png" alt="MasjidOne" style="margin-bottom:7mm">
       <div class="say">Built in Bolton, <span>for UK masjids.</span></div>
     </div>
     <div class="ct">

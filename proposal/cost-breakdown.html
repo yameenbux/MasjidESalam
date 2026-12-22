@@ -11,7 +11,7 @@
   .band::after { content: ""; position: absolute; left: 20mm; right: 20mm; bottom: 0; height: .5mm; background: var(--gold); }
   .band .top { display: flex; justify-content: space-between; align-items: center; }
   .band .top .doc { font-size: 7.5pt; letter-spacing: 2pt; text-transform: uppercase; color: var(--gold); }
-  .band h1 { font-family: "Inter Display", sans-serif; font-weight: 700; font-size: 28pt; letter-spacing: -.8pt; line-height: 1.05; margin-top: 11mm; }
+  .band h1 { font-family: "Inter Display", sans-serif; font-weight: 700; font-size: 28pt; letter-spacing: -.8pt; line-height: 1.05; margin-top: 6mm; }
   .band h1 span { color: var(--gold); }
   .band .sub { font-size: 9.8pt; color: rgba(244,235,219,.8); margin-top: 3mm; max-width: 150mm; }
   .first { margin-top: 48mm; }
@@ -51,6 +51,10 @@
   .sec-head h2 { font-size: 17pt; }
   .sec-num { font-size: 17pt; }
   .legal { position: absolute; left: 20mm; right: 20mm; bottom: 19.5mm; font-size: 6.8pt; color: var(--muted); }
+
+  .mo-logo { display: block; }
+  .mo-logo.sm { height: 8mm; }
+  .mo-logo.lg { height: 13mm; }
 </style>
 </head>
 <body>
@@ -59,7 +63,7 @@
 <div class="page">
   <div class="band">
     <div class="top">
-      <div class="lockup lg"><img src="masjidone-logo.svg" alt=""><div class="wm">MASJID<b>ONE</b></div></div>
+      <img class="mo-logo lg" src="masjidone-logo-dark.png" alt="MasjidOne">
       <div class="doc">Cost breakdown &nbsp;/&nbsp; 22 December 2026</div>
     </div>
     <h1>Where every pound goes<br><span>Masjid-e-Salaam</span></h1>
@@ -92,7 +96,7 @@
 
 <!-- PAGE 2 -->
 <div class="page">
-  <div class="run-head"><div class="lockup sm"><img src="masjidone-logo.svg" alt=""><div class="wm">MASJID<b>ONE</b></div></div><div class="t">Masjid-e-Salaam &middot; Cost breakdown</div></div>
+  <div class="run-head"><img class="mo-logo sm" src="masjidone-logo-light.png" alt="MasjidOne"><div class="t">Masjid-e-Salaam &middot; Cost breakdown</div></div>
   <div class="sec-head"><div class="sec-num">03</div><h2>The work, and what it costs</h2></div>
   <div class="indent">
     <table class="cost">
@@ -131,7 +135,7 @@
 
 <!-- PAGE 3 -->
 <div class="page">
-  <div class="run-head"><div class="lockup sm"><img src="masjidone-logo.svg" alt=""><div class="wm">MASJID<b>ONE</b></div></div><div class="t">Masjid-e-Salaam &middot; Cost breakdown</div></div>
+  <div class="run-head"><img class="mo-logo sm" src="masjidone-logo-light.png" alt="MasjidOne"><div class="t">Masjid-e-Salaam &middot; Cost breakdown</div></div>
   <div class="sec-head"><div class="sec-num">04</div><h2>Later: website and madrasah</h2></div>
   <div class="indent">
     <p class="body" style="margin-bottom:4mm">Only if the masjid decides to go ahead. These prices are held for 12 months.</p>
@@ -167,7 +171,7 @@
 
 <!-- PAGE 4 -->
 <div class="page">
-  <div class="run-head"><div class="lockup sm"><img src="masjidone-logo.svg" alt=""><div class="wm">MASJID<b>ONE</b></div></div><div class="t">Masjid-e-Salaam &middot; Cost breakdown</div></div>
+  <div class="run-head"><img class="mo-logo sm" src="masjidone-logo-light.png" alt="MasjidOne"><div class="t">Masjid-e-Salaam &middot; Cost breakdown</div></div>
   <div class="sec-head"><div class="sec-num">05</div><h2>What the monthly fee pays for</h2></div>
   <div class="indent">
     <table class="cost">
