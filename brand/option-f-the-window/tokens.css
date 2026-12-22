@@ -1,0 +1,13 @@
+/* Masjid-e-Salaam, option F: The Window */
+:root {
+  --brand: #0b5560;      /* Lagoon: masjid */
+  --madrasah: #43397e;   /* Indigo: madrasah */
+  --accent: #ddb062;     /* Sandstone: shapes only, never text on white */
+  --surface: #edf2f1;    /* Alabaster: backgrounds */
+  --ink: #06282d;        /* Deep teal: body text */
+  --on-brand: #ffffff;
+  --font-heading: "Marcellus", sans-serif;
+  --font-body: "Hanken Grotesk", sans-serif;
+}
+/* Madrasah pages: <body data-section="madrasah"> */
+[data-section="madrasah"] { --brand: #43397e; }
