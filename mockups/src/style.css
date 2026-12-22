@@ -96,3 +96,42 @@ body{font-family:"Hanken Grotesk",sans-serif;color:var(--ink);-webkit-font-smoot
 .android .nav .on{color:var(--brand)}.android .nav .on svg{background:#d3dbea}
 .home{position:absolute;z-index:7;left:50%;transform:translateX(-50%);background:var(--ink);border-radius:3px}
 .ios .home{width:140px;height:5px;bottom:8px}.android .home{width:112px;height:4px;bottom:9px}
+
+/* ---------- app icon presentation (?v=icon) ---------- */
+#stage.icon{gap:84px}
+.hero-icon{position:relative;width:400px;height:400px}
+.hero-icon:before{content:"";position:absolute;inset:50px 22px -34px;border-radius:90px;background:#0b1428;opacity:.5;filter:blur(34px)}
+.hero-icon img{position:relative;display:block;width:400px;border-radius:90px}
+.icon>.ios>.screen{background:#fff}
+.icon>.ios>.screen>.status{color:#000}
+.icon>.ios>.screen>.status svg{filter:invert(1)}
+.store{padding:62px 0 0;height:100%}
+.sbar{display:flex;justify-content:space-between;padding:0 16px;color:#0a66d8}
+.top{display:flex;gap:16px;padding:14px 20px 0}
+.top img{width:118px;height:118px;border-radius:26.5px;flex:none}
+.top>div{display:flex;flex-direction:column;align-items:flex-start}
+.top h1{font-size:22px;line-height:1.15;font-weight:650;letter-spacing:-.3px}
+.top p{font-size:15px;color:#666a73;margin-top:3px}
+.get{margin-top:auto;background:#0a66d8;color:#fff;font-weight:700;font-size:16px;padding:5px 22px;border-radius:20px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 20px 0;padding:12px 0;border-top:1px solid #e2e4e9;border-bottom:1px solid #e2e4e9;text-align:center;font-size:13px;color:#666a73}
+.facts div+div{border-left:1px solid #e2e4e9}
+.facts b{display:block;font-size:18px;color:#3d414b;font-weight:650}
+.shots{display:flex;gap:12px;padding:18px 20px 0}
+.shot{position:relative;flex:none;width:252px;height:530px;border-radius:22px;overflow:hidden;background:var(--brand);color:#fff;text-align:center}
+.shot>b{display:block;font:600 22px/1.2 var(--head);padding:22px 16px 0;text-wrap:balance}
+.mini{position:absolute;left:26px;top:92px;width:402px;height:874px;transform:scale(.4975);transform-origin:0 0;color:var(--ink);text-align:left}
+.mini .screen{inset:0;border-radius:52px;box-shadow:0 0 0 9px #050506,0 0 0 11px #77747b}
+.low{background:var(--accent);color:var(--ink)}
+.low .mini{top:auto;bottom:34px;transform-origin:0 100%}
+.low>b{position:absolute;inset:0 0 auto;z-index:2;height:92px;background:var(--accent)}
+.launch{position:absolute;inset:0;background:linear-gradient(165deg,#dfe7f3 0,#b9c7de 45%,#8fa3c4 100%);color:var(--ink);text-align:center}
+.icon>.android>.screen>.status{color:var(--ink)}
+.icon>.android>.screen>.status svg{filter:brightness(0)}
+.big{font:500 84px/1 "Hanken Grotesk";letter-spacing:-3px;padding-top:112px}
+.day{font-size:18px;margin-top:6px}
+.grid,.dock{position:absolute;left:14px;right:14px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:26px}
+.grid{bottom:176px}.dock{bottom:50px}
+.ap{font-size:13px;font-weight:550;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:7px}
+.ap i{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.ap .ours{background:var(--brand);overflow:hidden}
+.ap .ours img{width:56px} /* Android crops to a circle, so the mark sits inside its safe area */

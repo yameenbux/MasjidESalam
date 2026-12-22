@@ -44,5 +44,5 @@ const ios=`<div class="phone ios"><i class="key l" style="top:168px;height:32px"
 const android=`<div class="phone android"><i class="key r" style="top:236px;height:54px"></i><i class="key r" style="top:326px;height:112px"></i><div class="body"></div><div class="bezel"></div>
  <div class="screen"><div class="status"><span>${NOW}</span><span>${andIcons}</span></div><div class="punch"></div>${app(1)}</div><div class="glare"></div></div>`;
 const v=new URLSearchParams(location.search).get('v')||'both',st=document.getElementById('stage');
-st.innerHTML={ios,android,both:ios+android}[v];
-st.style.width=(v=='both'?1440:720)+'px';st.style.height='1120px';
+st.innerHTML={ios,android,both:ios+android}[v]||"";
+st.style.width=({both:1440,icon:1600}[v]||720)+'px';st.style.height='1120px';
