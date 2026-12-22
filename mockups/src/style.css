@@ -1,0 +1,93 @@
+@font-face{font-family:Marcellus;src:url(assets/marcellus-latin-400-normal.woff2)}
+@font-face{font-family:Amiri;src:url(assets/amiri-arabic-400-normal.woff2)}
+@font-face{font-family:Outfit;src:url(assets/outfit-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Figtree;src:url(assets/figtree-latin-wght-normal.woff2);font-weight:300 900}
+:root{--night:#0b0a12;--brick:#1c1a20;--stone:#e8e6ea;--card:#fff;--ink:#1c1a20;--mute:#6b6771;--gold:#f8bb19;--bronze:#8f5520}
+*{box-sizing:border-box;margin:0}
+body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:relative;display:flex;align-items:center;justify-content:center;gap:120px;overflow:hidden;
+ background:radial-gradient(90% 80% at 50% 38%,#f4f3f5 0,#dcd9df 55%,#bcb7c1 100%)}
+
+/* ---------- devices ---------- */
+.phone{position:relative;flex:none}
+.phone .body{position:absolute;inset:0}
+.phone .key{position:absolute;width:5px;border-radius:2px;background:linear-gradient(90deg,#4b484c,#8d898c 45%,#3a373b)}
+.phone .key.l{left:-3px}.phone .key.r{right:-3px;transform:scaleX(-1)}
+.phone .bezel{position:absolute;background:#050506}
+.screen{position:absolute;overflow:hidden;background:var(--stone)}
+.glare{position:absolute;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.07) 0,transparent 30%)}
+.ios{width:430px;height:902px}
+.ios .body{border-radius:69px;background:linear-gradient(90deg,#59565a 0,#b9b5b5 1.2%,#757175 2.4%,#5e5b5f 50%,#757175 97.6%,#b9b5b5 98.8%,#514e52 100%);
+ box-shadow:inset 0 0 0 1px #3a383b,inset 0 2px 2px #d8d4d3,inset 0 -2px 2px #2c2a2d,0 3px 6px rgba(28,24,34,.35),0 28px 40px -8px rgba(28,24,34,.38),0 80px 90px -20px rgba(28,24,34,.42)}
+.ios .bezel{inset:4px;border-radius:65px}
+.ios .screen{inset:14px;border-radius:55px}
+.ios .glare{inset:14px;border-radius:55px}
+.ios .band{position:absolute;background:#454246;width:4px;height:7px}
+.island{position:absolute;top:12px;left:50%;width:122px;height:36px;margin-left:-61px;border-radius:20px;background:#000;z-index:9}
+.island:after{content:"";position:absolute;right:11px;top:11px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#28335c 0,#10131f 45%,#07070a 75%)}
+.android{width:436px;height:939px}
+.android .body{border-radius:62px;background:linear-gradient(90deg,#26252a 0,#77747b 1.2%,#3b393f 2.6%,#302e34 50%,#3b393f 97.4%,#77747b 98.8%,#222126 100%);
+ box-shadow:inset 0 0 0 1px #1c1b1f,inset 0 2px 2px #96929a,0 3px 6px rgba(28,24,34,.35),0 28px 40px -8px rgba(28,24,34,.38),0 80px 90px -20px rgba(28,24,34,.42)}
+.android .bezel{inset:4px;border-radius:58px}
+.android .screen,.android .glare{inset:12px;border-radius:50px}
+.punch{position:absolute;top:15px;left:50%;width:25px;height:25px;margin-left:-12.5px;border-radius:50%;z-index:9;background:radial-gradient(circle at 45% 42%,#27315a 0,#0e1019 28%,#000 55%)}
+
+/* ---------- status bars ---------- */
+.status{position:absolute;inset:0 0 auto;z-index:8;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.ios .status{height:60px;padding:0 32px 0 50px;font-weight:650;font-size:17px}
+.android .status{height:54px;padding:0 28px;font-weight:550;font-size:15px}
+.status span{display:flex;gap:6px;align-items:center}
+
+/* ---------- app: hero ---------- */
+.hero{position:relative;background:var(--night);color:#fff;height:538px}
+.android .hero{height:556px}
+.photo{position:absolute;left:0;right:0;top:122px;height:260px;background:url(assets/new-masjid.jpg) 0 0/auto 100%;
+ -webkit-mask-image:linear-gradient(#0000 0,#000 30%,#000 74%,#0000 99%);mask-image:linear-gradient(#0000 0,#000 30%,#000 74%,#0000 99%)}
+.top{position:absolute;left:20px;right:20px;top:62px;display:flex;justify-content:space-between;align-items:flex-start}
+.logo{width:122px;display:block;filter:drop-shadow(0 1px 8px rgba(11,10,18,.8))}
+.bell{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(40,37,52,.62);border:1px solid rgba(255,255,255,.17);position:relative}
+.android .bell{border-radius:16px}
+.next{position:absolute;left:24px;right:24px;bottom:54px}
+.date{font-size:13.5px;color:#cfcbd6;font-weight:500;margin-bottom:9px}
+.name{display:flex;align-items:baseline;gap:11px;font:400 29px/1 Marcellus}
+.name i{font:400 25px/1 Amiri;color:var(--gold)}
+.row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:4px}
+.time{font:600 66px/1 Outfit;letter-spacing:-2.2px;font-variant-numeric:tabular-nums}
+.time small{font-size:25px;font-weight:500;letter-spacing:0;margin-left:7px}
+.when{text-align:right;font-size:14px;line-height:1.45;color:#cfcbd6;padding-bottom:7px}
+.when b{display:block;font:600 19px/1.25 Outfit;color:var(--gold)}
+
+/* ---------- app: today ---------- */
+.sheet{position:relative;margin:-42px 14px 0}
+.today{background:var(--card);border-radius:26px;padding:16px 8px 15px;box-shadow:0 10px 24px -10px rgba(28,26,32,.28)}
+.android .today{border-radius:28px}
+.cap{display:flex;justify-content:space-between;align-items:center;padding:0 12px;font-size:13.5px;color:var(--mute);font-weight:500}
+.cap b{font-size:17px;color:var(--ink);font-weight:700}
+.arc{display:block;width:100%;margin-top:0}
+.cols{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;margin-top:5px}
+.cols div{font-size:13px;color:var(--mute);font-weight:550}
+.cols em{display:block;font:500 15px/1.3 Outfit;color:var(--mute);margin-top:1px}
+.cols strong{display:block;font:650 18px/1.35 Outfit;color:var(--ink);letter-spacing:-.2px}
+.cols .on{color:var(--ink);font-weight:700}
+.cols .on strong{background:var(--gold);border-radius:12px;margin:0 7px}
+/* ---------- app: phase 5 ---------- */
+.phase{margin-top:10px;background:var(--brick);color:#fff;border-radius:24px;padding:14px 16px 15px 18px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+.phase h3{font:400 20px/1.2 Marcellus}
+.phase p{font-size:13.5px;color:#c9c5cf;line-height:1.4}
+.phase button{grid-row:1/3;grid-column:2;border:0;background:var(--gold);color:#1c1a20;font:700 15px Figtree;height:42px;padding:0 20px;border-radius:21px}
+.courses{grid-column:1/3;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:11px}
+.courses u{height:19px;border-radius:3px;text-decoration:none;font:600 12px/19px Outfit;text-align:center;background:linear-gradient(#c98340,#9d5f28)}
+.courses u:last-child{background:none;color:var(--gold);box-shadow:inset 0 0 0 1.3px var(--gold)}
+/* ---------- nav ---------- */
+.nav{position:absolute;display:flex;z-index:6;font-size:11px;font-weight:600;color:#55515b;text-align:center}
+.nav div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav svg{width:24px;height:24px}
+.ios .nav{left:20px;right:20px;bottom:22px;height:62px;border-radius:31px;padding:4px;background:rgba(250,249,251,.86);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 26px rgba(28,26,32,.2),inset 0 0 0 1px rgba(255,255,255,.85)}
+.ios .nav div{justify-content:center;border-radius:27px}
+.ios .nav .on{background:rgba(28,26,32,.09);color:var(--bronze)}
+.android .nav{left:0;right:0;bottom:0;height:98px;padding:11px 6px 0;background:#f7f5f9;font-size:12px}
+.android .nav svg{width:58px;height:32px;padding:4px 17px;border-radius:16px}
+.android .nav .on{color:var(--ink)}.android .nav .on svg{background:#fbdc88}
+.home{position:absolute;z-index:7;left:50%;transform:translateX(-50%);background:#1c1a20;border-radius:3px}
+.ios .home{width:140px;height:5px;bottom:8px}.android .home{width:112px;height:4px;bottom:9px}
+.android .photo{top:118px;height:280px}
