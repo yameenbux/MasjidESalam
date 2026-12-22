@@ -63,11 +63,10 @@ body{font-family:"Hanken Grotesk",sans-serif;color:var(--ink);-webkit-font-smoot
 .cap{display:flex;justify-content:space-between;align-items:baseline;color:var(--brand)}
 .cap b{font:600 23px/1.2 var(--head)}
 .today{background:#fff;border-radius:18px;margin-top:8px;padding-bottom:12px;overflow:hidden}
-.sky{display:block;width:100%}
-.cols{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;font-size:16px;font-weight:550;line-height:1.35;letter-spacing:-.45px;padding-top:8px}
+.cols svg{display:block;width:56px;height:84px;margin:0 auto 10px;overflow:visible}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;font-size:16px;font-weight:550;line-height:1.35;letter-spacing:-.2px;padding:16px 4px 0}
 .cols em{display:block;font-style:normal;font-weight:450;color:#4a5570}
-.cols strong{display:block;font-size:16.5px;font-weight:700;line-height:28px;margin:3px 4px 0;border-radius:8px;background:var(--surface);color:var(--brand);letter-spacing:-.3px}
-.cols .none strong{background:none;color:#98a2b8;font-weight:450}
+.cols strong{display:block;font-size:18px;font-weight:700;line-height:30px;margin:3px 4px 0;border-radius:8px;background:var(--surface);color:var(--brand);letter-spacing:-.3px}
 .cols .on{font-weight:750}
 .cols .on strong{background:var(--accent);color:var(--ink)}
 /* key, so nobody has to guess which time is which */
