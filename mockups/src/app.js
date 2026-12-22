@@ -34,7 +34,8 @@ const app=wide=>`<div class="hero">
  <div class="gate"><svg viewBox="-6 -8 338 290" fill="none" stroke-width="7" stroke-linejoin="round"><path d="${GATE}" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".16"/><path d="${GATE}" stroke="#cc9a3e" stroke-linecap="round" pathLength="100" stroke-dasharray="${(DONE*100).toFixed(1)} 200"/></svg>
  <div class="salam" lang="ar" dir="rtl">السَّلَامُ عَلَيْكُمْ</div><div class="name">Maghrib</div><div class="time">3:57<small>pm</small></div><p>Jama${Q}ah in <b>${LEFT} min</b></p></div></div>
  <div class="sheet"><div class="cap"><div><b>Tuesday 22 December</b><span>13 Rajab 1448 AH</span></div><div class="legend">Begins and <b>jama${Q}ah</b></div></div>
- <section class="today"><div class="cols">${DAY.map((p,i)=>`<div class="${i==NEXT?'on':''}">${ICON[i]}${p[0]}<em>${p[1]}</em><strong>${p[2]}</strong></div>`).join('')}</div><div class="rise">${SUNRISE}<b>Sunrise 8:25</b><span>Fajr ends</span></div></section>
+ <section class="today"><div class="cols">${DAY.map((p,i)=>`<div class="${i==NEXT?'on':''}">${ICON[i]}${p[0]}<em>${p[1]}</em><strong>${p[2]}</strong></div>`).join('')}</div></section>
+ <div class="rise">${SUNRISE}<b>Sunrise 8:25</b><span>Fajr ends</span></div>
  <section class="give"><svg viewBox="0 0 118 ${118*AR}"><defs><clipPath id="g${wide}"><path d="${frame(118)}"/></clipPath></defs><image href="assets/new-masjid.jpg" width="118" height="${118*AR}" preserveAspectRatio="xMidYMax slice" clip-path="url(#g${wide})"/></svg>
  <div><h3>Build our new masjid</h3><p>Phase 5 goal: £550,000</p><nav><button>£10</button><button>£20</button><button>£50</button><button class="other">Other</button></nav></div></section></div>${nav}<div class="home"></div>`;
 const ios=`<div class="phone ios"><i class="key l" style="top:168px;height:32px"></i><i class="key l" style="top:232px;height:62px"></i><i class="key l" style="top:308px;height:62px"></i><i class="key r" style="top:262px;height:100px"></i>
