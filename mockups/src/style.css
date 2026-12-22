@@ -42,10 +42,10 @@ body{font-family:"Hanken Grotesk",sans-serif;color:var(--ink);-webkit-font-smoot
 /* ---------- app: hero ---------- */
 .hero{position:relative;background:var(--brand);color:#fff;height:396px;text-align:center}
 .android .hero{height:420px}
-.logo{position:absolute;left:16px;top:55px;height:116px}
-.android .logo{top:50px;height:122px}
-.bell{position:absolute;right:20px;top:64px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.09)}
-.android .bell{border-radius:15px;top:58px}
+.logo{position:absolute;left:18px;top:58px;height:90px} /* arch is 61px: brand minimum for this logo is 60 */
+.android .logo{top:52px;height:92px}
+.bell{position:absolute;right:18px;top:70px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.09)}
+.android .bell{border-radius:15px;top:65px}
 .gate{position:absolute;left:50%;bottom:0;width:338px;height:280px;margin-left:-169px;padding-top:80px;overflow:hidden}
 .gate svg{position:absolute;left:0;top:0;width:338px;height:290px}
 .gate>div,.gate p{position:relative}
