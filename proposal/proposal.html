@@ -47,6 +47,21 @@
   .tl-row .w { font-size: 9.8pt; }
   .terms .row p { font-size: 9.6pt; }
   .need p { font-size: 9.4pt; }
+
+  /* Collab cover */
+  .cover .collab { position: absolute; left: 20mm; right: 20mm; top: 54mm; z-index: 1; display: grid; grid-template-columns: 1fr 22mm 1fr; align-items: start; }
+  .cover .collab .side { text-align: center; }
+  .cover .collab .disc { width: 44mm; height: 44mm; margin: 0 auto 5mm; border-radius: 50%; display: grid; place-items: center; }
+  .cover .collab .disc.mo { border: .35mm solid rgba(184,159,91,.6); background: rgba(184,159,91,.06); }
+  .cover .collab .disc.mo img { width: 26mm; }
+  .cover .collab .disc.mes { background: #fff; box-shadow: 0 0 0 1.6mm rgba(184,159,91,.35); }
+  .cover .collab .disc.mes img { width: 29mm; }
+  .cover .collab .nm { font-family: "Inter Display", sans-serif; font-weight: 700; font-size: 15pt; letter-spacing: .3pt; color: var(--cream); }
+  .cover .collab .nm b { color: var(--gold); font-weight: 700; }
+  .cover .collab .pl { font-size: 7pt; letter-spacing: 2pt; text-transform: uppercase; color: var(--gold); margin-top: 1.5mm; }
+  .cover .collab .x { font-family: "Inter Display", sans-serif; font-weight: 300; font-size: 50pt; color: var(--gold); text-align: center; line-height: 44mm; }
+  .cover .hero { top: 148mm; }
+  .cover h1 { font-size: 42pt; }
 </style>
 </head>
 <body>
@@ -54,21 +69,29 @@
 <!-- 1. COVER -->
 <div class="page cover">
   <div class="top">
-    <div class="lockup lg"><img src="masjidone-logo.svg" alt=""><div class="wm">MASJID<b>ONE</b></div></div>
+    <div class="doc">A collaboration</div>
     <div class="doc">Proposal &nbsp;/&nbsp; December 2026</div>
   </div>
+  <div class="collab">
+    <div class="side">
+      <div class="disc mo"><img src="masjidone-logo.svg" alt=""></div>
+      <div class="nm">MASJID<b>ONE</b></div>
+      <div class="pl">Mosque apps, UK</div>
+    </div>
+    <div class="x">&times;</div>
+    <div class="side">
+      <div class="disc mes"><img src="mes-logo.png" alt="Masjid-e-Salaam"></div>
+      <div class="nm">Masjid-e-Salaam</div>
+      <div class="pl">Bolton</div>
+    </div>
+  </div>
   <div class="hero">
-    <div class="eyebrow">Prepared for Masjid-e-Salaam, Bolton</div>
     <h1>Your masjid,<br>in every pocket<br><span>by Ramadan.</span></h1>
     <p class="sub">A new look for the masjid and madrasah, your own app, and launch videos, ready before Ramadan 2027. A website and a madrasah system can follow whenever you are ready.</p>
   </div>
-  <div class="client">
-    <div class="badge"><img src="mes-logo.png" alt="Masjid-e-Salaam"></div>
-    <div><div class="lbl">Prepared for</div><div class="nm">The Committee<br>Masjid-e-Salaam</div></div>
-  </div>
   <div class="facts">
     <div><div class="k">From</div><div class="v">Yaameen Bux<br>MasjidOne</div></div>
-    <div><div class="k">Date</div><div class="v">22 December 2026</div></div>
+    <div><div class="k">For</div><div class="v">The Committee<br>Masjid-e-Salaam</div></div>
     <div><div class="k">Please reply by</div><div class="v">3 January 2027</div></div>
     <div><div class="k">App ready</div><div class="v">4 February 2027</div></div>
   </div>
