@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Masjid-e-Salaam Proposal | MasjidOne</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  body { font-size: 10.2pt; }
+  .body { font-size: 10.2pt; max-width: 150mm; }
+  .lead { font-size: 14pt; }
+
+  /* Savings table */
+  table.save { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  table.save th { text-align: left; font-size: 7pt; letter-spacing: 1.4pt; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 0 0 2.2mm; border-bottom: .35mm solid var(--green); }
+  table.save td { padding: 2.8mm 0; border-bottom: .25mm solid var(--rule); vertical-align: top; }
+  table.save .n { text-align: right; padding-left: 4mm; white-space: nowrap; font-variant-numeric: tabular-nums; width: 26mm; }
+  table.save td.n { font-weight: 600; color: var(--green); }
+  table.save td.was { color: var(--muted); font-weight: 400; }
+  table.save td.sv { color: var(--gold-dk); }
+  table.save .d { display: block; color: var(--muted); font-size: 8.6pt; margin-top: .5mm; }
+  table.save tr.tot td { background: var(--green); color: var(--cream); font-weight: 700; padding: 3mm; border: 0; }
+  table.save tr.tot td.n { color: var(--cream); }
+  table.save tr.tot td.sv { color: var(--gold); }
+  table.save tr.tot td:first-child { border-radius: 1.5mm 0 0 1.5mm; }
+  table.save tr.tot td:last-child { border-radius: 0 1.5mm 1.5mm 0; }
+  .callout { margin-top: 8mm; background: var(--green); color: var(--cream); border-radius: 2.5mm; padding: 7mm 8mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+  .callout .k { font-size: 7pt; letter-spacing: 1.5pt; text-transform: uppercase; color: rgba(244,235,219,.7); }
+  .callout .v { font-family: "Inter Display", sans-serif; font-weight: 700; font-size: 24pt; letter-spacing: -.6pt; line-height: 1.15; }
+  .callout .v.g { color: var(--gold); }
+  .callout .s { font-size: 8.4pt; color: rgba(244,235,219,.75); }
+
+  /* What we make */
+  .make { display: grid; grid-template-columns: 1fr; gap: 0; border-top: .35mm solid var(--green); }
+  .make .it { display: grid; grid-template-columns: 34mm 1fr; gap: 6mm; padding: 5.5mm 0; border-bottom: .25mm solid var(--rule); }
+  .make .it h3 { font-size: 13pt; }
+  .make .it .t { font-size: 7pt; letter-spacing: 1.4pt; text-transform: uppercase; color: var(--gold-dk); font-weight: 600; margin-bottom: 1mm; }
+  .make .it p { font-size: 9.8pt; color: #2D3B37; margin-bottom: 2mm; }
+  .make ul.feat li { font-size: 9.4pt; padding: 1.4mm 0; }
+
+  /* Future */
+  .future { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .future .pkg { padding: 7mm 6mm 6mm; }
+  .future h3 { font-size: 15pt; margin: 1mm 0 2mm; }
+  .future p.desc { font-size: 9.4pt; min-height: 0; margin-bottom: 4mm; color: #2D3B37; }
+  .future .price { margin-top: 4mm; }
+  .future .price .amt { font-size: 24pt; }
+  .tl-row .w { font-size: 9.8pt; }
+  .terms .row p { font-size: 9.6pt; }
+  .need p { font-size: 9.4pt; }
+
+  /* Collab cover */
+  .cover .collab { position: absolute; left: 20mm; right: 20mm; top: 50mm; z-index: 1; display: grid; grid-template-columns: 1fr 16mm 1fr; align-items: end; height: 62mm; }
+  .cover .collab .side { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 62mm; }
+  .cover .collab .mo img { width: 76mm; margin-bottom: 1mm; }
+  .cover .collab .mo .nm { font-family: "Inter Display", sans-serif; font-weight: 700; font-size: 22pt; letter-spacing: .4pt; color: var(--cream); line-height: 1; margin-bottom: 1.5mm; }
+  .cover .collab .mo .nm b { color: var(--gold); font-weight: 700; }
+  .cover .collab .mes img { height: 62mm; }
+  .cover .collab .x { font-family: "Inter Display", sans-serif; font-weight: 300; font-size: 46pt; color: var(--gold); text-align: center; align-self: center; }
+  .cover .hero { top: 148mm; }
+  .cover h1 { font-size: 42pt; }
+
+  .mo-logo { display: block; }
+  .mo-logo.sm { height: 8mm; }
+  .mo-logo.lg { height: 13mm; }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<div class="page cover">
+  <div class="top">
+    <div class="doc">A collaboration</div>
+    <div class="doc">Proposal &nbsp;/&nbsp; December 2026</div>
+  </div>
+  <div class="collab">
+    <div class="side mo">
+      <img src="masjidone-logo-dark.png" alt="MasjidOne">
+    </div>
+    <div class="x">&times;</div>
+    <div class="side mes">
+      <img src="mes-logo-new.png" alt="Masjid-e-Salaam, Bolton">
+    </div>
+  </div>
+  <div class="hero">
+    <h1>Your masjid,<br>in every pocket<br><span>by Ramadan.</span></h1>
+    <p class="sub">A new look for the masjid and madrasah, your own app, and launch videos, ready before Ramadan 2027. A website and a madrasah system can follow whenever you are ready.</p>
+  </div>
+  <div class="facts">
+    <div><div class="k">From</div><div class="v">Yaameen Bux<br>MasjidOne</div></div>
+    <div><div class="k">For</div><div class="v">The Committee<br>Masjid-e-Salaam</div></div>
+    <div><div class="k">Please reply by</div><div class="v">3 January 2027</div></div>
+    <div><div class="k">App ready</div><div class="v">4 February 2027</div></div>
+  </div>
+</div>
+
+<!-- 2. AT A GLANCE -->
+<div class="page">
+  <div class="run-head"><img class="mo-logo sm" src="masjidone-logo-light.png" alt="MasjidOne"><div class="t">Masjid-e-Salaam &middot; Proposal</div></div>
+
+  <div class="sec-head"><div class="sec-num">01</div><h2>At a glance</h2></div>
+  <div class="indent">
+    <p class="lead">Three things for you now: <em>a new look for the masjid, your own app, and videos</em> to help people start using it. The new look is already designed and ready for you to see.</p>
+    <hr class="gold">
+    <p class="body" style="margin-bottom:7mm">Because the committee are friends, you pay half our normal prices, and you do not pay to use the MasjidOne system at all. That part is our sadaqah. The table shows the normal price, your price, and what you save.</p>
+
+    <table class="save">
+      <tr><th>What we make now</th><th class="n">Normal price</th><th class="n">Your price</th><th class="n">You save</th></tr>
+      <tr><td>New logo, colours and brand guide<span class="d">Already designed, ready for you to approve</span></td><td class="n was">&pound;1,500</td><td class="n">&pound;750</td><td class="n sv">&pound;750</td></tr>
+      <tr><td>Your own app<span class="d">iPhone and Android</span></td><td class="n was">&pound;4,000</td><td class="n">&pound;1,250</td><td class="n sv">&pound;2,750</td></tr>
+      <tr><td>Launch video and how-to videos</td><td class="n was">&pound;700</td><td class="n">&pound;350</td><td class="n sv">&pound;350</td></tr>
+      <tr class="tot"><td>Total, paid once</td><td class="n">&pound;6,200</td><td class="n">&pound;2,350</td><td class="n sv">&pound;3,850</td></tr>
+      <tr><td>Monthly fee to keep the app running<span class="d">Starts one month after the app is live</span></td><td class="n was">&pound;50</td><td class="n">&pound;25</td><td class="n sv">&pound;25</td></tr>
+    </table>
+
+    <div class="callout">
+      <div><div class="k">You pay once</div><div class="v">&pound;2,350</div><div class="s">New look, app and videos</div></div>
+      <div><div class="k">Then each month</div><div class="v">&pound;25</div><div class="s">To keep the app running</div></div>
+      <div><div class="k">You save</div><div class="v g">&pound;3,850</div><div class="s">Plus &pound;300 a year on the monthly fee</div></div>
+    </div>
+
+    <p class="small" style="font-size:8.4pt;color:var(--muted);margin-top:6mm">To be open with the whole masjid: the founder of MasjidOne knows members of the committee personally. That is the reason for these prices, and every cost is listed in the separate cost breakdown.</p>
+  </div>
+
+  <div class="run-foot"><span>MasjidOne, a trading name of YSB Ventures Ltd &middot; masjidone.co.uk</span><span class="pg">02</span></div>
+</div>
+
+<!-- 3. WHAT WE MAKE -->
+<div class="page">
+  <div class="run-head"><img class="mo-logo sm" src="masjidone-logo-light.png" alt="MasjidOne"><div class="t">Masjid-e-Salaam &middot; Proposal</div></div>
+
+  <div class="sec-head"><div class="sec-num">02</div><h2>What we will make</h2></div>
+  <div class="indent">
+    <div class="make">
+      <div class="it">
+        <div><div class="t">Ready now</div><h3>New look</h3></div>
+        <div>
+          <p>Already designed. A preview copy of the 16-page brand guide comes with this proposal.</p>
+          <ul class="feat">
+            <li><i></i>One logo with two versions: navy for the masjid, terracotta for the madrasah</li>
+            <li><i></i>Five colours, two typefaces and a doorway pattern</li>
+            <li><i></i>Letterhead, email signature, and designs for signs, certificates and social media</li>
+            <li><i></i>All the files, ready for printers, sign makers and the app</li>
+            <li><i></i>One round of changes after you review it</li>
+          </ul>
+        </div>
+      </div>
+      <div class="it">
+        <div><div class="t">Then</div><h3>Your app</h3></div>
+        <div>
+          <p>Your own Masjid-e-Salaam app on iPhone and Android, which people download free from the App Store and Google Play.</p>
+          <ul class="feat">
+            <li><i></i>Prayer and Jama'ah times, including Ramadan</li>
+            <li><i></i>Reminders and announcements sent to people's phones</li>
+            <li><i></i>Events and news from the masjid</li>
+            <li><i></i>Donations by card, Apple Pay or Google Pay. We take nothing.</li>
+            <li><i></i>Training for whoever runs it at the masjid</li>
+          </ul>
+        </div>
+      </div>
+      <div class="it">
+        <div><div class="t">At launch</div><h3>Videos</h3></div>
+        <div>
+          <p>Short videos to share on WhatsApp and social media, so the community knows the app exists and how to use it.</p>
+          <ul class="feat">
+            <li><i></i>One launch video, 60 to 90 seconds</li>
+            <li><i></i>Five how-to videos: installing, reminders, prayer times, donating and events</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="body" style="margin-top:6mm">The monthly fee of &pound;25 keeps the app online, up to date with new phones, and supported. If something goes wrong, we reply within two days, and we load your new timetable every year.</p>
+  </div>
+
+  <div class="run-foot"><span>MasjidOne, a trading name of YSB Ventures Ltd &middot; masjidone.co.uk</span><span class="pg">03</span></div>
+</div>
+
+<!-- 4. LATER -->
+<div class="page">
+  <div class="run-head"><img class="mo-logo sm" src="masjidone-logo-light.png" alt="MasjidOne"><div class="t">Masjid-e-Salaam &middot; Proposal</div></div>
+
+  <div class="sec-head"><div class="sec-num">03</div><h2>Later, when you are ready</h2></div>
+  <div class="indent">
+    <p class="body" style="margin-bottom:7mm">You do not need to decide on these now. They work with the app, so anything you add in one place shows in the other. These prices are held for you for 12 months.</p>
+    <div class="future">
+      <div class="pkg">
+        <div class="tier">Option</div>
+        <h3>Website</h3>
+        <p class="desc">Your own website, showing the same prayer times, news and donations as the app.</p>
+        <ul class="feat">
+          <li><i></i>On your own web address</li>
+          <li><i></i>Hall hire requests</li>
+          <li><i></i>Nikaah requests</li>
+          <li><i></i>Training so you can update it yourselves</li>
+        </ul>
+        <div class="price">
+          <div class="lbl">Your price, paid once</div>
+          <div class="amt">&pound;1,000</div>
+          <div class="mo">+ &pound;15 <span>a month</span></div>
+        </div>
+        <div class="std">Normal price <s>&pound;2,500 + &pound;30 a month</s> &middot; you save &pound;1,500</div>
+      </div>
+      <div class="pkg">
+        <div class="tier">Option</div>
+        <h3>Madrasah system</h3>
+        <p class="desc">Run the madrasah in one place, instead of on paper and spreadsheets.</p>
+        <ul class="feat">
+          <li><i></i>Class registers on a phone or tablet</li>
+          <li><i></i>Fees tracked for each family</li>
+          <li><i></i>Parents can log in through the app</li>
+          <li><i></i>We set it up and train your teachers</li>
+        </ul>
+        <div class="price">
+          <div class="lbl">Your price, paid once</div>
+          <div class="amt">&pound;1,000</div>
+          <div class="mo">+ &pound;35 <span>a month</span></div>
+        </div>
+        <div class="std">Normal price <s>&pound;3,000 + &pound;70 a month</s> &middot; you save &pound;2,000</div>
+      </div>
+    </div>
+
+    <table class="save" style="margin-top:9mm">
+      <tr><th>If you take everything</th><th class="n">Normal price</th><th class="n">Your price</th><th class="n">You save</th></tr>
+      <tr><td>Paid once</td><td class="n was">&pound;11,700</td><td class="n">&pound;4,350</td><td class="n sv">&pound;7,350</td></tr>
+      <tr><td>Each month</td><td class="n was">&pound;150</td><td class="n">&pound;75</td><td class="n sv">&pound;75</td></tr>
+    </table>
+  </div>
+
+  <div class="run-foot"><span>MasjidOne, a trading name of YSB Ventures Ltd &middot; masjidone.co.uk</span><span class="pg">04</span></div>
+</div>
+
+<!-- 5. TIMELINE + WHAT WE NEED -->
+<div class="page">
+  <div class="run-head"><img class="mo-logo sm" src="masjidone-logo-light.png" alt="MasjidOne"><div class="t">Masjid-e-Salaam &middot; Proposal</div></div>
+
+  <div class="sec-head"><div class="sec-num">04</div><h2>Ready before Ramadan</h2></div>
+  <div class="indent">
+    <p class="body" style="margin-bottom:5mm">The app will be ready on <b>4 February</b>, as long as the masjid's steps (in gold) happen on time. If they are late, the app will be late by the same amount.</p>
+    <div class="key"><span><i style="background:var(--gold)"></i>The masjid</span><span><i style="border:.4mm solid var(--green)"></i>MasjidOne</span></div>
+    <div class="tl">
+      <div class="tl-row m"><div class="d">3 Jan</div><div class="dot"></div><div class="w">Say yes and pay the first half</div><div class="who m">Masjid</div></div>
+      <div class="tl-row m"><div class="d">5 Jan</div><div class="dot"></div><div class="w">Open Apple and Google accounts (we will help)</div><div class="who m">Masjid</div></div>
+            <div class="tl-row m"><div class="d">8 Jan</div><div class="dot"></div><div class="w">Approve the new look, or send one list of changes</div><div class="who m">Masjid</div></div>
+      <div class="tl-row m"><div class="d">15 Jan</div><div class="dot"></div><div class="w">Send us your timetable and contact details</div><div class="who m">Masjid</div></div>
+      <div class="tl-row"><div class="d">27 Jan</div><div class="dot"></div><div class="w">You try the app before anyone else</div><div class="who y">MasjidOne</div></div>
+      <div class="tl-row m"><div class="d">29 Jan</div><div class="dot"></div><div class="w">Tell us any last changes</div><div class="who m">Masjid</div></div>
+      <div class="tl-row go"><div class="d">4 Feb</div><div class="dot"></div><div class="w">App ready to download, with the launch video</div><div class="who l">Live</div></div>
+      <div class="tl-row"><div class="d">8 Feb</div><div class="dot"></div><div class="w">How-to videos ready to share</div><div class="who y">MasjidOne</div></div>
+    </div>
+  </div>
+
+  <div class="sec-head" style="margin-top:11mm"><div class="sec-num">05</div><h2>What we need from you</h2></div>
+  <div class="indent">
+    <div class="needs">
+      <div class="need"><div class="n">1</div><h3>An Apple account</h3><p>In the masjid's name, about &pound;79 a year. Apple first asks for a free business number, which can take up to two weeks, so please start straight away.</p></div>
+      <div class="need"><div class="n">2</div><h3>A Google account</h3><p>In the masjid's name, about &pound;20, paid once.</p></div>
+      <div class="need"><div class="n">3</div><h3>One contact person</h3><p>Someone on the committee who can say yes to designs and reply within two days.</p></div>
+      <div class="need"><div class="n">4</div><h3>Your details</h3><p>Address, phone number, Jama'ah times and the 2027 prayer timetable.</p></div>
+    </div>
+  </div>
+
+  <div class="run-foot"><span>MasjidOne, a trading name of YSB Ventures Ltd &middot; masjidone.co.uk</span><span class="pg">05</span></div>
+</div>
+
+<!-- 6. TERMS -->
+<div class="page">
+  <div class="run-head"><img class="mo-logo sm" src="masjidone-logo-light.png" alt="MasjidOne"><div class="t">Masjid-e-Salaam &middot; Proposal</div></div>
+
+  <div class="sec-head"><div class="sec-num">06</div><h2>The agreement, in plain words</h2></div>
+  <div class="indent">
+    <div class="terms">
+      <div class="row"><h3>Paying</h3><p>Half when you say yes, half when it is finished. The monthly fee starts one month after the app is live.</p></div>
+      <div class="row"><h3>Your prices</h3><p>Your monthly fee stays the same for two years. After that it can rise by no more than 5% a year, and we will tell you three months before.</p></div>
+      <div class="row"><h3>How long</h3><p>The monthly fee is for at least one year. If you stop after that, you keep everything that is yours.</p></div>
+      <div class="row"><h3>The new look</h3><p>The brand guide you have now is a watermarked preview. Once the logo, app and videos are paid for in full, the logo is the masjid's and we send all the full-quality files. Until then, please do not use it.</p></div>
+      <div class="row"><h3>What you own</h3><p>The masjid owns its logo, its app store accounts, its web address and everything it puts in the app. The MasjidOne system that runs the app stays ours, and you can use it while you pay the monthly fee.</p></div>
+      <div class="row"><h3>Donations</h3><p>Every donation goes straight into the masjid's own account. We never touch donation money and take nothing from it.</p></div>
+      <div class="row"><h3>Personal details</h3><p>Before any madrasah system, we sign a simple data protection agreement with you, because it holds children's details.</p></div>
+      <div class="row"><h3>Anything extra</h3><p>If you want something not listed here, we tell you the price in writing first. Nothing is charged without your agreement.</p></div>
+    </div>
+  </div>
+
+  <div class="run-foot"><span>MasjidOne, a trading name of YSB Ventures Ltd &middot; masjidone.co.uk</span><span class="pg">06</span></div>
+</div>
+
+<!-- 7. SIGN -->
+<div class="page">
+  <div class="run-head"><img class="mo-logo sm" src="masjidone-logo-light.png" alt="MasjidOne"><div class="t">Masjid-e-Salaam &middot; Proposal</div></div>
+
+  <div class="sec-head"><div class="sec-num">07</div><h2>Saying yes</h2></div>
+  <div class="indent">
+    <div class="accept">
+      <div class="lbl">We would like</div>
+      <div class="opts" style="grid-template-columns:1fr">
+        <div class="opt"><div class="box"></div><div><b>New look, app and videos</b><span>&pound;2,350 paid once, then &pound;25 a month</span></div></div>
+      </div>
+      <p class="small" style="font-size:8.6pt;color:var(--muted);margin:-4mm 0 7mm">The website and madrasah system can be agreed separately, later.</p>
+      <div class="lbl">Signed for Masjid-e-Salaam</div>
+      <div class="sign"><div></div><div></div></div>
+      <div class="sign"><label>Name</label><label>Role on the committee</label></div>
+      <div class="sign"><div></div><div></div></div>
+      <div class="sign"><label>Signature</label><label>Date</label></div>
+      <p class="small" style="font-size:8.6pt;color:var(--muted);margin-top:2mm">We suggest a committee member who does not know us personally signs this.</p>
+    </div>
+  </div>
+
+  <div class="closing">
+    <div>
+      <img class="mo-logo lg" src="masjidone-logo-dark.png" alt="MasjidOne" style="margin-bottom:7mm">
+      <div class="say">Built in Bolton, <span>for UK masjids.</span></div>
+    </div>
+    <div class="ct">
+      <div><span class="k">Contact</span>Yaameen Bux</div>
+      <div><span class="k">Web</span>masjidone.co.uk</div>
+      <div><span class="k">Phone</span>07466 487591</div>
+      <div><span class="k">Email</span>info@masjidone.co.uk</div>
+    </div>
+    <div class="legal"><span>MasjidOne is a trading name of YSB Ventures Ltd &middot; Registered in England &amp; Wales No. <span class="ph">[company no.]</span> &middot; Registered office: <span class="ph">[address]</span> &middot; <span class="ph">[VAT status]</span></span><span>07</span></div>
+  </div>
+</div>
+
+</body>
+</html>
