@@ -40,8 +40,8 @@ body{font-family:"Hanken Grotesk",sans-serif;color:var(--ink);-webkit-font-smoot
 .status span{display:flex;gap:6px;align-items:center}
 
 /* ---------- app: hero (order follows Taiyabah: greeting, date, next jama'ah, time) ---------- */
-.hero{position:relative;background:var(--brand);color:#fff;height:440px;padding:60px 24px 0;text-align:center}
-.android .hero{height:458px;padding-top:54px}
+.hero{position:relative;background:var(--brand);color:#fff;height:420px;padding:58px 24px 0;text-align:center}
+.android .hero{height:438px;padding-top:54px}
 .logo{height:124px;display:block;margin:0 auto}
 .bell{position:absolute;right:20px;top:66px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.09)}
 .android .bell{border-radius:15px}
@@ -58,8 +58,7 @@ body{font-family:"Hanken Grotesk",sans-serif;color:var(--ink);-webkit-font-smoot
 .count svg{position:absolute;inset:0;overflow:visible}
 .count b{display:block;font:600 33px/1 var(--head);color:#fff}
 /* ---------- app: today, one day from dark to dark ---------- */
-.sheet{padding:18px 16px 0}
-.android .sheet{padding-top:18px}
+.sheet{padding:14px 16px 0}
 .cap{display:flex;justify-content:space-between;align-items:baseline;color:var(--brand)}
 .cap b{font:600 23px/1.2 var(--head)}
 .today{background:#fff;border-radius:18px;margin-top:9px;padding:6px 6px 0}
@@ -78,12 +77,13 @@ body{font-family:"Hanken Grotesk",sans-serif;color:var(--ink);-webkit-font-smoot
 .legend{font-size:16px;color:#4a5570}
 .cap .legend b{font:700 16px "Hanken Grotesk";color:var(--brand)}
 /* ---------- app: donate ---------- */
-.give{margin-top:14px;background:#fff;border-radius:16px;padding:11px 14px 0 16px;height:88px;display:flex;align-items:flex-start;gap:13px;overflow:hidden}
-.give svg{width:48px;height:77px;flex:none}
-.give div{flex:1;padding-top:8px}
-.give h3{font:600 20px/1.2 var(--head);color:var(--brand);white-space:nowrap}
-.give p{font-size:16px;line-height:1.35;color:#36415c;white-space:nowrap;letter-spacing:-.2px}
-.give button{border:0;background:var(--brand);color:#fff;font:650 16px "Hanken Grotesk";height:44px;padding:0 15px;border-radius:8px;margin-top:11px}
+.give{margin-top:12px;background:#fff;border-radius:18px;padding:0 14px;height:130px;display:flex;align-items:flex-end;gap:14px}
+.give svg{width:118px;flex:none;display:block}
+.give div{flex:1;min-width:0;align-self:center}
+.give h3{font:600 20px/1.2 var(--head);color:var(--brand);white-space:nowrap;letter-spacing:-.2px}
+.give p{font-size:16px;line-height:1.35;color:#36415c;white-space:nowrap;letter-spacing:-.2px;margin-top:1px}
+.give nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px;position:static}
+.give button{border:0;background:var(--brand);color:#fff;font:650 16px "Hanken Grotesk";height:44px;padding:0;border-radius:8px}
 /* ---------- nav ---------- */
 .nav{position:absolute;display:flex;z-index:6;font-size:11px;font-weight:600;color:#4a5570;text-align:center}
 .nav div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
