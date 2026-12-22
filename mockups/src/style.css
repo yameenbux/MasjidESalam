@@ -96,3 +96,26 @@ body{font-family:"Hanken Grotesk",sans-serif;color:var(--ink);-webkit-font-smoot
 .android .nav .on{color:var(--brand)}.android .nav .on svg{background:#d3dbea}
 .home{position:absolute;z-index:7;left:50%;transform:translateX(-50%);background:var(--ink);border-radius:3px}
 .ios .home{width:140px;height:5px;bottom:8px}.android .home{width:112px;height:4px;bottom:9px}
+
+/* ---------- proposed version (?d=next) ---------- */
+.hero.b{height:393px;padding:0}
+.android .hero.b{height:420px}
+.b .bar{position:absolute;left:20px;right:20px;top:60px;display:flex;justify-content:space-between;align-items:center}
+.android .b .bar{top:58px}
+.b .bar img{height:54px;margin-left:-3px}
+.b .bell{position:static}
+.gate{position:absolute;left:50%;bottom:0;width:338px;height:280px;margin-left:-169px;padding-top:78px;overflow:hidden}
+.gate svg{position:absolute;inset:0;overflow:visible}
+.gate>div,.gate p{position:relative}
+.gate .salam,.android .gate .salam{margin:0;font-size:25px}
+.gate .name{font-size:30px;margin-top:0}
+.gate .time{font-size:88px;letter-spacing:-3px;margin:-3px 0 0;padding-left:34px}
+.gate .time small{font-size:26px}
+.gate p{font-size:19px;color:#dfe4ef;margin-top:-3px}
+.gate p b{color:#fff;font-weight:700}
+.sheet.b .cap{align-items:flex-end}
+.sheet.b .cap>div:first-child b{display:block;font-size:21px;line-height:1.2}
+.sheet.b .cap>div:first-child span{font-size:16px;color:#4a5570}
+.sheet.b .cap .legend{line-height:1.3}
+.sheet.b .give nav{grid-template-columns:1fr 1fr 1fr 1.3fr}
+.give .other{background:#fff;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand);letter-spacing:-.4px}
