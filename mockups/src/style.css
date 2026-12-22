@@ -2,6 +2,7 @@
 @font-face{font-family:"El Messiri";src:url(assets/el-messiri-latin-wght-normal.woff2);font-weight:400 700}
 @font-face{font-family:"El Messiri";src:url(assets/el-messiri-arabic-wght-normal.woff2);font-weight:400 700;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:"Hanken Grotesk";src:url(assets/hanken-grotesk-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Amiri;src:url(assets/amiri-arabic-400-normal.woff2)} /* vowelled Arabic only */
 :root{--brand:#16264a;--accent:#cc9a3e;--surface:#eaedf3;--ink:#0b1428;--head:"El Messiri",sans-serif}
 *{box-sizing:border-box;margin:0}
 body{font-family:"Hanken Grotesk",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -39,37 +40,39 @@ body{font-family:"Hanken Grotesk",sans-serif;color:var(--ink);-webkit-font-smoot
 .status span{display:flex;gap:6px;align-items:center}
 
 /* ---------- app: hero (order follows Taiyabah: greeting, date, next jama'ah, time) ---------- */
-.hero{position:relative;background:var(--brand);color:#fff;height:468px}
-.android .hero{height:488px}
-.top{position:absolute;left:20px;right:20px;top:62px;height:74px;display:flex;justify-content:space-between;align-items:center}
-.logo{height:62px;display:block;margin-left:-3px}
-.bell{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.35)}
-.android .bell{border-radius:16px}
-.arches{position:absolute;right:16px;bottom:0;width:176px;height:308px}
-.count{position:absolute;right:52px;bottom:24px;width:104px;text-align:center;color:var(--ink);font-size:16px;font-weight:600;line-height:1.1}
-.count b{display:block;font:600 52px/1 var(--head);letter-spacing:-1px}
-.next{position:absolute;left:24px;bottom:26px}
-.salam{width:max-content;margin-left:-1px;font:600 30px/1.2 var(--head);color:var(--accent)}
-.date{font-size:16px;line-height:1.35;color:#dfe4ef;margin:7px 0 27px}
-.next p{font-size:16px;line-height:1.4;color:#dfe4ef}
-.name{font:600 34px/1.15 var(--head);margin-top:5px}
-.time{font:600 78px/1 var(--head);letter-spacing:-2px;margin:2px 0 5px -3px;white-space:nowrap}
-.time small{font-size:25px;letter-spacing:0;margin-left:5px}
-/* ---------- app: today ---------- */
-.sheet{padding:15px 16px 0}
+.hero{position:relative;background:var(--brand);color:#fff;height:427px;padding:58px 24px 0;text-align:center}
+.android .hero{height:442px;padding-top:54px}
+.logo{height:124px;display:block;margin:0 auto}
+.bell{position:absolute;right:20px;top:66px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.09)}
+.android .bell{border-radius:15px}
+.salam{font:400 27px/1.5 Amiri;color:var(--accent);margin-top:12px;white-space:nowrap}
+.android .salam{margin-top:17px}
+.dates{display:flex;align-items:center;justify-content:center;gap:11px;font-size:16px;line-height:1.3;color:#e6eaf3;margin-top:3px}
+.dates i{width:1px;height:14px;background:rgba(255,255,255,.35)}
+.next{position:absolute;left:24px;right:24px;bottom:20px;text-align:left;display:flex;justify-content:space-between;align-items:flex-end}
+.next p{font-size:16px;line-height:1.35;color:#c9d1e2}
+.name{font:600 29px/1.15 var(--head);margin-top:4px}
+.time{font:600 62px/1 var(--head);letter-spacing:-1.6px;margin:0 0 1px -2px;white-space:nowrap}
+.time small{font-size:22px;letter-spacing:0;margin-left:5px}
+.count{position:relative;width:88px;height:116px;margin-right:2px;text-align:center;padding-top:53px;font-size:16px;letter-spacing:-.3px;font-weight:550;line-height:1.1;color:#c9d1e2}
+.count svg{position:absolute;inset:0;overflow:visible}
+.count b{display:block;font:600 33px/1 var(--head);color:#fff}
+/* ---------- app: today, one day from dark to dark ---------- */
+.sheet{padding:14px 16px 0}
 .android .sheet{padding-top:18px}
-.cap{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;font-weight:650;color:var(--brand)}
-.cap b{font:600 24px/1.2 var(--head)}
-.today{background:#fff;border-radius:16px;margin-top:7px;padding:12px 5px 11px}
-.cols{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:16px;font-weight:550;line-height:1.3;letter-spacing:-.2px}
-.cols svg{display:block;width:15px;height:24px;margin:0 auto 4px;overflow:visible}
+.cap{display:flex;justify-content:space-between;align-items:baseline;color:var(--brand)}
+.cap b{font:600 23px/1.2 var(--head)}
+.today{background:#fff;border-radius:18px;margin-top:8px;padding-bottom:12px;overflow:hidden}
+.sky{display:block;width:100%}
+.cols{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;font-size:16px;font-weight:550;line-height:1.35;letter-spacing:-.45px;padding-top:8px}
 .cols em{display:block;font-style:normal;font-weight:450;color:#4a5570}
-.cols strong{display:block;font-size:18px;font-weight:700;line-height:30px;margin:4px 4px 0;border-radius:8px;background:var(--surface);color:var(--brand);letter-spacing:-.4px}
-.cols .on{font-weight:700}
+.cols strong{display:block;font-size:16.5px;font-weight:700;line-height:28px;margin:3px 4px 0;border-radius:8px;background:var(--surface);color:var(--brand);letter-spacing:-.3px}
+.cols .none strong{background:none;color:#98a2b8;font-weight:450}
+.cols .on{font-weight:750}
 .cols .on strong{background:var(--accent);color:var(--ink)}
 /* key, so nobody has to guess which time is which */
-.legend{display:flex;justify-content:center;align-items:center;gap:8px;font-size:16px;color:#4a5570;margin-top:9px}
-.legend b{font-weight:650;color:var(--brand);background:var(--surface);border-radius:6px;padding:1px 9px}
+.legend{display:flex;justify-content:center;align-items:center;gap:7px;font-size:16px;color:#4a5570}
+.cap .legend b{font:650 16px/1.4 "Hanken Grotesk";color:var(--brand);background:#fff;border-radius:6px;padding:1px 8px}
 /* ---------- app: donate ---------- */
 .give{margin-top:11px;background:#fff;border-radius:16px;padding:11px 14px 0 16px;height:88px;display:flex;align-items:flex-start;gap:13px;overflow:hidden}
 .give svg{width:48px;height:77px;flex:none}
