@@ -39,28 +39,27 @@ body{font-family:"Hanken Grotesk",sans-serif;color:var(--ink);-webkit-font-smoot
 .android .status{height:54px;padding:0 28px;font-weight:550;font-size:15px}
 .status span{display:flex;gap:6px;align-items:center}
 
-/* ---------- app: hero (order follows Taiyabah: greeting, date, next jama'ah, time) ---------- */
-.hero{position:relative;background:var(--brand);color:#fff;height:420px;padding:58px 24px 0;text-align:center}
-.android .hero{height:438px;padding-top:54px}
-.logo{height:124px;display:block;margin:0 auto}
+/* ---------- app: hero ---------- */
+.hero{position:relative;background:var(--brand);color:#fff;height:407px;padding-top:55px;text-align:center}
+.android .hero{height:428px;padding-top:54px}
+.logo{height:116px;display:block;margin:0 auto}
+.android .logo{height:126px}
 .bell{position:absolute;right:20px;top:66px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.09)}
 .android .bell{border-radius:15px}
-.salam{font:400 27px/1.5 Amiri;color:var(--accent);margin-top:12px;white-space:nowrap}
-.android .salam{margin-top:17px}
-.dates{display:flex;align-items:center;justify-content:center;gap:11px;font-size:16px;line-height:1.3;color:#e6eaf3;margin-top:3px}
-.dates i{width:1px;height:14px;background:rgba(255,255,255,.35)}
-.next{position:absolute;left:24px;right:24px;bottom:24px;text-align:left;display:flex;justify-content:space-between;align-items:flex-end}
-.next p{font-size:16px;line-height:1.35;color:#c9d1e2}
-.name{font:600 29px/1.15 var(--head);margin-top:4px}
-.time{font:600 62px/1 var(--head);letter-spacing:-1.6px;margin:0 0 1px -2px;white-space:nowrap}
-.time small{font-size:22px;letter-spacing:0;margin-left:5px}
-.count{position:relative;width:88px;height:116px;margin-right:2px;text-align:center;padding-top:53px;font-size:16px;letter-spacing:-.3px;font-weight:550;line-height:1.1;color:#c9d1e2}
-.count svg{position:absolute;inset:0;overflow:visible}
-.count b{display:block;font:600 33px/1 var(--head);color:#fff}
-/* ---------- app: today, one day from dark to dark ---------- */
-.sheet{padding:14px 16px 0}
-.cap{display:flex;justify-content:space-between;align-items:baseline;color:var(--brand)}
-.cap b{font:600 23px/1.2 var(--head)}
+.gate{position:absolute;left:50%;bottom:0;width:312px;height:234px;margin-left:-156px;padding-top:69px;overflow:hidden}
+.gate svg{position:absolute;left:0;top:0;width:312px;height:242px}
+.gate>div,.gate p{position:relative}
+.salam{font:400 21px/1.45 Amiri;color:var(--accent);white-space:nowrap}
+.name{font:600 26px/1.1 var(--head)}
+.time{font:600 68px/1 var(--head);letter-spacing:-2.4px;margin-top:-3px;padding-left:29px;white-space:nowrap}
+.time small{font-size:23px;letter-spacing:0;margin-left:5px}
+.gate p{font-size:18px;line-height:1.3;color:#dfe4ef;margin-top:-4px}
+.gate p b{color:#fff;font-weight:700}
+/* ---------- app: today,  ---------- */
+.sheet{padding:12px 16px 0}
+.cap{display:flex;justify-content:space-between;align-items:flex-end;color:#4a5570}
+.cap>div:first-child b{display:block;font:600 21px/1.2 var(--head);color:var(--brand)}
+.cap>div:first-child span{font-size:16px}
 .today{background:#fff;border-radius:18px;margin-top:9px;padding:6px 6px 0}
 .cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;font-size:16px;line-height:1.3;letter-spacing:-.2px}
 .cols>div{border-radius:13px;padding:10px 0 9px;color:#4a5570}
@@ -70,20 +69,21 @@ body{font-family:"Hanken Grotesk",sans-serif;color:var(--ink);-webkit-font-smoot
 .cols .on{background:var(--brand);color:#dfe4ef}
 .cols .on svg{color:var(--accent)}
 .cols .on strong{color:#fff}
-.rise{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 10px 0;height:42px;border-top:1px solid #dfe3ec;font-size:16px;color:#4a5570}
+.rise{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 10px 0;height:39px;border-top:1px solid #dfe3ec;font-size:16px;color:#4a5570}
 .rise svg{width:22px;height:22px;color:var(--brand)}
 .rise b{font-weight:650;color:var(--brand)}
 /* key, so nobody has to guess which time is which */
-.legend{font-size:16px;color:#4a5570}
+.legend{font-size:16px;line-height:1.3}
 .cap .legend b{font:700 16px "Hanken Grotesk";color:var(--brand)}
 /* ---------- app: donate ---------- */
-.give{margin-top:12px;background:#fff;border-radius:18px;padding:0 14px;height:130px;display:flex;align-items:flex-end;gap:14px}
+.give{margin-top:12px;background:#fff;border-radius:18px;padding:0 14px;height:127px;display:flex;align-items:flex-end;gap:14px}
 .give svg{width:118px;flex:none;display:block}
 .give div{flex:1;min-width:0;align-self:center}
 .give h3{font:600 20px/1.2 var(--head);color:var(--brand);white-space:nowrap;letter-spacing:-.2px}
 .give p{font-size:16px;line-height:1.35;color:#36415c;white-space:nowrap;letter-spacing:-.2px;margin-top:1px}
-.give nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px;position:static}
+.give nav{display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr;gap:6px;margin-top:9px;position:static}
 .give button{border:0;background:var(--brand);color:#fff;font:650 16px "Hanken Grotesk";height:44px;padding:0;border-radius:8px}
+.give .other{background:#fff;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand);letter-spacing:-.4px}
 /* ---------- nav ---------- */
 .nav{position:absolute;display:flex;z-index:6;font-size:11px;font-weight:600;color:#4a5570;text-align:center}
 .nav div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
@@ -96,26 +96,3 @@ body{font-family:"Hanken Grotesk",sans-serif;color:var(--ink);-webkit-font-smoot
 .android .nav .on{color:var(--brand)}.android .nav .on svg{background:#d3dbea}
 .home{position:absolute;z-index:7;left:50%;transform:translateX(-50%);background:var(--ink);border-radius:3px}
 .ios .home{width:140px;height:5px;bottom:8px}.android .home{width:112px;height:4px;bottom:9px}
-
-/* ---------- proposed version (?d=next) ---------- */
-.hero.b{height:393px;padding:0}
-.android .hero.b{height:420px}
-.b .bar{position:absolute;left:20px;right:20px;top:60px;display:flex;justify-content:space-between;align-items:center}
-.android .b .bar{top:58px}
-.b .bar img{height:54px;margin-left:-3px}
-.b .bell{position:static}
-.gate{position:absolute;left:50%;bottom:0;width:338px;height:280px;margin-left:-169px;padding-top:78px;overflow:hidden}
-.gate svg{position:absolute;inset:0;overflow:visible}
-.gate>div,.gate p{position:relative}
-.gate .salam,.android .gate .salam{margin:0;font-size:25px}
-.gate .name{font-size:30px;margin-top:0}
-.gate .time{font-size:88px;letter-spacing:-3px;margin:-3px 0 0;padding-left:34px}
-.gate .time small{font-size:26px}
-.gate p{font-size:19px;color:#dfe4ef;margin-top:-3px}
-.gate p b{color:#fff;font-weight:700}
-.sheet.b .cap{align-items:flex-end}
-.sheet.b .cap>div:first-child b{display:block;font-size:21px;line-height:1.2}
-.sheet.b .cap>div:first-child span{font-size:16px;color:#4a5570}
-.sheet.b .cap .legend{line-height:1.3}
-.sheet.b .give nav{grid-template-columns:1fr 1fr 1fr 1.3fr}
-.give .other{background:#fff;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand);letter-spacing:-.4px}
