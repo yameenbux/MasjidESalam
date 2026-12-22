@@ -25,6 +25,8 @@ Files start with `masjid` or `madrasah`. `reversed` is for dark backgrounds. Siz
 | Cloud | `#EAEDF3` | 6 4 2 0 | Backgrounds |
 | Ink | `#0B1428` | 80 72 60 84 | Body text |
 
+The CMYK values are converted from the screen colours, so ask the printer for a proof.
+
 Headings are El Messiri semibold. Body text is Hanken Grotesk. Both are under the SIL Open Font License.
 
 ## Rules that matter
@@ -33,9 +35,3 @@ Headings are El Messiri semibold. Body text is Hanken Grotesk. Both are under th
 - Never crop the mark to the inner arch. Alone it spells لا, which means "no".
 - Never add dots near the letters. Dots above the first letter turn س into ش.
 - Never stretch, tilt, mirror or recolour the logo.
-
-## Before anything is printed
-
-- Have the imam and a calligrapher check the lettering.
-- Agree where the logo should not go. As-Salam is one of the names of Allah, so ask about floor mats, disposable packaging and shoe areas.
-- Check the CMYK values against a physical proof from the printer. They are converted from the screen colours.
