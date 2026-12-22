@@ -18,17 +18,14 @@ const iosIcons=`<svg width="19" height="12" fill="#fff"><rect y="8" width="3.2" 
  <svg width="27" height="13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="#fff" opacity=".45"/><rect x="2" y="2" width="17" height="9" rx="2.4" fill="#fff"/><path d="M25 4.5v4c1.3-.5 1.3-3.5 0-4Z" fill="#fff" opacity=".5"/></svg>`;
 const andIcons=`<svg width="18" height="14" viewBox="0 0 18 14" fill="#fff"><path d="M9 14 0 3.200a14 14 0 0 1 18 0Z"/></svg><svg width="14" height="14" fill="#fff"><path d="M14 0v14H0Z"/></svg>
  <svg width="9" height="15" fill="#fff"><path d="M3 0h3v1.500h2a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V2.5a1 1 0 0 1 1-1h2Z"/></svg>`;
-// Five windows onto the same sky, from first light to night. Flat shapes only; 56 x 84, ground from y=68.
-const B='#cc9a3e',crescent=(x,y,s,f)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M4.5 -9.2A10 10 0 1 0 9.7 3.8A8.2 8.2 0 0 1 4.5 -9.2Z" fill="${f}"/>`;
-const star=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#fff"/>`;
-const rays=(x,y,a,b,from,to,n)=>Array.from({length:n},(_,i)=>{const t=(from+(to-from)*i/(n-1))*Math.PI/180,p=q=>(x+q*Math.cos(t)).toFixed(1)+' '+(y+q*Math.sin(t)).toFixed(1);return `<path d="M${p(a)}L${p(b)}" stroke="${B}" stroke-width="2.5" stroke-linecap="round"/>`}).join('');
-const SKY=[
- ['#40588f','#16264a',`<path d="M0 60h56v9H0Z" fill="#e8c98d"/><path d="M0 52h56v8H0Z" fill="#8497c4"/>${crescent(28,36,.95,'#fff')}`],
- ['#bfd2f1','#7288b8',`<circle cx="28" cy="35" r="9.5" fill="${B}"/>${rays(28,35,14,17.5,0,315,8)}`],
- ['#d9e4f6','#7288b8',`<circle cx="35" cy="48" r="9.5" fill="${B}"/>${rays(35,48,14,17.5,0,315,8)}`],
- ['#f3d9a9','#5d5a78',`<circle cx="28" cy="68" r="13" fill="${B}"/>${rays(28,68,18,22,-160,-20,5)}`],
- ['#16264a','#0b1428',`${crescent(27,42,1.1,'#fff')}${star(40,33,1)}${star(16,56,.7)}${star(43,56,.7)}`]];
-const pane=(i,n)=>`<svg viewBox="0 0 56 84"><defs><clipPath id="p${n}${i}"><path d="${doorway(56,84)}"/></clipPath></defs>${i==NEXT?`<path d="${doorway(66,94)}" transform="translate(-5 -7)" fill="none" stroke="${B}" stroke-width="2.5" stroke-linejoin="round"/>`:''}<g clip-path="url(#p${n}${i})"><rect width="56" height="84" fill="${SKY[i][0]}"/>${SKY[i][2]}<rect y="68" width="56" height="16" fill="${SKY[i][1]}"/></g></svg>`;
+// Small line icons, 24 x 24. Fajr: light before the sun is up. Zuhr: high sun. Asr: low sun. Maghrib: sun going down. Isha: moon and star.
+const glyph=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const ICON=['M2.5 16.5h19M6.5 20.3h11M6.5 16.5a5.5 5.5 0 0 1 11 0M12 5v2.6M4.4 8.8 6 10.4M19.6 8.8 18 10.4',
+ 'M16.2 12a4.2 4.2 0 1 1-8.4 0 4.2 4.2 0 1 1 8.4 0M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4',
+ 'M2.5 20.3h19M17.7 12.4a3.7 3.7 0 1 1-7.4 0 3.7 3.7 0 1 1 7.4 0M14 4.4v1.8M5.8 12.4h1.8M20.4 12.4h1.2M8.3 6.7l1.3 1.3M19.7 6.7l-1.3 1.3',
+ 'M2.5 18.5h19M7 18.5a5 5 0 0 1 10 0M12 3.5v6M9.5 7.3 12 9.8l2.5-2.5M4.6 11.4l1.5 1.3M19.4 11.4l-1.5 1.3',
+ 'M19.5 14.8A8 8 0 1 1 10 4.3a6.6 6.6 0 0 0 9.5 10.5ZM17.6 3.4v4M15.6 5.4h4'].map(glyph);
+const SUNRISE=glyph('M2.5 18.5h19M7 18.5a5 5 0 0 1 10 0M12 9.8v-6M9.5 6 12 3.5 14.5 6M4.6 11.4l1.5 1.3M19.4 11.4l-1.5 1.3');
 // Countdown: the brand doorway as a progress line, up one side and down the other.
 const arch=(w,h)=>{const [first,...rest]=doorway(w,h).slice(1,-1).split('L'),n=HALF.length,p=[first,...rest],l=p.slice(0,n),r=p.slice(n+2);return 'M'+['0 '+h,...l.reverse(),...r.reverse(),w+' '+h].join('L')};
 const app=wide=>`<div class="hero">
@@ -37,8 +34,8 @@ const app=wide=>`<div class="hero">
  <div class="dates">Tuesday 22 December<i></i>13 Rajab 1448 AH</div>
  <div class="next"><div><p>Next jama${Q}ah</p><div class="name">Maghrib</div><div class="time">3:57<small>pm</small></div></div>
  <div class="count"><svg viewBox="0 0 88 116" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="${arch(88,114)}" stroke="#fff" stroke-opacity=".17"/><path d="${arch(88,114)}" stroke="#cc9a3e" pathLength="100" stroke-dasharray="${(DONE*100).toFixed(1)} 200"/></svg><b>${LEFT}</b>min to go</div></div></div>
- <div class="sheet"><div class="cap"><b>Today</b><div class="legend">Begins, then <b>jama${Q}ah</b></div></div>
- <section class="today"><div class="cols">${DAY.map((p,i)=>`<div class="${i==NEXT?'on':''}">${pane(i,wide)}${p[0]}<em>${p[1]}</em><strong>${p[2]}</strong></div>`).join('')}</div></section>
+ <div class="sheet"><div class="cap"><b>Today</b><div class="legend">Begins and <b>jama${Q}ah</b></div></div>
+ <section class="today"><div class="cols">${DAY.map((p,i)=>`<div class="${i==NEXT?'on':''}">${ICON[i]}${p[0]}<em>${p[1]}</em><strong>${p[2]}</strong></div>`).join('')}</div><div class="rise">${SUNRISE}<b>Sunrise 8:25</b><span>Fajr ends</span></div></section>
  <section class="give"><svg viewBox="0 0 48 77"><defs><clipPath id="g${wide}"><path d="${doorway(48,80)}"/></clipPath></defs><image href="assets/new-masjid.jpg" width="48" height="80" preserveAspectRatio="xMidYMax slice" clip-path="url(#g${wide})"/></svg>
  <div><h3>Build our new masjid</h3><p>Phase 5 goal: £550,000</p></div><button>Donate</button></section></div>${nav}<div class="home"></div>`;
 const ios=`<div class="phone ios"><i class="key l" style="top:168px;height:32px"></i><i class="key l" style="top:232px;height:62px"></i><i class="key l" style="top:308px;height:62px"></i><i class="key r" style="top:262px;height:100px"></i>
