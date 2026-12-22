@@ -49,17 +49,13 @@
   .need p { font-size: 9.4pt; }
 
   /* Collab cover */
-  .cover .collab { position: absolute; left: 20mm; right: 20mm; top: 54mm; z-index: 1; display: grid; grid-template-columns: 1fr 22mm 1fr; align-items: start; }
-  .cover .collab .side { text-align: center; }
-  .cover .collab .disc { width: 44mm; height: 44mm; margin: 0 auto 5mm; border-radius: 50%; display: grid; place-items: center; }
-  .cover .collab .disc.mo { border: .35mm solid rgba(184,159,91,.6); background: rgba(184,159,91,.06); }
-  .cover .collab .disc.mo img { width: 26mm; }
-  .cover .collab .disc.mes { background: #fff; box-shadow: 0 0 0 1.6mm rgba(184,159,91,.35); }
-  .cover .collab .disc.mes img { width: 22mm; margin-top: -1mm; }
-  .cover .collab .nm { font-family: "Inter Display", sans-serif; font-weight: 700; font-size: 15pt; letter-spacing: .3pt; color: var(--cream); }
-  .cover .collab .nm b { color: var(--gold); font-weight: 700; }
-  .cover .collab .pl { font-size: 7pt; letter-spacing: 2pt; text-transform: uppercase; color: var(--gold); margin-top: 1.5mm; }
-  .cover .collab .x { font-family: "Inter Display", sans-serif; font-weight: 300; font-size: 50pt; color: var(--gold); text-align: center; line-height: 44mm; }
+  .cover .collab { position: absolute; left: 20mm; right: 20mm; top: 50mm; z-index: 1; display: grid; grid-template-columns: 1fr 24mm 1fr; align-items: end; height: 62mm; }
+  .cover .collab .side { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 62mm; }
+  .cover .collab .mo img { width: 46mm; margin-bottom: 7mm; }
+  .cover .collab .mo .nm { font-family: "Inter Display", sans-serif; font-weight: 700; font-size: 22pt; letter-spacing: .4pt; color: var(--cream); line-height: 1; margin-bottom: 1.5mm; }
+  .cover .collab .mo .nm b { color: var(--gold); font-weight: 700; }
+  .cover .collab .mes img { height: 62mm; }
+  .cover .collab .x { font-family: "Inter Display", sans-serif; font-weight: 300; font-size: 46pt; color: var(--gold); text-align: center; align-self: center; }
   .cover .hero { top: 148mm; }
   .cover h1 { font-size: 42pt; }
 </style>
@@ -73,16 +69,13 @@
     <div class="doc">Proposal &nbsp;/&nbsp; December 2026</div>
   </div>
   <div class="collab">
-    <div class="side">
-      <div class="disc mo"><img src="masjidone-logo.svg" alt=""></div>
+    <div class="side mo">
+      <img src="masjidone-logo.svg" alt="">
       <div class="nm">MASJID<b>ONE</b></div>
-      <div class="pl">Mosque apps, UK</div>
     </div>
     <div class="x">&times;</div>
-    <div class="side">
-      <div class="disc mes"><img src="mes-logo-new.png" alt="Masjid-e-Salaam"></div>
-      <div class="nm">Masjid-e-Salaam</div>
-      <div class="pl">Bolton</div>
+    <div class="side mes">
+      <img src="mes-logo-new.png" alt="Masjid-e-Salaam, Bolton">
     </div>
   </div>
   <div class="hero">
