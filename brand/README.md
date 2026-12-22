@@ -7,6 +7,7 @@ Start with `masjid-e-salaam-brand-guidelines.pdf`.
 | `logo/` | The main logo, for 60px or 15mm and taller. `svg` for the website and app, `png` for Word and email, `pdf` for printers and sign makers |
 | `logo-small/` | One heavier arch, for 32px to 60px (10mm to 15mm) |
 | `letterhead/` | Word letterheads for the masjid and madrasah. Save a copy for each letter |
+| `email-signature/` | Open `make-your-signature.html`, fill it in and copy it into your email settings |
 | `icons/` | App icons, browser tab icons and profile pictures |
 | `pattern/` | The doorway pattern |
 | `tokens.css` | Colours and fonts for the website and app |
@@ -16,13 +17,13 @@ Files start with `masjid` or `madrasah`. `reversed` is for dark backgrounds. Siz
 
 ## Colours
 
-| Name | Hex | Use |
-|---|---|---|
-| Navy | `#16264A` | Masjid |
-| Terracotta | `#A2452B` | Madrasah |
-| Brass | `#CC9A3E` | Accent shapes only, never text on white |
-| Cloud | `#EAEDF3` | Backgrounds |
-| Ink | `#0B1428` | Body text |
+| Name | Hex | CMYK (starting point) | Use |
+|---|---|---|---|
+| Navy | `#16264A` | 93 80 40 69 | Masjid |
+| Terracotta | `#A2452B` | 25 88 100 21 | Madrasah |
+| Brass | `#CC9A3E` | 20 41 98 2 | Accent shapes only, never text on white |
+| Cloud | `#EAEDF3` | 6 4 2 0 | Backgrounds |
+| Ink | `#0B1428` | 80 72 60 84 | Body text |
 
 Headings are El Messiri semibold. Body text is Hanken Grotesk. Both are under the SIL Open Font License.
 
@@ -37,4 +38,4 @@ Headings are El Messiri semibold. Body text is Hanken Grotesk. Both are under th
 
 - Have the imam and a calligrapher check the lettering.
 - Agree where the logo should not go. As-Salam is one of the names of Allah, so ask about floor mats, disposable packaging and shoe areas.
-- Get Pantone and CMYK values from the printer against a physical proof. The values here are for screens.
+- Check the CMYK values against a physical proof from the printer. They are converted from the screen colours.
