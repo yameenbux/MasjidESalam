@@ -1,12 +1,12 @@
-@font-face{font-family:Marcellus;src:url(assets/marcellus-latin-400-normal.woff2)}
-@font-face{font-family:Amiri;src:url(assets/amiri-arabic-400-normal.woff2)}
-@font-face{font-family:Outfit;src:url(assets/outfit-latin-wght-normal.woff2);font-weight:100 900}
-@font-face{font-family:Figtree;src:url(assets/figtree-latin-wght-normal.woff2);font-weight:300 900}
-:root{--night:#0b0a12;--brick:#1c1a20;--stone:#e8e6ea;--card:#fff;--ink:#1c1a20;--mute:#6b6771;--gold:#f8bb19;--bronze:#8f5520}
+/* Colours and fonts: brand/tokens.css. Rules: brand/masjid-e-salaam-brand-guidelines.pdf */
+@font-face{font-family:"El Messiri";src:url(assets/el-messiri-latin-wght-normal.woff2);font-weight:400 700}
+@font-face{font-family:"El Messiri";src:url(assets/el-messiri-arabic-wght-normal.woff2);font-weight:400 700;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Hanken Grotesk";src:url(assets/hanken-grotesk-latin-wght-normal.woff2);font-weight:100 900}
+:root{--brand:#16264a;--accent:#cc9a3e;--surface:#eaedf3;--ink:#0b1428;--head:"El Messiri",sans-serif}
 *{box-sizing:border-box;margin:0}
-body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+body{font-family:"Hanken Grotesk",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 #stage{position:relative;display:flex;align-items:center;justify-content:center;gap:120px;overflow:hidden;
- background:radial-gradient(90% 80% at 50% 38%,#f4f3f5 0,#dcd9df 55%,#bcb7c1 100%)}
+ background:radial-gradient(90% 80% at 50% 38%,#f7f8fb 0,#dfe4ed 55%,#bcc5d6 100%)}
 
 /* ---------- devices ---------- */
 .phone{position:relative;flex:none}
@@ -14,7 +14,7 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
 .phone .key{position:absolute;width:5px;border-radius:2px;background:linear-gradient(90deg,#4b484c,#8d898c 45%,#3a373b)}
 .phone .key.l{left:-3px}.phone .key.r{right:-3px;transform:scaleX(-1)}
 .phone .bezel{position:absolute;background:#050506}
-.screen{position:absolute;overflow:hidden;background:var(--stone)}
+.screen{position:absolute;overflow:hidden;background:var(--surface)}
 .glare{position:absolute;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.07) 0,transparent 30%)}
 .ios{width:430px;height:902px}
 .ios .body{border-radius:69px;background:linear-gradient(90deg,#59565a 0,#b9b5b5 1.2%,#757175 2.4%,#5e5b5f 50%,#757175 97.6%,#b9b5b5 98.8%,#514e52 100%);
@@ -39,55 +39,47 @@ body{font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:anti
 .status span{display:flex;gap:6px;align-items:center}
 
 /* ---------- app: hero ---------- */
-.hero{position:relative;background:var(--night);color:#fff;height:538px}
-.android .hero{height:556px}
-.photo{position:absolute;left:0;right:0;top:122px;height:260px;background:url(assets/new-masjid.jpg) 0 0/auto 100%;
- -webkit-mask-image:linear-gradient(#0000 0,#000 30%,#000 74%,#0000 99%);mask-image:linear-gradient(#0000 0,#000 30%,#000 74%,#0000 99%)}
-.top{position:absolute;left:20px;right:20px;top:62px;display:flex;justify-content:space-between;align-items:flex-start}
-.logo{width:122px;display:block;filter:drop-shadow(0 1px 8px rgba(11,10,18,.8))}
-.bell{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(40,37,52,.62);border:1px solid rgba(255,255,255,.17);position:relative}
+.hero{position:relative;background:var(--brand);color:#fff;height:440px}
+.android .hero{height:462px}
+.top{position:absolute;left:20px;right:20px;top:66px;display:flex;justify-content:space-between;align-items:center}
+.logo{height:62px;display:block;margin-left:-3px}
+.bell{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.35)}
 .android .bell{border-radius:16px}
-.next{position:absolute;left:24px;right:24px;bottom:54px}
-.date{font-size:13.5px;color:#cfcbd6;font-weight:500;margin-bottom:9px}
-.name{display:flex;align-items:baseline;gap:11px;font:400 29px/1 Marcellus}
-.name i{font:400 25px/1 Amiri;color:var(--gold)}
-.row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:4px}
-.time{font:600 66px/1 Outfit;letter-spacing:-2.2px;font-variant-numeric:tabular-nums}
-.time small{font-size:25px;font-weight:500;letter-spacing:0;margin-left:7px}
-.when{text-align:right;font-size:14px;line-height:1.45;color:#cfcbd6;padding-bottom:7px}
-.when b{display:block;font:600 19px/1.25 Outfit;color:var(--gold)}
-
+.door{position:absolute;right:22px;bottom:0;width:158px;height:270px}
+.next{position:absolute;left:24px;bottom:32px;width:200px}
+.next p{font-size:16px;line-height:1.45;color:#dfe4ef}
+.name{font:600 32px/1.15 var(--head);margin-top:7px;display:flex;gap:10px;align-items:baseline}
+.name i{font:600 25px/1 var(--head);color:var(--accent)}
+.time{font:600 70px/1 var(--head);letter-spacing:-1.5px;margin:4px 0 6px -2px;white-space:nowrap}
+.time small{font-size:26px;letter-spacing:0;margin-left:6px}
+.next .left{display:inline-block;font-weight:650;font-size:17px;color:var(--ink);background:var(--accent);border-radius:8px;padding:5px 12px;margin-bottom:8px}
 /* ---------- app: today ---------- */
-.sheet{position:relative;margin:-42px 14px 0}
-.today{background:var(--card);border-radius:26px;padding:16px 8px 15px;box-shadow:0 10px 24px -10px rgba(28,26,32,.28)}
-.android .today{border-radius:28px}
-.cap{display:flex;justify-content:space-between;align-items:center;padding:0 12px;font-size:13.5px;color:var(--mute);font-weight:500}
-.cap b{font-size:17px;color:var(--ink);font-weight:700}
-.arc{display:block;width:100%;margin-top:0}
-.cols{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;margin-top:5px}
-.cols div{font-size:13px;color:var(--mute);font-weight:550}
-.cols em{display:block;font:500 15px/1.3 Outfit;color:var(--mute);margin-top:1px}
-.cols strong{display:block;font:650 18px/1.35 Outfit;color:var(--ink);letter-spacing:-.2px}
-.cols .on{color:var(--ink);font-weight:700}
-.cols .on strong{background:var(--gold);border-radius:12px;margin:0 7px}
-/* ---------- app: phase 5 ---------- */
-.phase{margin-top:10px;background:var(--brick);color:#fff;border-radius:24px;padding:14px 16px 15px 18px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
-.phase h3{font:400 20px/1.2 Marcellus}
-.phase p{font-size:13.5px;color:#c9c5cf;line-height:1.4}
-.phase button{grid-row:1/3;grid-column:2;border:0;background:var(--gold);color:#1c1a20;font:700 15px Figtree;height:42px;padding:0 20px;border-radius:21px}
-.courses{grid-column:1/3;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:11px}
-.courses u{height:19px;border-radius:3px;text-decoration:none;font:600 12px/19px Outfit;text-align:center;background:linear-gradient(#c98340,#9d5f28)}
-.courses u:last-child{background:none;color:var(--gold);box-shadow:inset 0 0 0 1.3px var(--gold)}
+.sheet{padding:17px 16px 0}
+.cap{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;color:#4a5570}
+.cap b{font:600 23px/1.2 var(--head);color:var(--brand)}
+.doors{display:flex;justify-content:space-between;margin-top:9px}
+.doors div{position:relative;width:70px;height:148px;text-align:center;padding-top:61px;font-size:16px;font-weight:550;line-height:1.3;letter-spacing:-.2px}
+.doors svg{position:absolute;inset:0;overflow:visible}
+.doors span,.doors em,.doors strong{position:relative;display:block;font-style:normal}
+.doors em{font-weight:450;color:#4a5570}
+.doors strong{font-size:20px;font-weight:700;color:var(--brand);letter-spacing:-.4px}
+.doors .on em,.doors .on strong{color:var(--ink)}
+.android .doors div{width:72px;height:152px;padding-top:64px}
+/* ---------- app: donate ---------- */
+.give{margin-top:15px;background:#fff;border-radius:12px;padding:15px 16px 15px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.give h3{font:600 22px/1.2 var(--head);color:var(--brand)}
+.give p{font-size:16px;line-height:1.35;color:#36415c;margin-top:2px}
+.give button{border:0;background:var(--brand);color:#fff;font:650 17px "Hanken Grotesk";height:46px;padding:0 20px;border-radius:8px}
 /* ---------- nav ---------- */
-.nav{position:absolute;display:flex;z-index:6;font-size:11px;font-weight:600;color:#55515b;text-align:center}
+.nav{position:absolute;display:flex;z-index:6;font-size:11px;font-weight:600;color:#4a5570;text-align:center}
 .nav div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
 .nav svg{width:24px;height:24px}
 .ios .nav{left:20px;right:20px;bottom:22px;height:62px;border-radius:31px;padding:4px;background:rgba(250,249,251,.86);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 26px rgba(28,26,32,.2),inset 0 0 0 1px rgba(255,255,255,.85)}
 .ios .nav div{justify-content:center;border-radius:27px}
-.ios .nav .on{background:rgba(28,26,32,.09);color:var(--bronze)}
-.android .nav{left:0;right:0;bottom:0;height:98px;padding:11px 6px 0;background:#f7f5f9;font-size:12px}
+.ios .nav .on{background:rgba(22,38,74,.1);color:var(--brand)}
+.android .nav{left:0;right:0;bottom:0;height:98px;padding:11px 6px 0;background:#fff;font-size:12px}
 .android .nav svg{width:58px;height:32px;padding:4px 17px;border-radius:16px}
-.android .nav .on{color:var(--ink)}.android .nav .on svg{background:#fbdc88}
-.home{position:absolute;z-index:7;left:50%;transform:translateX(-50%);background:#1c1a20;border-radius:3px}
+.android .nav .on{color:var(--brand)}.android .nav .on svg{background:#d3dbea}
+.home{position:absolute;z-index:7;left:50%;transform:translateX(-50%);background:var(--ink);border-radius:3px}
 .ios .home{width:140px;height:5px;bottom:8px}.android .home{width:112px;height:4px;bottom:9px}
-.android .photo{top:118px;height:280px}
+.key-line{font-size:16px;color:#4a5570;text-align:center;margin-top:8px}.key-line b{color:var(--brand);font-weight:700}.key-line+.give{margin-top:10px}
