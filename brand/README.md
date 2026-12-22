@@ -6,6 +6,7 @@ Start with `masjid-e-salaam-brand-guidelines.pdf`.
 |---|---|
 | `logo/` | The main logo, for 60px or 15mm and taller. `svg` for the website and app, `png` for Word and email, `pdf` for printers and sign makers |
 | `logo-small/` | One heavier arch, for 32px to 60px (10mm to 15mm) |
+| `letterhead/` | Word letterheads for the masjid and madrasah. Save a copy for each letter |
 | `icons/` | App icons, browser tab icons and profile pictures |
 | `pattern/` | The doorway pattern |
 | `tokens.css` | Colours and fonts for the website and app |
