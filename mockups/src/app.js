@@ -16,15 +16,21 @@ const iosIcons=`<svg width="19" height="12" fill="#fff"><rect y="8" width="3.2" 
  <svg width="27" height="13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="#fff" opacity=".45"/><rect x="2" y="2" width="17" height="9" rx="2.4" fill="#fff"/><path d="M25 4.500v4c1.3-.5 1.3-3.5 0-4Z" fill="#fff" opacity=".5"/></svg>`;
 const andIcons=`<svg width="18" height="14" viewBox="0 0 18 14" fill="#fff"><path d="M9 14 0 3.200a14 14 0 0 1 18 0Z"/></svg><svg width="14" height="14" fill="#fff"><path d="M14 0v14H0Z"/></svg>
  <svg width="9" height="15" fill="#fff"><path d="M3 0h3v1.500h2a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V2.500a1 1 0 0 1 1-1h2Z"/></svg>`;
-const app=wide=>{const [w,h]=wide?[72,152]:[70,148];return `<div class="hero">
+// The doorway fills with brass as the jama'ah gets nearer: 5:41 is 104 of the 153 minutes from Maghrib 3:57 to 'Isha 6:30.
+const FULL=104/153;
+const app=wide=>`<div class="hero">
  <div class="top"><img class="logo" src="assets/masjid-horizontal-reversed.svg" alt=""><div class="bell">${ic('<path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7ZM10 20.5h4"/>').replace('<svg','<svg width="23" height="23"')}</div></div>
- <svg class="door" viewBox="0 0 158 270"><defs><clipPath id="d${wide}"><path d="${doorway(138,260,10)}"/></clipPath></defs>
- <path d="${doorway(158,270)}" fill="#cc9a3e"/><path d="${doorway(151,267,3.5)}" fill="#16264a"/><image href="assets/new-masjid.jpg" x="4" y="14" width="156" height="259" preserveAspectRatio="xMidYMid slice" clip-path="url(#d${wide})"/></svg>
- <div class="next"><p>Next jama${Q}ah</p><div class="name">${Q}Isha <i lang="ar" dir="rtl">العشاء</i></div><div class="time">6:30<small>pm</small></div><span class="left">in 49 min</span><p>Begins 5:43 pm</p></div></div>
- <div class="sheet"><div class="cap"><b>Tue 22 December</b>13 Rajab 1448</div>
- <div class="doors">${DAY.map((p,i)=>`<div class="${i==NEXT?'on':''}"><svg viewBox="0 0 ${w} ${h}"><path d="${doorway(w,h)}" fill="${i==NEXT?'#cc9a3e':'#fff'}"/></svg><span>${p[0]}</span><em>${p[1]}</em><strong>${p[2]}</strong></div>`).join('')}</div>
- <p class="key-line">Start time, then <b>jama${Q}ah in bold</b></p>
- <section class="give"><div><h3>Build our new masjid</h3><p>Phase 5 goal: £550,000</p></div><button>Donate</button></section></div>${nav}<div class="home"></div>`};
+ <svg class="arches" viewBox="0 0 176 308"><defs><clipPath id="f${wide}"><path d="${doorway(104,218)}"/></clipPath></defs>
+ <path d="${doorway(172,310,2)}" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".3" stroke-width="2.5"/>
+ <g transform="translate(19 45)"><path d="${doorway(138,266)}" fill="#fff" fill-opacity=".06" stroke="#fff" stroke-opacity=".55" stroke-width="2.5"/></g>
+ <g transform="translate(36 90)" clip-path="url(#f${wide})"><rect width="104" height="218" fill="#fff" opacity=".2"/><rect y="${218*(1-FULL)}" width="104" height="218" fill="#cc9a3e"/></g></svg>
+ <div class="count"><b>49</b>min to go</div>
+ <div class="next"><div class="salam" lang="ar" dir="rtl">السلام عليكم</div><div class="date">Tue 22 Dec<br>13 Rajab 1448</div>
+ <p>Next jama${Q}ah</p><div class="name">${Q}Isha</div><div class="time">6:30<small>pm</small></div><p>Begins 5:43 pm</p></div></div>
+ <div class="sheet"><div class="cap"><b>Today</b><span>Full timetable ›</span></div>
+ <section class="today"><div class="cols">${DAY.map((p,i)=>`<div class="${i==NEXT?'on':''}"><svg viewBox="0 0 15 24"><path d="${doorway(15,24)}" fill="${i==NEXT?'#cc9a3e':'#16264a'}"/></svg>${p[0]}<em>${p[1]}</em><strong>${p[2]}</strong></div>`).join('')}</div><div class="legend">Begins, then <b>jama${Q}ah</b></div></section>
+ <section class="give"><svg viewBox="0 0 48 77"><defs><clipPath id="g${wide}"><path d="${doorway(48,80)}"/></clipPath></defs><image href="assets/new-masjid.jpg" width="48" height="80" preserveAspectRatio="xMidYMax slice" clip-path="url(#g${wide})"/></svg>
+ <div><h3>Build our new masjid</h3><p>Phase 5 goal: £550,000</p></div><button>Donate</button></section></div>${nav}<div class="home"></div>`;
 const ios=`<div class="phone ios"><i class="key l" style="top:168px;height:32px"></i><i class="key l" style="top:232px;height:62px"></i><i class="key l" style="top:308px;height:62px"></i><i class="key r" style="top:262px;height:100px"></i>
  <div class="body"></div><i class="band" style="left:0;top:92px"></i><i class="band" style="right:0;top:92px"></i><i class="band" style="left:0;bottom:92px"></i><i class="band" style="right:0;bottom:92px"></i>
  <div class="bezel"></div><div class="screen"><div class="status"><span>5:41</span><span>${iosIcons}</span></div><div class="island"></div>${app(0)}</div><div class="glare"></div></div>`;
