@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { events } from './content';
-import { MONTHS, key, longDate } from './times';
+import table from './timetable.json';
+import { MONTHS, day, key, longDate } from './times';
 import { C, Card, Header, Icon, T, Tap, ios } from './ui';
 
 export const Tag = ({ many }) => <View style={s.tag}><T s="strong" style={{ fontSize: 14, lineHeight: 20 }}>{many ? 'Examples' : 'Example'}</T></View>;
@@ -17,6 +18,8 @@ export default function Events({ now, open }) {
   const list = picked ? inMonth.filter(e => key(e.date) === picked) : coming.length ? coming : inMonth;
   const move = by => { setPicked(null); setMonth(new Date(month.getFullYear(), month.getMonth() + by, 1)); };
   const name = `${MONTHS[month.getMonth()]} ${month.getFullYear()}`;
+  // The Islamic months this one covers, while the timetable has them.
+  const islamic = [1, 28].map(d => day(table, new Date(month.getFullYear(), month.getMonth(), d)).hijri?.replace(/^\d+ | \d+ AH$/g, ''));
   const count = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
   const cells = [...Array(month.getDay()).fill(0), ...Array.from({ length: count }, (_, i) => i + 1)];
   while (cells.length % 7) cells.push(0);
@@ -27,7 +30,7 @@ export default function Events({ now, open }) {
         <Card style={{ padding: 10 }}>
           <View style={s.head}>
             <Tap label="Previous month" onPress={() => move(-1)} style={s.arrow}><Icon n="back" /></Tap>
-            <T s="h2" accessibilityRole="header" style={{ flex: 1, textAlign: 'center' }}>{name}</T>
+            <View style={{ flex: 1, alignItems: 'center' }}><T s="h2" accessibilityRole="header">{name}</T>{!!islamic[0] && <T style={{ lineHeight: 20 }}>{[...new Set(islamic)].join(' and ')}</T>}</View>
             <Tap label="Next month" onPress={() => move(1)} style={s.arrow}><Icon n="on" /></Tap>
           </View>
           <View style={s.week}>{['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => <T key={d} maxFontSizeMultiplier={1.1} style={s.dow}>{d}</T>)}</View>
@@ -38,15 +41,14 @@ export default function Events({ now, open }) {
                 const id = key(new Date(month.getFullYear(), month.getMonth(), d)), has = days.has(d), on = id === picked, isToday = id === today;
                 return (
                   <Tap key={i} disabled={!has} selected={on} label={`${d} ${name}${isToday ? ', today' : ''}${has ? ', event' : ''}`} onPress={() => setPicked(on ? null : id)} style={s.cell}>
-                    <View key={`${on}${isToday}`} style={[s.day, has && s.has, isToday && s.today, on && s.on]}>
-                      <T maxFontSizeMultiplier={1.1} s={has || isToday ? 'bold' : undefined} style={[s.num, on && { color: C.white }]}>{d}</T>
-                      {has && <View style={s.dot} />}
-                    </View>
+                    <View key={`${on}${isToday}`} style={[s.day, isToday && s.today, on && s.on]}><T maxFontSizeMultiplier={1.1} s={has || isToday ? 'bold' : undefined} style={[s.num, on && { color: C.ink }]}>{d}</T></View>
+                    <View style={[s.dot, has && { backgroundColor: C.brass }]} />
                   </Tap>
                 );
               })}
             </View>
           ))}
+          <View style={s.key}><View style={[s.dot, { backgroundColor: C.brass, marginTop: 0 }]} /><T>Event</T><View style={s.ring} /><T>Today</T></View>
         </Card>
         <View style={s.title}>
           <T s="h2" style={{ flex: 1 }}>{picked ? longDate(list[0].date) : coming.length ? 'Coming up' : inMonth.length ? 'Earlier' : `Nothing on in ${MONTHS[month.getMonth()]}`}</T>
@@ -55,7 +57,7 @@ export default function Events({ now, open }) {
         {list.map(e => (
           <Tap key={e.id} label={`${e.title}, ${longDate(e.date)}, ${e.time}`} onPress={() => open('event', e)}>
             <Card style={s.card}>
-              <View style={s.date}><T s="h2" style={{ color: C.white, fontSize: 24 }}>{e.date.getDate()}</T><T s="strong" style={{ color: C.white, fontSize: 14, lineHeight: 18 }}>{MONTHS[e.date.getMonth()].slice(0, 3)}</T></View>
+              <View style={s.date}><T s="h2" style={{ color: C.ink, fontSize: 24 }}>{e.date.getDate()}</T><T s="strong" style={{ color: C.ink, fontSize: 14, lineHeight: 18 }}>{MONTHS[e.date.getMonth()].slice(0, 3)}</T></View>
               <View style={{ flex: 1, gap: 2 }}><T s="h2" style={{ fontSize: 20 }}>{e.title}</T><T>{longDate(e.date).split(' ')[0]}, {e.time.replace('After', 'after')}</T></View>
               <Icon n="on" size={18} color={C.soft} />
             </Card>
@@ -68,19 +70,20 @@ export default function Events({ now, open }) {
 }
 
 const s = StyleSheet.create({
-  head: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
-  arrow: { width: 44, height: 44, borderRadius: 13, backgroundColor: C.cloud, alignItems: 'center', justifyContent: 'center' },
+  head: { flexDirection: 'row', alignItems: 'center', marginBottom: 8, paddingBottom: 8, borderBottomWidth: 1, borderBottomColor: C.line },
+  arrow: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   week: { flexDirection: 'row' },
   dow: { flex: 1, textAlign: 'center', fontSize: 14, lineHeight: 24 },
-  cell: { flex: 1, height: 46, padding: 2 },
-  day: { flex: 1, borderRadius: 11, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: 'transparent' },
-  has: { backgroundColor: C.sand },
-  today: { borderColor: C.navy },
-  on: { backgroundColor: C.navy, borderColor: C.navy },
+  cell: { flex: 1, height: 48, alignItems: 'center' },
+  day: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  today: { borderWidth: 1.5, borderColor: C.brass },
+  on: { backgroundColor: C.brass },
   num: { fontSize: 16, lineHeight: 20 },
-  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: C.brass, marginTop: 1 },
+  dot: { width: 6, height: 6, borderRadius: 3, marginTop: -2 },
+  key: { flexDirection: 'row', alignItems: 'center', alignSelf: 'center', gap: 8, marginTop: 4, height: 38, paddingHorizontal: 18, borderRadius: 19, borderWidth: 1, borderColor: C.line },
+  ring: { width: 14, height: 14, borderRadius: 7, borderWidth: 1.5, borderColor: C.brass, marginLeft: 12 },
   title: { flexDirection: 'row', alignItems: 'center', minHeight: 32, marginTop: 4 },
   card: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 12 },
-  date: { width: 56, height: 62, borderRadius: 14, backgroundColor: C.navy, alignItems: 'center', justifyContent: 'center' },
-  tag: { alignSelf: 'flex-start', backgroundColor: C.white, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2 },
+  date: { width: 56, height: 62, borderRadius: 14, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
+  tag: { alignSelf: 'flex-start', backgroundColor: C.tint, borderRadius: 11, paddingHorizontal: 8, paddingVertical: 2 },
 });

@@ -3,7 +3,7 @@ import { RADIO } from './content';
 import { STREAM, supported, toggle, useLive } from './live';
 import table from './timetable.json';
 import { NAMES, clock, next } from './times';
-import { C, Card, Header, Icon, Row, T, Tap, ios, web } from './ui';
+import { C, Card, Glow, Header, Icon, Row, T, Tap, ios, web } from './ui';
 
 const LABEL = { off: 'Live from the masjid', connecting: 'Connecting', on: 'You are connected', failed: 'Could not connect' };
 const HINT = {
@@ -16,12 +16,12 @@ export default function Live({ now, onBack, open }) {
   const state = useLive(), n = next(table, now), on = state === 'on' || state === 'connecting';
   const link = supported ? { onPress: toggle } : web(STREAM);
   return (
-    <View style={{ flex: 1, backgroundColor: C.cloud }}>
+    <View style={{ flex: 1 }}>
       <Header title="Listen live" onBack={onBack} />
       <ScrollView contentContainerStyle={{ paddingBottom: ios ? 120 : 24 }} bounces={false}>
         <View style={s.hero}>
           <Tap label={on ? 'Stop the live broadcast' : 'Play the live broadcast'} {...link} style={s.ring}>
-            <View key={state} style={[s.play, on && { backgroundColor: C.brass }]}><Icon n={on ? 'stop' : 'play'} size={52} color={on ? C.navy : C.white} fill={on ? C.navy : C.white} /></View>
+            <View key={state} style={s.play}><Icon n={on ? 'stop' : 'play'} size={52} color={C.ink} fill={C.ink} /></View>
           </Tap>
           <T s="h1" accessibilityLiveRegion="polite" style={{ textAlign: 'center' }}>{LABEL[state]}</T>
           <T style={s.hint}>{supported ? HINT[state] : 'Tap to open the broadcast. It is quiet between prayers.'}</T>
@@ -41,8 +41,9 @@ export function ListenBar({ open }) {
   const on = useLive() === 'on';
   return (
     <Tap label="Listen live" onPress={() => open('live')} style={s.bar}>
-      <View style={s.chip}><Icon n="live" color={C.brass} /></View>
-      <View style={{ flex: 1 }}><T s="h2" style={{ color: C.white, fontSize: 20, lineHeight: 25 }}>Listen live</T><T style={{ color: '#DFE4EF', lineHeight: 21 }}>{on ? 'You are connected' : 'Hear the masjid at home'}</T></View>
+      <Glow id="listen" spots={[[30, 34, 150, 0.22]]} />
+      <View style={s.chip}><Icon n="live" color={C.ink} /></View>
+      <View style={{ flex: 1 }}><T s="h2" style={{ color: C.white, fontSize: 20, lineHeight: 25 }}>Listen live</T><T style={{ color: C.soft, lineHeight: 21 }}>{on ? 'You are connected' : 'Hear the masjid at home'}</T></View>
       <Icon n="on" size={20} color={C.white} />
     </Tap>
   );
@@ -60,14 +61,14 @@ export function PlayingBar({ open, style }) {
 }
 
 const s = StyleSheet.create({
-  hero: { backgroundColor: C.navy, alignItems: 'center', paddingTop: 18, paddingBottom: 28, paddingHorizontal: 24, gap: 6 },
+  hero: { alignItems: 'center', paddingTop: 18, paddingBottom: 28, paddingHorizontal: 24, gap: 6 },
   ring: { width: 160, height: 160, borderRadius: 80, borderWidth: 2, borderColor: 'rgba(204,154,62,.55)', padding: 10, marginBottom: 14 },
-  play: { flex: 1, borderRadius: 70, backgroundColor: 'rgba(255,255,255,.1)', alignItems: 'center', justifyContent: 'center' },
-  hint: { color: '#DFE4EF', textAlign: 'center', maxWidth: 300, minHeight: 46 },
+  play: { flex: 1, borderRadius: 70, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
+  hint: { color: C.soft, textAlign: 'center', maxWidth: 300, minHeight: 46 },
   next: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  bar: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 11, padding: 12, borderRadius: 18, backgroundColor: C.navy },
-  chip: { width: 44, height: 44, borderRadius: 13, backgroundColor: 'rgba(255,255,255,.1)', alignItems: 'center', justifyContent: 'center' },
-  playing: { flexDirection: 'row', alignItems: 'center', height: 48, backgroundColor: C.navy, paddingLeft: 16, paddingRight: 4 },
+  bar: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 11, padding: 12, borderRadius: 20, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
+  chip: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
+  playing: { flexDirection: 'row', alignItems: 'center', height: 48, backgroundColor: C.tint, borderWidth: 1, borderColor: C.line, paddingLeft: 16, paddingRight: 4 },
   playingText: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, height: 48 },
   stop: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
 });

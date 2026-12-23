@@ -8,8 +8,6 @@ export const MAP = `https://www.google.com/maps/search/?api=1&query=${encodeURIC
 // Home-screen shortcuts: `go` opens a screen here, `href` opens the masjid's own page.
 export const LINKS = [
   { icon: 'bell', name: 'Prayer reminders', go: 'reminders' },
-  { icon: 'times', name: 'Month timetable', go: 'times', what: 'Month' },
-  { icon: 'build', name: 'Our new masjid', go: 'build' },
   { icon: 'pin', name: 'Find us', href: MAP },
   { icon: 'p0', name: 'Fajr Challenge', href: 'https://salaah.masjidesalaam.com' },
   { icon: 'book', name: 'Join madrasah', href: 'https://registrations.ibeuk.org/masjidesalaam' },

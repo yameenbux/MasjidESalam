@@ -7,7 +7,7 @@ import { NAMES, longDate } from './times';
 import { Button, C, Card, Choice, Header, Note, Row, T, ios } from './ui';
 
 const Page = ({ title, onBack, children }) => (
-  <View style={{ flex: 1, backgroundColor: C.cloud }}>
+  <View style={{ flex: 1 }}>
     <Header title={title} onBack={onBack} />
     <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ios ? 120 : 24, gap: 12 }}>{children}</ScrollView>
   </View>
@@ -65,7 +65,7 @@ export function Reminders({ prefs, setPrefs, onBack }) {
         {NAMES.map((n, i) => (
           <View key={n} style={[s.switch, i < 4 && s.line]}>
             <T s="strong" style={{ flex: 1, fontSize: 18 }}>{n}</T>
-            <Switch accessibilityLabel={`Remind me for ${n}`} value={prefs.on[i]} onValueChange={v => flip(i, v)} trackColor={{ true: C.navy, false: '#B4BBCB' }} thumbColor={C.white} {...(Platform.OS === 'web' && { activeThumbColor: C.white })} />
+            <Switch accessibilityLabel={`Remind me for ${n}`} value={prefs.on[i]} onValueChange={v => flip(i, v)} trackColor={{ true: C.brass, false: '#56648A' }} thumbColor={C.white} {...(Platform.OS === 'web' && { activeThumbColor: C.white })} />
           </View>
         ))}
       </Card>
@@ -114,7 +114,7 @@ const s = StyleSheet.create({
   list: { paddingVertical: 2 },
   switch: { flexDirection: 'row', alignItems: 'center', minHeight: 58 },
   line: { borderBottomWidth: 1, borderBottomColor: C.line },
-  photo: { height: 300, borderRadius: 18, overflow: 'hidden' },
+  photo: { height: 300, borderRadius: 20, overflow: 'hidden', borderWidth: 1, borderColor: C.line },
   // Taller than its frame and pinned to the bottom, so the whole building shows and only sky is cut.
   fill: { position: 'absolute', bottom: 0, left: 0, width: '100%', height: 380 },
 });

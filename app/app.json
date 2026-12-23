@@ -6,7 +6,7 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "backgroundColor": "#EAEDF3",
+    "backgroundColor": "#0B1428",
     "icon": "./assets/icon.png",
     "ios": {
       "bundleIdentifier": "uk.co.masjidone.masjidesalaam.prototype",

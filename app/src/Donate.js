@@ -22,15 +22,15 @@ export default function Donate({ start, open }) {
             {FUNDS.map(([name, sub], i) => (
               <Tap key={name} selected={fund === i} onPress={() => setFund(i)} style={[s.fund, i === 0 && s.line]}>
                 <View style={{ flex: 1 }}><T s="strong">{name}</T><T>{sub}</T></View>
-                <View key={String(fund === i)} style={[s.radio, fund === i && { backgroundColor: C.navy, borderColor: C.navy }]}>{fund === i && <Icon n="tick" size={18} color={C.white} />}</View>
+                <View key={String(fund === i)} style={[s.radio, fund === i && { backgroundColor: C.brass, borderColor: C.brass }]}>{fund === i && <Icon n="tick" size={18} color={C.ink} />}</View>
               </Tap>
             ))}
           </Card>
           <T s="h2">How much?</T>
           <View style={s.grid}>
-            {AMOUNTS.map(a => <Tap key={a} selected={amount === a} onPress={() => setAmount(a)} style={[s.amount, amount === a && s.on]}><T s="bold" style={{ fontSize: 20, color: amount === a ? C.white : C.navy }}>£{a}</T></Tap>)}
+            {AMOUNTS.map(a => <Tap key={a} selected={amount === a} onPress={() => setAmount(a)} style={[s.amount, amount === a && s.on]}><T s="bold" style={{ fontSize: 20, color: amount === a ? C.ink : C.white }}>£{a}</T></Tap>)}
           </View>
-          <View style={[s.other, amount === 'other' && { borderColor: C.navy }]}>
+          <View style={[s.other, amount === 'other' && { borderColor: C.brass }]}>
             <T s="bold" style={{ fontSize: 20 }}>£</T>
             <TextInput accessibilityLabel="Another amount in pounds" placeholder="Another amount" placeholderTextColor={C.soft} inputMode="decimal" value={other} maxLength={8} style={s.input}
               onFocus={() => setAmount('other')} onChangeText={v => { setAmount('other'); setOther(v.replace(/[^\d.]/g, '').replace(/^(\d*\.?\d{0,2}).*$/, '$1')); }} />
@@ -44,7 +44,7 @@ export default function Donate({ start, open }) {
           {ways.map((w, i) => <Button key={w} title={i ? 'Pay by card' : `Pay with ${w}`} quiet={!!i} onPress={() => setStep('done')} />)}
         </>}
         {step === 'done' && <Card style={{ alignItems: 'center', gap: 10, paddingVertical: 28 }}>
-          <View style={s.tick}><Icon n="tick" size={34} color={C.navy} /></View>
+          <View style={s.tick}><Icon n="tick" size={34} color={C.ink} /></View>
           <T s="h2" style={{ textAlign: 'center' }}>JazakAllahu khairan</T>
           <T style={{ textAlign: 'center' }}>In the finished app, your {money(total)} would now be with the masjid. This is a prototype, so no money was taken.</T>
           <Button title="Done" style={{ alignSelf: 'stretch', marginTop: 8 }} onPress={() => { setStep('amount'); open('home'); }} />
@@ -60,9 +60,9 @@ const s = StyleSheet.create({
   line: { borderBottomWidth: 1, borderBottomColor: C.line },
   radio: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: C.soft, alignItems: 'center', justifyContent: 'center' },
   grid: { flexDirection: 'row', gap: 8 },
-  amount: { flex: 1, height: 56, borderRadius: 14, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
-  on: { backgroundColor: C.navy },
-  other: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 56, borderRadius: 14, backgroundColor: C.white, paddingHorizontal: 16, borderWidth: 1.5, borderColor: C.white },
-  input: { flex: 1, height: 52, fontFamily: F.semi, fontSize: 18, color: C.ink, ...(Platform.OS === 'web' && { outlineStyle: 'none' }) },
-  tick: { width: 68, height: 68, borderRadius: 34, backgroundColor: C.sand, alignItems: 'center', justifyContent: 'center' },
+  amount: { flex: 1, height: 56, borderRadius: 16, backgroundColor: C.card, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
+  on: { backgroundColor: C.brass, borderColor: C.brass },
+  other: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 56, borderRadius: 16, backgroundColor: C.card, paddingHorizontal: 16, borderWidth: 1, borderColor: C.line },
+  input: { flex: 1, height: 52, fontFamily: F.semi, fontSize: 18, color: C.white, ...(Platform.OS === 'web' && { outlineStyle: 'none' }) },
+  tick: { width: 68, height: 68, borderRadius: 34, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
 });

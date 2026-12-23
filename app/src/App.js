@@ -14,7 +14,7 @@ import { NOTICES } from './content';
 import * as notify from './notify';
 import { useSaved } from './store';
 import table from './timetable.json';
-import { C, Icon, T, Tap, ios } from './ui';
+import { C, Glow, Icon, T, Tap, ios } from './ui';
 
 Splash.preventAutoHideAsync().catch(() => {});
 const TABS = [['home', 'Home'], ['times', 'Prayer times'], ['events', 'Events'], ['donate', 'Donate'], ['more', 'More']];
@@ -70,6 +70,7 @@ function Shell() {
   return (
     <View style={s.app}>
       <StatusBar style="light" />
+      <Glow id="screen" spots={[[0, 0, 340, 0.2], [430, 560, 320, 0.16]]} />
       <View style={{ flex: 1 }}>{p || screen[tab]}</View>
       {page?.where !== 'live' && <PlayingBar open={open} style={ios && { position: 'absolute', left: 16, right: 16, bottom: Math.max(bottom - 8, 14) + 70, borderRadius: 24 }} />}
       <View accessibilityRole="tablist" style={ios ? [s.pill, { bottom: Math.max(bottom - 8, 14) }] : [s.bar, { paddingBottom: bottom + 8 }]}>
@@ -78,7 +79,7 @@ function Shell() {
           return (
             <Tap key={id} label={name} selected={on} accessibilityRole="tab" onPress={() => open(id)} style={[s.tab, ios && on && s.pillOn]}>
               {/* `key`: Android squares off the corners if this view gains its colour after it is first drawn. */}
-              <View key={String(on)} style={!ios && [s.mark, on && s.markOn]}><Icon n={id} color={on ? C.navy : C.soft} fill={on && id === 'home' ? C.navy : 'none'} /></View>
+              <View key={String(on)} style={!ios && [s.mark, on && s.markOn]}><Icon n={id} color={on ? C.brass : C.soft} fill={on && id === 'home' ? C.brass : 'none'} /></View>
               <T maxFontSizeMultiplier={1.1} numberOfLines={1} s={on ? 'bold' : undefined} style={s.label}>{name}</T>
             </Tap>
           );
@@ -99,12 +100,12 @@ export default function App() {
 }
 
 const s = StyleSheet.create({
-  app: { flex: 1, backgroundColor: C.cloud, width: '100%', maxWidth: Platform.OS === 'web' ? 480 : undefined, alignSelf: 'center', overflow: 'hidden' },
-  pill: { position: 'absolute', left: 16, right: 16, height: 62, flexDirection: 'row', padding: 4, borderRadius: 31, backgroundColor: '#FAFBFD', shadowColor: C.ink, shadowOpacity: 0.18, shadowRadius: 16, shadowOffset: { width: 0, height: 6 } },
-  bar: { flexDirection: 'row', backgroundColor: C.white, paddingTop: 8 },
+  app: { flex: 1, backgroundColor: C.ink, width: '100%', maxWidth: Platform.OS === 'web' ? 480 : undefined, alignSelf: 'center', overflow: 'hidden' },
+  pill: { position: 'absolute', left: 16, right: 16, height: 62, flexDirection: 'row', padding: 4, borderRadius: 31, backgroundColor: C.navy, borderWidth: 1, borderColor: C.line, shadowColor: '#000', shadowOpacity: 0.4, shadowRadius: 16, shadowOffset: { width: 0, height: 6 } },
+  bar: { flexDirection: 'row', backgroundColor: C.navy, borderTopWidth: 1, borderTopColor: C.line, paddingTop: 8 },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 27, minHeight: 52 },
-  pillOn: { backgroundColor: '#DFE3EB' },
+  pillOn: { backgroundColor: C.tint },
   mark: { width: 58, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
-  markOn: { backgroundColor: '#D3DAEA' },
+  markOn: { backgroundColor: C.tint },
   label: { fontSize: 12, lineHeight: 16 },
 });

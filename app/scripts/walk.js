@@ -6,7 +6,7 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
   const phone = async (name, w, h, ua, at) => {
     const c = await b.newContext({ viewport: { width: w, height: h }, userAgent: ua, timezoneId: 'Europe/London', hasTouch: true }), p = await c.newPage();
     p.on('pageerror', e => errors.push(`${name}: ${e}`)); p.on('console', m => m.type() === 'error' && errors.push(`${name}: ${m.text()}`));
-    await p.goto(`http://localhost:8099/?at=${at}`); await p.getByText('Begins and').first().waitFor();
+    await p.goto(`http://localhost:8099/?at=${at}`); await p.getByText('Begins, then').first().waitFor();
     p.pic = n => p.waitForTimeout(150).then(() => p.screenshot({ path: `${out}/${name}-${n}.png` }));
     p.tap1 = (r, n, o) => p.getByRole(r, { name: n, ...o }).first().click();
     p.sees = async t => assert(await p.getByText(t).first().isVisible(), `${name}: cannot see "${t}"`);
@@ -26,9 +26,9 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
     await p.tap1('tab', 'Events'); await p.sees('December 2026'); await p.sees('Coming up'); await p.pic('events'); await p.tap1('button', /^26 December 2026/); await p.sees('Saturday 26 December'); assert(!await p.getByRole('button', { name: /Weekly talk/ }).count()); await p.tap1('button', 'Show all');
     await p.tap1('button', 'Next month'); await p.sees('January 2027'); await p.pic('events-next'); await p.tap1('button', 'Previous month'); await p.tap1('button', /Weekly talk/); await p.pic('event'); await p.tap1('button', 'Back');
     await p.tap1('tab', 'Home'); await p.tap1('button', 'Listen live'); await p.pic('live'); assert.match(await p.getByRole('link', { name: /Play the live/ }).getAttribute('href'), /radioca\.st/); await p.tap1('button', 'Back');
-    await p.getByText('Become a member').scrollIntoViewIfNeeded(); await p.pic('links'); assert.equal(await p.getByRole('link').count(), 5); await p.tap1('button', 'Month timetable'); await p.sees('December 2026'); await p.sees('8 Tu');
+    await p.getByText('Become a member').scrollIntoViewIfNeeded(); await p.pic('links'); assert.equal(await p.getByRole('link').count(), 5); await p.tap1('button', 'Prayer reminders'); await p.sees('How long before?');
     await p.tap1('tab', 'More'); await p.pic('more'); await p.tap1('button', /Prayer reminders/); await p.getByRole('switch', { name: 'Remind me for Fajr' }).click(); await p.pic('reminders');
-    await p.reload(); await p.getByText('Begins and').first().waitFor(); await p.tap1('tab', 'More'); await p.tap1('button', /Prayer reminders/); assert(await p.getByRole('switch', { name: 'Remind me for Fajr' }).isChecked(), 'reminder choice was not remembered');
+    await p.reload(); await p.getByText('Begins, then').first().waitFor(); await p.tap1('tab', 'More'); await p.tap1('button', /Prayer reminders/); assert(await p.getByRole('switch', { name: 'Remind me for Fajr' }).isChecked(), 'reminder choice was not remembered');
     await p.tap1('button', 'Back'); await p.tap1('button', /Our new masjid/); await p.pic('build'); await p.tap1('button', 'Back'); await p.tap1('button', /About this/); await p.pic('about');
     const wide = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth); assert(!wide, `${name} scrolls sideways`);
   };

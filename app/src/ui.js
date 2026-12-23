@@ -1,8 +1,9 @@
 import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Path } from 'react-native-svg';
+import Svg, { Defs, G as Group, LinearGradient, Path, Pattern, RadialGradient, Rect, Stop } from 'react-native-svg';
 
-export const C = { navy: '#16264A', brass: '#CC9A3E', cloud: '#EAEDF3', ink: '#0B1428', soft: '#4A5570', sand: '#F7EEDD', sandLine: '#E6CD9F', line: '#DDE1EA', white: '#fff' };
+// Brand navy, ink and brass. Text on brass is always ink; everything else sits on navy.
+export const C = { navy: '#16264A', ink: '#0B1428', brass: '#CC9A3E', white: '#fff', soft: '#BCC5D8', card: '#132041', tint: '#24365F', line: '#31426A', glow: '#2B2A37', glowLine: '#7A6440' };
 export const F = { head: 'ElMessiri-SemiBold', body: 'Hanken-Regular', semi: 'Hanken-SemiBold', bold: 'Hanken-Bold', arabic: 'Amiri' };
 // The iPhone look, or the Android look. In a browser, follow the phone it is running on.
 export const ios = Platform.OS === 'ios' || (Platform.OS === 'web' && !/Android/i.test(navigator.userAgent));
@@ -32,8 +33,8 @@ const G = {
   p4: 'M19.5 14.8A8 8 0 1 1 10 4.3a6.6 6.6 0 0 0 9.5 10.5ZM17.6 3.4v4M15.6 5.4h4',
   sunrise: 'M2.5 18.5h19M7 18.5a5 5 0 0 1 10 0M12 9.8v-6M9.5 6 12 3.5 14.5 6M4.6 11.4l1.5 1.3M19.4 11.4l-1.5 1.3',
 };
-export const Icon = ({ n, size = 24, color = C.navy, fill = 'none' }) => (
-  <Svg width={size} height={size} viewBox="0 0 24 24"><Path d={G[n]} stroke={color} fill={fill} strokeWidth={n === 'more' ? 3.2 : 1.8} strokeLinecap="round" strokeLinejoin="round" /></Svg>
+export const Icon = ({ n, size = 24, color = C.white, fill = 'none' }) => (
+  <Svg width={size} height={size} viewBox="0 0 24 24" style={{ position: 'relative' }}><Path d={G[n]} stroke={color} fill={fill} strokeWidth={n === 'more' ? 3.2 : 1.8} strokeLinecap="round" strokeLinejoin="round" /></Svg>
 );
 
 // Text grows with the phone's own text-size setting, up to a third bigger, so the layout holds.
@@ -41,9 +42,9 @@ export const T = ({ s, style, ...p }) => <Text maxFontSizeMultiplier={1.3} {...p
 const t = StyleSheet.create({
   body: { fontFamily: F.body, fontSize: 16, lineHeight: 23, color: C.soft, includeFontPadding: false },
   h1: { fontFamily: F.head, fontSize: 28, lineHeight: 36, color: C.white },
-  h2: { fontFamily: F.head, fontSize: 21, lineHeight: 28, color: C.navy },
-  strong: { fontFamily: F.semi, color: C.navy },
-  bold: { fontFamily: F.bold, color: C.navy },
+  h2: { fontFamily: F.head, fontSize: 21, lineHeight: 28, color: C.white },
+  strong: { fontFamily: F.semi, color: C.white },
+  bold: { fontFamily: F.bold, color: C.white },
 });
 
 export const Tap = ({ label, selected, style, children, ...p }) => (
@@ -52,13 +53,36 @@ export const Tap = ({ label, selected, style, children, ...p }) => (
 );
 
 export const Button = ({ title, quiet, style, disabled, ...p }) => (
-  <Tap disabled={disabled} {...p} style={[u.button, quiet && u.quiet, disabled && { opacity: 0.4 }, style]}>
-    <T s="bold" style={{ fontSize: 17, color: quiet ? C.navy : C.white }}>{title}</T>
+  <Tap disabled={disabled} {...p} style={[u.button, quiet && u.quiet, disabled && u.quiet, disabled && { borderColor: C.line }, style]}>
+    <T s="bold" style={{ fontSize: 17, color: disabled ? C.soft : quiet ? C.white : C.ink }}>{title}</T>
   </Tap>
 );
 
+// A soft brass light behind the screens and in the corner of a card. `id` must be different for each size.
+export const Glow = ({ id, spots }) => (
+  <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+    <Svg width="100%" height="100%">
+      <Defs>{spots.map(([x, y, size, strength], i) => <RadialGradient key={i} id={id + i} gradientUnits="userSpaceOnUse" cx={x} cy={y} r={size}><Stop offset="0" stopColor={C.brass} stopOpacity={strength} /><Stop offset="1" stopColor={C.brass} stopOpacity="0" /></RadialGradient>)}</Defs>
+      {spots.map((_, i) => <Rect key={i} width="100%" height="100%" fill={`url(#${id + i})`} />)}
+    </Svg>
+  </View>
+);
+
+// Brass with a faint eight-pointed star pattern.
+export const Brass = () => (
+  <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+    <Svg width="100%" height="100%">
+      <Defs>
+        <LinearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#DDB362" /><Stop offset="1" stopColor="#BE8B33" /></LinearGradient>
+        <Pattern id="stars" width="36" height="36" patternUnits="userSpaceOnUse"><Group fill="none" stroke={C.ink} strokeOpacity="0.09" strokeWidth="1"><Path d="M8 8h20v20H8Z" /><Path d="M18 3.9 32.1 18 18 32.1 3.9 18ZM0 18h3.900M32.1 18H36M18 0v3.900M18 32.100V36" /></Group></Pattern>
+      </Defs>
+      <Rect width="100%" height="100%" fill="url(#brass)" /><Rect width="100%" height="100%" fill="url(#stars)" />
+    </Svg>
+  </View>
+);
+
 export const Card = ({ style, ...p }) => <View {...p} style={[u.card, style]} />;
-export const Note = ({ children, style }) => <View style={[u.note, style]}><T style={{ color: C.ink }}>{children}</T></View>;
+export const Note = ({ children, style }) => <View style={[u.note, style]}><T style={{ color: C.white }}>{children}</T></View>;
 
 export function Header({ title, onBack, children }) {
   const { top } = useSafeAreaInsets();
@@ -66,7 +90,7 @@ export function Header({ title, onBack, children }) {
     <View style={[u.header, { paddingTop: top + 12 }]}>
       <View style={u.headerRow}>
         {onBack && <Tap label="Back" onPress={onBack} hitSlop={8} style={u.back}><Icon n="back" color={C.white} /></Tap>}
-        <T s="h1" accessibilityRole="header" style={{ flex: 1 }}>{title}</T>
+        <T s="h1" accessibilityRole="header" style={u.title}>{title}</T>
       </View>
       {children}
     </View>
@@ -74,12 +98,12 @@ export function Header({ title, onBack, children }) {
 }
 
 // Two or three choices side by side.
-export const Choice = ({ options, value, onChange, dark }) => (
-  <View style={[u.choice, dark && { backgroundColor: 'rgba(255,255,255,.12)' }]}>
+export const Choice = ({ options, value, onChange }) => (
+  <View style={u.choice}>
     {options.map(o => {
       const on = o === value;
-      return <Tap key={o} selected={on} onPress={() => onChange(o)} style={[u.option, on && { backgroundColor: dark ? C.white : C.navy }]}>
-        <T s="strong" style={{ color: on ? (dark ? C.navy : C.white) : (dark ? C.white : C.navy) }}>{o}</T>
+      return <Tap key={o + on} selected={on} onPress={() => onChange(o)} style={[u.option, on && { backgroundColor: C.brass }]}>
+        <T s="strong" style={{ color: on ? C.ink : C.white }}>{o}</T>
       </Tap>;
     })}
   </View>
@@ -90,22 +114,23 @@ export const web = href => ({ accessibilityRole: 'link', ...(Platform.OS === 'we
 
 export const Row = ({ icon, title, sub, onPress, href, last }) => (
   <Tap {...(href ? web(href) : { onPress })} style={[u.row, !last && u.rowLine]}>
-    <Icon n={icon} />
+    <Icon n={icon} color={C.brass} />
     <View style={{ flex: 1 }}><T s="strong">{title}</T>{sub && <T>{sub}</T>}</View>
     <Icon n="on" size={18} color={C.soft} />
   </Tap>
 );
 
 const u = StyleSheet.create({
-  button: { minHeight: 52, borderRadius: 14, backgroundColor: C.navy, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18 },
-  quiet: { backgroundColor: C.white, borderWidth: 1.5, borderColor: C.navy },
-  card: { backgroundColor: C.white, borderRadius: 18, padding: 16 },
-  note: { backgroundColor: C.sand, borderColor: C.sandLine, borderWidth: 1, borderRadius: 12, padding: 12 },
-  header: { backgroundColor: C.navy, paddingHorizontal: 16, paddingBottom: 14 },
+  button: { minHeight: 52, borderRadius: 26, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18 },
+  quiet: { backgroundColor: C.card, borderWidth: 1, borderColor: C.soft },
+  card: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 18, padding: 16 },
+  note: { backgroundColor: C.glow, borderColor: C.glowLine, borderWidth: 1, borderRadius: 12, padding: 12 },
+  header: { paddingHorizontal: 16, paddingBottom: 14 },
+  title: { flex: 1, textAlign: 'center', fontSize: 25, paddingHorizontal: 48 },
   headerRow: { flexDirection: 'row', alignItems: 'center', minHeight: 44 },
-  back: { width: 40, height: 44, marginLeft: -8, justifyContent: 'center' },
-  choice: { flexDirection: 'row', backgroundColor: C.white, borderRadius: 14, padding: 4 },
-  option: { flex: 1, minHeight: 44, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  back: { position: 'absolute', left: 0, zIndex: 1, width: 44, height: 44, borderRadius: 22, backgroundColor: C.card, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
+  choice: { flexDirection: 'row', backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 27, padding: 4 },
+  option: { flex: 1, minHeight: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, minHeight: 60 },
   rowLine: { borderBottomWidth: 1, borderBottomColor: C.line },
 });

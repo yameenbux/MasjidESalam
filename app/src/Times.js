@@ -15,7 +15,7 @@ export default function Times({ now, open, start }) {
   const change = v => { setView(v); setOffset(0); };
   return (
     <View style={{ flex: 1 }}>
-      <Header title="Prayer times"><View style={{ marginTop: 8 }}><Choice dark options={['Day', 'Month']} value={view} onChange={change} /></View></Header>
+      <Header title="Prayer times"><View style={{ marginTop: 8 }}><Choice options={['Day', 'Month']} value={view} onChange={change} /></View></Header>
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ios ? 120 : 24, gap: 12 }}>
         <View style={s.date}>
           <Tap label={month ? 'Previous month' : 'Previous day'} onPress={() => move(-1)} style={s.arrow}><Icon n="back" /></Tap>
@@ -33,11 +33,11 @@ export default function Times({ now, open, start }) {
           <Card style={{ paddingVertical: 6 }}>
             <View style={[s.row, s.line, { minHeight: 40 }]}><View style={{ flex: 1 }} /><T style={s.cell}>Begins</T><T s="bold" style={s.cell}>Jama‘ah</T></View>
             {NAMES.map((name, i) => {
-              const on = offset === 0 && !n.tomorrow && n.i === i, c = on && { color: C.white };
+              const on = offset === 0 && !n.tomorrow && n.i === i, c = on && { color: C.ink };
               return (
                 <View key={name + on}>
                   <View accessible accessibilityLabel={`${name} begins ${clock(d.begins[i])}, jama\u2018ah ${clock(d.jamaah[i])} ${ampm(d.jamaah[i])}`} style={[s.row, on ? s.on : i < 4 && s.line]}>
-                    <Icon n={`p${i}`} color={on ? C.brass : C.navy} />
+                    <Icon n={`p${i}`} color={on ? C.ink : C.brass} />
                     <T s="strong" style={[{ flex: 1, fontSize: 18 }, c]}>{name}</T>
                     <T style={[s.cell, { fontSize: 18 }, c]}>{clock(d.begins[i])}</T>
                     <T s="bold" style={[s.cell, { fontSize: 20 }, c]}>{clock(d.jamaah[i])}</T>
@@ -64,9 +64,9 @@ function Month({ date, now, show, setShow }) {
       {Array.from({ length: count }, (_, i) => {
         const d = day(table, addDays(date, i)), on = key(d.date) === key(now), friday = d.date.getDay() === 5;
         return (
-          <View key={`${key(d.date)}${on}`} style={[s.mrow, friday && { backgroundColor: C.sand }, on && { backgroundColor: C.navy }]}>
-            <T maxFontSizeMultiplier={1.05} s="strong" style={[s.mday, on && { color: C.white }]}>{i + 1} {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'][d.date.getDay()]}</T>
-            {(show === 'Begins' ? d.begins : d.jamaah).map((t, j) => <T key={j} maxFontSizeMultiplier={1.05} style={[s.mcell, { color: on ? C.white : C.ink }]}>{clock(t)}</T>)}
+          <View key={`${key(d.date)}${on}`} style={[s.mrow, friday && { backgroundColor: C.glow }, on && { backgroundColor: C.brass }]}>
+            <T maxFontSizeMultiplier={1.05} s="strong" style={[s.mday, on && { color: C.ink }]}>{i + 1} {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'][d.date.getDay()]}</T>
+            {(show === 'Begins' ? d.begins : d.jamaah).map((t, j) => <T key={j} maxFontSizeMultiplier={1.05} style={[s.mcell, { color: on ? C.ink : C.white }]}>{clock(t)}</T>)}
           </View>
         );
       })}
@@ -76,13 +76,13 @@ function Month({ date, now, show, setShow }) {
 
 const s = StyleSheet.create({
   date: { flexDirection: 'row', alignItems: 'center' },
-  arrow: { width: 48, height: 48, borderRadius: 14, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
+  arrow: { width: 48, height: 48, borderRadius: 24, backgroundColor: C.card, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
   today: { alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: 16 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, paddingHorizontal: 8 },
   line: { borderBottomWidth: 1, borderBottomColor: C.line },
-  on: { backgroundColor: C.navy, borderRadius: 13 },
+  on: { backgroundColor: C.brass, borderRadius: 13 },
   cell: { width: 74, textAlign: 'right' },
-  rise: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 38, marginVertical: 6, borderRadius: 12, backgroundColor: C.sand, borderWidth: 1, borderColor: C.sandLine },
+  rise: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 38, marginVertical: 6, borderRadius: 19, backgroundColor: C.glow, borderWidth: 1, borderColor: C.glowLine },
   mrow: { flexDirection: 'row', alignItems: 'center', minHeight: 36, borderRadius: 9 },
   mday: { width: 52, paddingLeft: 6, fontSize: 15 },
   mcell: { flex: 1, textAlign: 'center', fontSize: 15 },
