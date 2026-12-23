@@ -11,7 +11,7 @@ Start with `masjid-e-salaam-brand-guidelines.pdf`.
 | `icons/` | App icons, browser tab icons and profile pictures |
 | `pattern/` | The doorway pattern |
 | `tokens.css` | Colours and fonts for the website and app |
-| `options/` | Two more logos and colour alternatives for the mosque to choose from. Not final |
+| `options/` | Three more logos and colour alternatives for the mosque to choose from. Not final |
 | `explored/` | Earlier options, not for use |
 
 Files start with `masjid` or `madrasah`. `reversed` is for dark backgrounds. Sizes are the height of the arch, not the name.
