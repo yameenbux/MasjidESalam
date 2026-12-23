@@ -1,3 +1,4 @@
+import * as NavigationBar from 'expo-navigation-bar';
 import { createContext, useContext, useEffect } from 'react';
 import { Appearance, Platform, StyleSheet, useColorScheme } from 'react-native';
 import { useSaved } from './store';
@@ -29,6 +30,8 @@ export function LookProvider({ children }) {
   // Tells the phone too, so its keyboard, messages and button strip match.
   useEffect(() => { if (ready && Platform.OS !== 'web') Appearance.setColorScheme(choice === 'auto' ? 'unspecified' : choice); }, [choice, ready]);
   const look = choice === 'auto' ? (phone === 'dark' ? 'dark' : 'light') : choice;
+  // Android's own buttons sit on our bottom bar, and can end up white on white if the app and phone differ. `phone` is here to set them again after it changes.
+  useEffect(() => { if (Platform.OS === 'android' && ready) NavigationBar.setButtonStyleAsync(look === 'dark' ? 'light' : 'dark').catch(() => {}); }, [look, phone, ready]);
   useEffect(() => { if (Platform.OS === 'web') document.body.style.background = LOOKS[look].bg; }, [look]);
   return <Look.Provider value={{ look, choice, setChoice, ready }}>{children}</Look.Provider>;
 }
