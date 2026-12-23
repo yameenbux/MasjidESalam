@@ -31,7 +31,7 @@ const outline=(w,h)=>{const R=ARCH.map(([x,y])=>[w/2*(1+x),y*w]).filter(p=>p[1]<
 const GATE=outline(326,300);
 const app=wide=>`<div class="hero">
  <img class="logo" src="assets/masjid-stacked-reversed.svg" alt=""><div class="bell">${ic('<path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7ZM10 20.5h4"/>').replace('<svg','<svg width="22" height="22"')}</div>
- <div class="gate"><svg viewBox="-6 -8 338 290" fill="none" stroke-width="7" stroke-linejoin="round"><path d="${GATE}" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".16"/><path d="${GATE}" stroke="#cc9a3e" stroke-linecap="round" pathLength="100" stroke-dasharray="${(DONE*100).toFixed(1)} 200"/></svg>
+ <div class="gate"><svg viewBox="-6 -8 338 290" fill="none" stroke-width="7" stroke-linejoin="round"><path d="${GATE}" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".16"/><path d="${GATE}" stroke="#DDAA2E" stroke-linecap="round" pathLength="100" stroke-dasharray="${(DONE*100).toFixed(1)} 200"/></svg>
  <div class="salam" lang="ar" dir="rtl">السَّلَامُ عَلَيْكُمْ</div><div class="name">Maghrib</div><div class="time">3:57<small>pm</small></div><p>Jama${Q}ah in <b>${LEFT} min</b></p></div></div>
  <div class="sheet"><div class="cap"><div><b>Tuesday 22 December</b><span>13 Rajab 1448 AH</span></div><div class="legend">Begins and <b>jama${Q}ah</b></div></div>
  <section class="today"><div class="cols">${DAY.map((p,i)=>`<div class="${i==NEXT?'on':''}">${ICON[i]}${p[0]}<em>${p[1]}</em><strong>${p[2]}</strong></div>`).join('')}</div></section>
