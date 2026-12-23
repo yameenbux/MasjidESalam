@@ -67,13 +67,14 @@ export default function Home({ now, open, unread }) {
           </View>
           <View style={s.cols}>
           {NAMES.map((name, i) => {
-            const on = i === n.i && !n.tomorrow, soft = on && { color: C.white };
+            const on = i === n.i && !n.tomorrow;
             return (
-              <View key={name + on} style={[s.col, on && s.colOn]}>
-                <Icon n={`p${i}`} color={on ? C.brass : C.soft} />
-                <T maxFontSizeMultiplier={1.05} style={[s.cell, soft]}>{name}</T>
-                <T maxFontSizeMultiplier={1.05} style={[s.cell, soft]}>{clock(d.begins[i])}</T>
-                <T maxFontSizeMultiplier={1.05} style={[s.cell, { fontFamily: F.bold, fontSize: 18, color: on ? C.white : C.text }]}>{clock(d.jamaah[i])}</T>
+              <View key={name + on} style={s.col}>
+                {on && <View style={s.halo}><Glow id="next" spots={[[48, 48, 48, 0.48]]} /></View>}
+                <T maxFontSizeMultiplier={1.05} s={on ? 'bold' : undefined} style={s.cell}>{name}</T>
+                <View style={s.sun}><Icon n={`p${i}`} size={30} color={on ? C.next : C.soft} /></View>
+                <T maxFontSizeMultiplier={1.05} style={[s.cell, on && { color: C.text }]}>{clock(d.begins[i])}</T>
+                <T maxFontSizeMultiplier={1.05} s="bold" style={[s.cell, { fontSize: 18 }]}>{clock(d.jamaah[i])}</T>
               </View>
             );
           })}
@@ -135,9 +136,10 @@ const useS = themed(C => ({
   today: { borderRadius: 20, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
   band: { flexDirection: 'row', alignItems: 'center', minHeight: 70, paddingHorizontal: 16, paddingVertical: 9, borderRadius: 18, overflow: 'hidden' },
   cols: { flexDirection: 'row', padding: 6, paddingBottom: 0 },
-  col: { flex: 1, alignItems: 'center', paddingVertical: 9, borderRadius: 13 },
-  colOn: { backgroundColor: C.tint },
-  cell: { fontSize: 16, lineHeight: 23 },
+  col: { flex: 1, alignItems: 'center', paddingTop: 8, paddingBottom: 6 },
+  sun: { width: 30, height: 30, marginVertical: 8 },
+  halo: { position: 'absolute', left: '50%', marginLeft: -48, top: 6, width: 96, height: 96 },
+  cell: { fontSize: 16, lineHeight: 23, zIndex: 1 },
   cap: { textAlign: 'center', fontSize: 15, lineHeight: 21, paddingTop: 2, paddingBottom: 9 },
   rise: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 9, minHeight: 42, borderRadius: 21, backgroundColor: C.note, borderWidth: 1, borderColor: C.noteLine },
   give: { flexDirection: 'row', gap: 12, marginTop: 11, paddingHorizontal: 12, borderRadius: 20, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line, alignItems: 'flex-end' },

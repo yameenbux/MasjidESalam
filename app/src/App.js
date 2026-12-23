@@ -79,7 +79,7 @@ function Shell() {
         {TABS.map(([id, name]) => {
           const on = tab === id;
           return (
-            <Tap key={id} label={name} selected={on} accessibilityRole="tab" onPress={() => open(id)} style={[s.tab, ios && on && s.pillOn]}>
+            <Tap key={id} label={name} selected={on} accessibilityRole="tab" onPress={() => open(id)} style={[s.tab, id === 'times' && { flex: 1.25 }, ios && on && s.pillOn]}>
               {/* `key`: Android squares off the corners if this view gains its colour after it is first drawn. */}
               <View key={String(on)} style={!ios && [s.mark, on && s.markOn]}><Icon n={id} color={on ? C.tabIcon : C.soft} fill={on && id === 'home' ? C.tabIcon : 'none'} /></View>
               <T maxFontSizeMultiplier={1.1} numberOfLines={1} s={on ? 'bold' : undefined} style={s.label}>{name}</T>
