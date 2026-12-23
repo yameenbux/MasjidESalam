@@ -63,12 +63,12 @@ function Shell() {
     return () => sub.remove();
   }, [page, tab]);
 
-  const unread = readReady ? NOTICES.filter(n => !read.includes(n.id)).length : 0;
+  const news = readReady ? NOTICES.filter(n => !read.includes(n.id)) : [];
   const p = page && {
     live: <Live now={now} open={open} onBack={back} />, notices: <Notices onBack={back} />, build: <Build onBack={back} open={open} />, about: <About onBack={back} />,
     reminders: <Reminders prefs={prefs} setPrefs={setPrefs} onBack={back} />, event: <Event e={page.what} onBack={back} />,
   }[page.where];
-  const screen = { home: <Home now={now} open={open} unread={unread} />, times: <Times now={now} open={open} start={view} />, events: <Events now={now} open={open} />, donate: <Donate start={gift} open={open} />, more: <More open={open} /> };
+  const screen = { home: <Home now={now} open={open} news={news} />, times: <Times now={now} open={open} start={view} />, events: <Events now={now} open={open} />, donate: <Donate start={gift} open={open} />, more: <More open={open} /> };
   return (
     <View style={s.app}>
       <StatusBar style="light" />

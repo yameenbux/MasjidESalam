@@ -21,12 +21,13 @@ const length = pts => pts.slice(1).reduce((sum, [x, y], i) => sum + Math.hypot(x
 const GATE = arch(326, 272), GATE_D = line(GATE), GATE_LEN = length(GATE);
 const FRAME_D = line(arch(110, 112.75)) + 'Z';
 
-const UNDER = 35; // how far the dark top carries on behind the prayer card
+const UNDER = 20; // how far the dark top carries on behind the prayer card
 
-export default function Home({ now, open, unread }) {
+export default function Home({ now, open, news }) {
   const { C, s } = useS();
   const { top } = useSafeAreaInsets(), { width } = useWindowDimensions();
   const gap = Math.max(0, 24 - top); // the status bar's own space is kept outside the scrolling page
+  const [weekday, ...date] = longDate(now).split(' ');
   const n = next(table, now), d = n.today;
   const k = Math.min(1, (Math.min(width, 430) - 32) / 338); // shrink the arch on narrow phones
   const time = `${clock(n.time)} ${ampm(n.time)}`;
@@ -37,10 +38,11 @@ export default function Home({ now, open, unread }) {
         <View style={[s.logo, { top: gap + (ios ? 0 : 4) }]} accessible accessibilityRole="image" accessibilityLabel="Masjid-e-Salaam, Bolton">
           <SvgXml xml={LOGO} width={77.8} height={90} />
         </View>
-        <Tap label={unread ? `Announcements, ${unread} new` : 'Announcements'} onPress={() => open('notices')} style={[s.bell, { top: gap + 12, borderRadius: 22 }]}>
-          <Icon n="bell" size={22} color={C.white} />
-          {!!unread && <View style={s.dot} />}
-        </Tap>
+        <View style={[s.when, { top: gap + 12 }]} accessible>
+          <T maxFontSizeMultiplier={1.1} s="h2" style={s.whenDay}>{weekday}</T>
+          <T maxFontSizeMultiplier={1.1} s="h2" style={s.whenDay}>{date.join(' ')}</T>
+          <T maxFontSizeMultiplier={1.1} style={s.whenIslamic}>{d.hijri || 'Sample times'}</T>
+        </View>
         <View style={{ width: 338 * k, height: 280 * k }}>
           <View style={[s.gate, { transform: [{ scale: k }] }]} accessible accessibilityLabel={`${NAMES[n.i]} jama\u2018ah ${n.tomorrow ? 'tomorrow ' : ''}at ${time}, in ${span(n.left)}`}>
             <Svg width={338} height={280} viewBox="-6 -8 338 280" style={StyleSheet.absoluteFill}>
@@ -59,12 +61,21 @@ export default function Home({ now, open, unread }) {
       </View>
 
       <View style={{ paddingHorizontal: 16, marginTop: -UNDER }}>
-        <Tap label="Open prayer times" onPress={() => open('times')} style={s.today}>
+        <View style={s.today}>
           <View style={s.band}>
             <Brass />
-            <View style={{ flex: 1 }}><T s="h2" style={{ color: C.ink }}>{longDate(now)}</T><T s="strong" style={{ color: C.ink }}>{d.hijri || 'Sample times'}</T></View>
-            <Icon n="on" size={20} color={C.ink} />
+            {news.length ? (
+              <Tap label={`Announcements, ${news.length} new`} hitSlop={4} onPress={() => open('notices')} style={s.bandRow}>
+                <Icon n="bell" size={20} color={C.ink} />
+                <T maxFontSizeMultiplier={1.1} s="strong" numberOfLines={1} style={s.bandText}>{news[0].title}</T>
+                <View style={s.count}><T maxFontSizeMultiplier={1.1} s="bold" style={s.countText}>{news.length} new</T></View>
+              </Tap>
+            ) : <>
+              <Tap label="Today’s prayer times" hitSlop={4} onPress={() => open('times')} style={s.bandRow}><T maxFontSizeMultiplier={1.1} s="strong" style={s.bandText}>Today’s prayer times</T></Tap>
+              <Tap label="Announcements" hitSlop={4} onPress={() => open('notices')} style={s.bandBell}><Icon n="bell" size={20} color={C.ink} /></Tap>
+            </>}
           </View>
+          <Tap label="Open prayer times" onPress={() => open('times')}>
           <View style={s.cols}>
           {NAMES.map((name, i) => {
             const on = i === n.i && !n.tomorrow;
@@ -80,7 +91,8 @@ export default function Home({ now, open, unread }) {
           })}
           </View>
           <T style={s.cap}>Begins, then <T s="bold">jama‘ah</T></T>
-        </Tap>
+          </Tap>
+        </View>
         <View style={s.rise}><Icon n="sunrise" size={22} color={C.brass} /><T s="bold">Sunrise {clock(d.sunrise)}</T><T>Fajr ends</T></View>
         {d.sample && <T style={{ marginTop: 8 }}>These are the 2026 times, shown as a sample until the app has the new timetable.</T>}
 
@@ -124,8 +136,9 @@ export default function Home({ now, open, unread }) {
 const useS = themed(C => ({
   hero: { alignItems: 'center', backgroundColor: C.hero, paddingBottom: UNDER },
   logo: { position: 'absolute', left: 18 },
-  bell: { position: 'absolute', right: 18, width: 44, height: 44, alignItems: 'center', justifyContent: 'center', backgroundColor: C.heroButton, borderWidth: 1, borderColor: C.heroLine, zIndex: 2 },
-  dot: { position: 'absolute', top: 10, right: 11, width: 10, height: 10, borderRadius: 5, backgroundColor: C.brass, borderWidth: 2, borderColor: C.navy },
+  when: { position: 'absolute', right: 18, maxWidth: 156, alignItems: 'flex-end' },
+  whenDay: { fontSize: 18, lineHeight: 24, color: C.white },
+  whenIslamic: { fontSize: 15, lineHeight: 21, color: C.heroSoft, textAlign: 'right' },
   gate: { width: 338, height: 280, transformOrigin: 'top left', alignItems: 'center', paddingTop: 78 },
   salam: { fontFamily: F.arabic, fontSize: 24, lineHeight: 42, color: C.brass, writingDirection: 'rtl' },
   name: { fontFamily: F.head, fontSize: 29, lineHeight: 34, color: C.white },
@@ -134,7 +147,12 @@ const useS = themed(C => ({
   ampm: { fontFamily: F.head, fontSize: 25, lineHeight: 32, marginBottom: 11, marginLeft: 5, color: C.white },
   left: { fontSize: 19, lineHeight: 25, color: C.heroSoft },
   today: { borderRadius: 20, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
-  band: { flexDirection: 'row', alignItems: 'center', minHeight: 70, paddingHorizontal: 16, paddingVertical: 9, borderRadius: 18, overflow: 'hidden' },
+  band: { flexDirection: 'row', height: 40, borderRadius: 18, overflow: 'hidden' },
+  bandRow: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 9, paddingLeft: 14, paddingRight: 9 },
+  bandText: { flex: 1, color: C.ink },
+  bandBell: { width: 48, alignItems: 'center', justifyContent: 'center' },
+  count: { backgroundColor: C.ink, borderRadius: 12, paddingHorizontal: 9, height: 24, justifyContent: 'center' },
+  countText: { color: C.white, fontSize: 14, lineHeight: 18 },
   cols: { flexDirection: 'row', padding: 6, paddingBottom: 0 },
   col: { flex: 1, alignItems: 'center', paddingTop: 8, paddingBottom: 6 },
   sun: { width: 30, height: 30, marginVertical: 8 },
