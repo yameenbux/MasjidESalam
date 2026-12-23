@@ -11,12 +11,12 @@ export const B = { navy: '#16264A', ink: '#0B1428', brass: '#CC9A3E', white: '#f
 const LOOKS = {
   light: {
     ...B, bg: '#EAEDF3', hero: B.navy, heroButton: '#2B3A5B', heroLine: '#2B3A5B', heroChoice: '#2B3A5B', heroOn: B.white, heroOnText: B.navy, heroSoft: '#DFE4EF',
-    text: B.navy, soft: '#4A5570', icon: B.navy, card: B.white, line: '#DDE1EA', edge: B.navy, accent: B.navy, onAccent: B.white, accentIcon: B.brass, tint: B.navy, next: B.navy, feature: B.navy,
+    text: B.navy, soft: '#4A5570', icon: B.navy, card: B.white, line: '#DDE1EA', rule: '#C3CADB', edge: B.navy, accent: B.navy, onAccent: B.white, accentIcon: B.brass, tint: B.navy, next: B.navy, feature: B.navy,
     note: '#F7EEDD', noteLine: '#E6CD9F', chip: '#D9DFEC', bar: B.white, tabIcon: B.navy, off: '#B4BBCB',
   },
   dark: {
     ...B, bg: B.ink, hero: 'transparent', heroButton: '#132041', heroLine: '#31426A', heroChoice: '#132041', heroOn: B.brass, heroOnText: B.ink, heroSoft: '#BCC5D8',
-    text: B.white, soft: '#BCC5D8', icon: B.brass, card: '#132041', line: '#31426A', edge: '#BCC5D8', accent: B.brass, onAccent: B.ink, accentIcon: B.ink, tint: '#24365F', next: '#F0C877', feature: '#132041',
+    text: B.white, soft: '#BCC5D8', icon: B.brass, card: '#132041', line: '#31426A', rule: '#34436B', edge: '#BCC5D8', accent: B.brass, onAccent: B.ink, accentIcon: B.ink, tint: '#24365F', next: '#F0C877', feature: '#132041',
     note: '#2B2A37', noteLine: '#7A6440', chip: '#24365F', bar: B.navy, tabIcon: B.brass, off: '#56648A',
   },
 };

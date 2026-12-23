@@ -23,6 +23,12 @@ const FRAME_D = line(arch(110, 112.75)) + 'Z';
 
 const UNDER = 20; // how far the dark top carries on behind the prayer card
 
+// A heading with a line running on beside it, so each part of the page has a clear start.
+function Section({ title }) {
+  const { s } = useS();
+  return <View style={s.section}><T s="h2" accessibilityRole="header">{title}</T><View style={s.beside} /></View>;
+}
+
 export default function Home({ now, open, news }) {
   const { C, s } = useS();
   const { top } = useSafeAreaInsets(), { width } = useWindowDimensions();
@@ -67,6 +73,7 @@ export default function Home({ now, open, news }) {
           <T maxFontSizeMultiplier={1.1} s="h2" style={s.date}>{date}</T>
           <T maxFontSizeMultiplier={1.1} s="strong" style={{ color: C.ink }}>{islamic}</T>
         </Tap>
+        <Section title="Today" />
         <Tap label="Open prayer times" onPress={() => open('times')} style={s.today}>
         <View style={s.cols}>
         {NAMES.map((name, i) => {
@@ -82,7 +89,8 @@ export default function Home({ now, open, news }) {
         })}
         </View>
         </Tap>
-        <View style={s.rise}><Icon n="sunrise" size={22} color={C.brass} /><T s="bold">Sunrise {clock(d.sunrise)}</T><T>Fajr ends</T></View>
+        <View style={s.rise}><Icon n="sunrise" size={17} color={C.brass} /><T s="bold" style={s.riseText}>Sunrise {clock(d.sunrise)}</T><T style={s.riseText}>Fajr ends</T></View>
+        <View style={s.rule} />
         {d.sample && <T style={{ marginTop: 8 }}>These are the 2026 times, shown as a sample until the app has the new timetable.</T>}
 
         <ListenBar open={open} />
@@ -106,7 +114,7 @@ export default function Home({ now, open, news }) {
           </View>
         </View>
 
-        <T s="h2" accessibilityRole="header" style={{ marginTop: 18, marginBottom: 8 }}>Quick links</T>
+        <Section title="Quick links" />
         <View style={s.links}>
           {LINKS.map(l => (
             <Tap key={l.name} label={l.name} {...(l.href ? web(l.href) : { onPress: () => open(l.go, l.what) })} style={s.link}>
@@ -135,7 +143,7 @@ const useS = themed(C => ({
   time: { fontFamily: F.head, fontSize: 84, lineHeight: 84, letterSpacing: -1.5, color: C.white },
   ampm: { fontFamily: F.head, fontSize: 28, lineHeight: 32, marginBottom: 6, marginLeft: 5, color: C.white },
   left: { fontSize: 19, lineHeight: 25, color: C.heroSoft },
-  today: { marginTop: 9, borderRadius: 20, backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
+  today: { borderRadius: 20, backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
   band: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 42, paddingHorizontal: 16, borderRadius: 21, overflow: 'hidden' },
   tall: { flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center', paddingVertical: 7 },
   date: { fontSize: 20.5, lineHeight: 26, color: C.ink },
@@ -143,7 +151,11 @@ const useS = themed(C => ({
   col: { flex: 1, alignItems: 'center', paddingVertical: 5, borderRadius: 15, borderWidth: 2, borderColor: 'transparent' },
   sun: { marginVertical: 4 },
   colOn: { borderColor: C.brass, backgroundColor: C.note },
-  rise: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 9, minHeight: 42, borderRadius: 21, backgroundColor: C.note, borderWidth: 1, borderColor: C.noteLine },
+  section: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 14, marginBottom: 7, paddingHorizontal: 4 },
+  beside: { flex: 1, height: 1, marginTop: 3, backgroundColor: C.rule },
+  rule: { height: 1, marginTop: 13, marginBottom: 2, marginHorizontal: 4, backgroundColor: C.rule },
+  rise: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 7, minHeight: 28, borderRadius: 14, backgroundColor: C.note, borderWidth: 1, borderColor: C.noteLine },
+  riseText: { fontSize: 14, lineHeight: 19 },
   give: { flexDirection: 'row', gap: 12, marginTop: 11, paddingHorizontal: 12, borderRadius: 20, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line, alignItems: 'flex-end' },
   links: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   link: { flexGrow: 1, flexBasis: '30%', height: 104, padding: 11, borderRadius: 16, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line, justifyContent: 'space-between' },
