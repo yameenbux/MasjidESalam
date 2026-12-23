@@ -87,6 +87,16 @@ export const Stars = ({ over }) => (
   </View>
 );
 
+// Brand blue, brighter towards the right.
+export const Blue = () => (
+  <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+    <Svg width="100%" height="100%">
+      <Defs><LinearGradient id="blue" x1="0" y1="0" x2="1" y2="0"><Stop offset="0" stopColor="#1D3568" /><Stop offset="1" stopColor="#3B5EA3" /></LinearGradient></Defs>
+      <Rect width="100%" height="100%" fill="url(#blue)" />
+    </Svg>
+  </View>
+);
+
 // Brass with a faint eight-pointed star pattern.
 export const Brass = () => (
   <View pointerEvents="none" style={StyleSheet.absoluteFill}>

@@ -160,7 +160,7 @@ const useS = themed(C => ({
   rule: { height: 1, marginTop: 5, marginBottom: 2, marginHorizontal: 4, backgroundColor: C.rule },
   rise: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 7, minHeight: 28, borderRadius: 14, backgroundColor: C.note, borderWidth: 1, borderColor: C.noteLine },
   riseText: { fontSize: 14, lineHeight: 19 },
-  give: { flexDirection: 'row', gap: 12, marginTop: 11, paddingHorizontal: 12, borderRadius: 20, overflow: 'hidden', backgroundColor: C.feature, borderWidth: 1, borderColor: C.heroLine, alignItems: 'flex-end' },
+  give: { flexDirection: 'row', gap: 12, marginTop: 11, paddingHorizontal: 12, borderRadius: 20, overflow: 'hidden', backgroundColor: C.feature, borderWidth: 1, borderColor: C.featureLine, alignItems: 'flex-end' },
   links: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   link: { flexGrow: 1, flexBasis: '30%', height: 104, padding: 11, borderRadius: 16, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line, justifyContent: 'space-between' },
   linkName: { fontSize: 16.5, lineHeight: 21 },
