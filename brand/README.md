@@ -11,7 +11,7 @@ Start with `masjid-e-salaam-brand-guidelines.pdf`.
 | `icons/` | App icons, browser tab icons and profile pictures |
 | `pattern/` | The doorway pattern |
 | `tokens.css` | Colours and fonts for the website and app |
-| `options/` | Logo and colour alternatives for the mosque to choose from, including two versions of The One Line. Not final |
+| `options/` | Logo and colour alternatives for the mosque to choose from, including two versions of The One Line. Not final. `logo-and-colour-options.pdf` shows the colours before the gold was chosen |
 | `explored/` | Earlier options, not for use |
 
 Files start with `masjid` or `madrasah`. `reversed` is for dark backgrounds. Sizes are the height of the arch, not the name.
@@ -22,7 +22,7 @@ Files start with `masjid` or `madrasah`. `reversed` is for dark backgrounds. Siz
 |---|---|---|---|
 | Navy | `#16264A` | 93 80 40 69 | Masjid |
 | Terracotta | `#A2452B` | 25 88 100 21 | Madrasah |
-| Brass | `#CC9A3E` | 20 41 98 2 | Accent shapes only, never text on white |
+| Gold | `#DDAA2E` | 14 34 100 0 | Accent shapes only, never text on white |
 | Cloud | `#EAEDF3` | 6 4 2 0 | Backgrounds |
 | Ink | `#0B1428` | 80 72 60 84 | Body text |
 
