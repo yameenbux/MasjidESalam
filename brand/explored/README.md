@@ -39,3 +39,4 @@ Options A and B are original drawings. E1 to E3 reuse the lettering of A. The le
 - `the-alif`: turned down as childish
 
 `options/salaam-in-nastaliq` is adapted from the typeface Noto Nastaliq Urdu, with the name set in Marcellus. Both are under the SIL Open Font License.
+`options/katibeh-and-mirza` is adapted from the typefaces Katibeh and Mirza, with the name set in Marcellus. All are under the SIL Open Font License.
