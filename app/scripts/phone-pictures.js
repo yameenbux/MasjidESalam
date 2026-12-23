@@ -1,0 +1,16 @@
+// iPhone 18 Pro pictures: 402x874 points at 3x, safe area 62 top / 34 bottom, island 94.67x36.67 at 14.
+// Run: serve the built web page on port 8102, then node scripts/phone-pictures.js '[["light",0],["dark",900]]' out.png  (look, how far to scroll)
+const { chromium } = require('playwright'); const fs = require('fs');
+const AT = '2026-12-22T15:15', shots = JSON.parse(process.argv[2]), out = process.argv[3];
+(async () => { const b = await chromium.launch();
+  const screens = await Promise.all(shots.map(async ([look, y]) => {
+    const c = await b.newContext({ viewport: { width: 402, height: 874 }, deviceScaleFactor: 3, colorScheme: look, userAgent: 'iPhone' }), p = await c.newPage();
+    const cdp = await c.newCDPSession(p); await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 62, bottom: 34, left: 0, right: 0 } });
+    await p.goto(`http://localhost:8102/?at=${AT}`); await p.getByText('Fajr ends').first().waitFor();
+    if (y) { await p.mouse.move(200, 500); await p.mouse.wheel(0, y); } await p.waitForTimeout(700);
+    return (await p.screenshot()).toString('base64'); }));
+  const W = '#fff', bar = `<div class=t>3:15</div><svg class=i width="78" height="14" viewBox="0 0 78 14" fill="${W}"><rect y="8" width="3.2" height="5" rx="1"/><rect x="5" y="5.500" width="3.2" height="7.500" rx="1"/><rect x="10" y="3" width="3.2" height="10" rx="1"/><rect x="15" width="3.2" height="13" rx="1"/><path d="M34 2.200c3 0 5.700 1.200 7.700 3.100l1.200-1.300A12.800 12.800 0 0 0 34 .400 12.800 12.800 0 0 0 25.100 4l1.200 1.300A11 11 0 0 1 34 2.200Zm0 4.100c1.900 0 3.600.700 4.900 1.900l1.200-1.300A8.900 8.900 0 0 0 34 4.500a8.900 8.900 0 0 0-6.100 2.400l1.200 1.300A7 7 0 0 1 34 6.300Zm0 4a3 3 0 0 0-2.200 1L34 13.500l2.200-2.200a3 3 0 0 0-2.200-1Z"/><rect x="50.500" y=".500" width="23" height="12" rx="3.800" fill="none" stroke="${W}" stroke-opacity=".45"/><rect x="52" y="2" width="20" height="9" rx="2.500"/><path d="M75 4.500v4c.800-.300 1.400-1.100 1.400-2s-.600-1.700-1.400-2Z" opacity=".5"/></svg>`;
+  const p = await b.newPage({ viewport: { width: 34 + shots.length * 470, height: 954 }, deviceScaleFactor: 3 });
+  await p.setContent(`<style>body{margin:0;background:#DDE2EC;display:flex;gap:46px;padding:29px 0 0 40px}.p{position:relative;width:402px;height:874px;border-radius:62px;padding:11px;background:#050506;box-shadow:0 0 0 3px #4b4d53,0 0 0 4px #1d1e21,0 18px 40px #0b142840}.p>div.s{position:relative;width:402px;height:874px;border-radius:62px;overflow:hidden}.p{border-radius:73px}.s img{width:402px;height:874px;display:block}.d{position:absolute;left:153.67px;top:14px;width:94.67px;height:36.67px;border-radius:19px;background:#000}.t,.i{position:absolute;color:#fff}.t{left:54px;top:21px;font:600 17px/22px Inter,-apple-system,"Hanken Grotesk",Arial,sans-serif}.i{right:36px;top:26px}.h{position:absolute;bottom:8px;left:131px;width:140px;height:5px;border-radius:3px;background:var(--h)}</style>` +
+    screens.map((d, i) => `<div class=p><div class=s><img src="data:image/png;base64,${d}"><div class=d></div>${bar}<div class=h style="--h:${shots[i][0] === 'dark' ? '#fff' : '#0B1428'}"></div></div></div>`).join(''));
+  await p.waitForTimeout(400); await p.screenshot({ path: out }); await b.close(); })();
