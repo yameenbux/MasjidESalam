@@ -30,7 +30,7 @@ export default function More({ open }) {
         <Row icon="web" title="Website" sub="masjidesalaam.com" href={WEBSITE} last />
       </Card>
       <Card style={{ gap: 10 }}>
-        <View><T s="h2" style={{ fontSize: 20 }}>Light or dark</T><T>Auto matches your phone’s own setting.</T></View>
+        <View><T s="h2" style={{ fontSize: 22.5 }}>Light or dark</T><T>Auto matches your phone’s own setting.</T></View>
         <Choice options={Object.keys(LOOK)} value={Object.keys(LOOK).find(k => LOOK[k] === choice)} onChange={k => setChoice(LOOK[k])} />
       </Card>
       <Card style={s.list}><Row icon="info" title="About this prototype" sub="What works and what is an example" onPress={() => open('about')} last /></Card>
@@ -40,7 +40,7 @@ export default function More({ open }) {
 
 export const Notices = ({ onBack }) => (
   <Page title="Announcements" onBack={onBack}>
-    {NOTICES.map(n => <Card key={n.id} style={{ gap: 4 }}><T s="h2" style={{ fontSize: 20 }}>{n.title}</T><T>{n.body}</T></Card>)}
+    {NOTICES.map(n => <Card key={n.id} style={{ gap: 4 }}><T s="h2" style={{ fontSize: 22.5 }}>{n.title}</T><T>{n.body}</T></Card>)}
     <TryIt />
   </Page>
 );
@@ -50,7 +50,7 @@ function TryIt() {
   if (!notify.supported) return null;
   const go = async () => say(await notify.sample().catch(() => false) ? 'Lock your phone now. It will arrive in about 5 seconds.' : 'Notifications are turned off for this app. You can turn them on in your phone\u2019s settings.');
   return <Card style={{ gap: 10 }}>
-    <T s="h2" style={{ fontSize: 20 }}>See one arrive</T>
+    <T s="h2" style={{ fontSize: 22.5 }}>See one arrive</T>
     <T accessibilityLiveRegion="polite" s={said ? 'strong' : undefined}>{said || 'Announcements also come to people\u2019s phones. Send yourself a sample.'}</T>
     <Button quiet title="Send me a sample" onPress={go} />
   </Card>;

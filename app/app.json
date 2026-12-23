@@ -29,7 +29,7 @@
       ["expo-splash-screen", { "image": "./assets/splash.png", "imageWidth": 170, "backgroundColor": "#16264A" }],
       ["expo-notifications", { "icon": "./assets/notification.png", "color": "#16264A" }],
       ["expo-audio", { "microphonePermission": false, "recordAudioAndroid": false }],
-      ["expo-font", { "fonts": ["./assets/fonts/ElMessiri-SemiBold.ttf", "./assets/fonts/Hanken-Regular.ttf", "./assets/fonts/Hanken-SemiBold.ttf", "./assets/fonts/Hanken-Bold.ttf", "./assets/fonts/Amiri.ttf"] }]
+      ["expo-font", { "fonts": ["./assets/fonts/Belleza-Lining.ttf", "./assets/fonts/Hanken-Regular.ttf", "./assets/fonts/Hanken-SemiBold.ttf", "./assets/fonts/Hanken-Bold.ttf", "./assets/fonts/Amiri.ttf"] }]
     ]
   }
 }

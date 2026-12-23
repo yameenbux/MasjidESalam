@@ -3,7 +3,7 @@ import { B, themed } from './theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, G as Group, LinearGradient, Path, Pattern, RadialGradient, Rect, Stop } from 'react-native-svg';
 
-export const F = { head: 'ElMessiri-SemiBold', body: 'Hanken-Regular', semi: 'Hanken-SemiBold', bold: 'Hanken-Bold', arabic: 'Amiri' };
+export const F = { head: 'Belleza-Lining', body: 'Hanken-Regular', semi: 'Hanken-SemiBold', bold: 'Hanken-Bold', arabic: 'Amiri' };
 // The iPhone look, or the Android look. In a browser, follow the phone it is running on.
 export const ios = Platform.OS === 'ios' || (Platform.OS === 'web' && !/Android/i.test(navigator.userAgent));
 
@@ -45,8 +45,8 @@ export function T({ s, style, ...p }) {
 }
 const useT = themed(C => ({
   body: { fontFamily: F.body, fontSize: 16, lineHeight: 23, color: C.soft, includeFontPadding: false },
-  h1: { fontFamily: F.head, fontSize: 28, lineHeight: 36, color: C.white },
-  h2: { fontFamily: F.head, fontSize: 21, lineHeight: 28, color: C.text },
+  h1: { fontFamily: F.head, fontSize: 31, lineHeight: 38, color: C.white },
+  h2: { fontFamily: F.head, fontSize: 24, lineHeight: 30, color: C.text },
   strong: { fontFamily: F.semi, color: C.text },
   note: { color: C.text },
   bold: { fontFamily: F.bold, color: C.text },

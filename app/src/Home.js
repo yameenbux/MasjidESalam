@@ -106,7 +106,7 @@ export default function Home({ now, open, news }) {
             </Svg>
           </Tap>
           <View style={{ flex: 1, paddingVertical: 12 }}>
-            <T s="h2" style={{ fontSize: width < 385 ? 17.5 : 20 }} numberOfLines={1} adjustsFontSizeToFit>Build our new masjid</T>
+            <T s="h2" style={{ fontSize: width < 385 ? 20 : 22.5 }} numberOfLines={1} adjustsFontSizeToFit>Build our new masjid</T>
             <T numberOfLines={1} adjustsFontSizeToFit>Phase 5 goal: £550,000</T>
             <View style={s.amounts}>
               {[10, 20, 50].map(a => <Tap key={a} label={`Donate £${a}`} onPress={() => open('donate', a)} style={s.amount}><T maxFontSizeMultiplier={1.05} s="bold" style={{ color: C.onAccent }}>£{a}</T></Tap>)}
@@ -135,14 +135,14 @@ const useS = themed(C => ({
   hero: { alignItems: 'center', backgroundColor: C.hero, paddingBottom: UNDER },
   logo: { position: 'absolute', left: 18 },
   when: { position: 'absolute', right: 18, maxWidth: 156, alignItems: 'flex-end' },
-  whenDay: { fontSize: 18, lineHeight: 24, color: C.white },
+  whenDay: { fontSize: 20.5, lineHeight: 24, color: C.white },
   whenIslamic: { fontSize: 15, lineHeight: 21, color: C.heroSoft, textAlign: 'right' },
   gate: { width: 338, height: 280, transformOrigin: 'top left', alignItems: 'center', paddingTop: 78 },
   salam: { fontFamily: F.arabic, fontSize: 24, lineHeight: 42, color: C.brass, writingDirection: 'rtl' },
-  name: { fontFamily: F.head, fontSize: 29, lineHeight: 34, color: C.white },
-  timeRow: { flexDirection: 'row', alignItems: 'flex-end', paddingLeft: 32 },
-  time: { fontFamily: F.head, fontSize: 80, lineHeight: 84, letterSpacing: -2.5, color: C.white },
-  ampm: { fontFamily: F.head, fontSize: 25, lineHeight: 32, marginBottom: 11, marginLeft: 5, color: C.white },
+  name: { fontFamily: F.head, fontSize: 33, lineHeight: 36, marginTop: -9, marginBottom: 4, color: C.white },
+  timeRow: { flexDirection: 'row', alignItems: 'flex-end', paddingLeft: 32, marginTop: -8, marginBottom: 11 },
+  time: { fontFamily: F.head, fontSize: 84, lineHeight: 84, letterSpacing: -1.5, color: C.white },
+  ampm: { fontFamily: F.head, fontSize: 28, lineHeight: 32, marginBottom: 6, marginLeft: 5, color: C.white },
   left: { fontSize: 19, lineHeight: 25, color: C.heroSoft },
   today: { borderRadius: 20, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
   band: { flexDirection: 'row', height: 40, borderRadius: 18, overflow: 'hidden' },

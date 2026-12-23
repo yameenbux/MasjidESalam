@@ -42,7 +42,7 @@ export default function Donate({ start, open }) {
           <T>In the finished app, donations go straight to the masjid’s own account.</T>
         </>}
         {step === 'pay' && <>
-          <Card><T>{FUNDS[fund][0]}</T><T s="h2" style={{ fontSize: 34, lineHeight: 42 }}>{money(total)}</T></Card>
+          <Card><T>{FUNDS[fund][0]}</T><T s="h2" style={{ fontSize: 38, lineHeight: 42 }}>{money(total)}</T></Card>
           {ways.map((w, i) => <Button key={w} title={i ? 'Pay by card' : `Pay with ${w}`} quiet={!!i} onPress={() => setStep('done')} />)}
         </>}
         {step === 'done' && <Card style={{ alignItems: 'center', gap: 10, paddingVertical: 28 }}>

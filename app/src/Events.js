@@ -59,8 +59,8 @@ export default function Events({ now, open }) {
         {list.map(e => (
           <Tap key={e.id} label={`${e.title}, ${longDate(e.date)}, ${e.time}`} onPress={() => open('event', e)}>
             <Card style={s.card}>
-              <View style={s.date}><T s="h2" style={{ color: C.onAccent, fontSize: 24 }}>{e.date.getDate()}</T><T s="strong" style={{ color: C.onAccent, fontSize: 14, lineHeight: 18 }}>{MONTHS[e.date.getMonth()].slice(0, 3)}</T></View>
-              <View style={{ flex: 1, gap: 2 }}><T s="h2" style={{ fontSize: 20 }}>{e.title}</T><T>{longDate(e.date).split(' ')[0]}, {e.time.replace('After', 'after')}</T></View>
+              <View style={s.date}><T s="h2" style={{ color: C.onAccent, fontSize: 27 }}>{e.date.getDate()}</T><T s="strong" style={{ color: C.onAccent, fontSize: 14, lineHeight: 18 }}>{MONTHS[e.date.getMonth()].slice(0, 3)}</T></View>
+              <View style={{ flex: 1, gap: 2 }}><T s="h2" style={{ fontSize: 22.5 }}>{e.title}</T><T>{longDate(e.date).split(' ')[0]}, {e.time.replace('After', 'after')}</T></View>
               <Icon n="on" size={18} color={C.soft} />
             </Card>
           </Tap>

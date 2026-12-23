@@ -96,7 +96,7 @@ export default () => <LookProvider><App /></LookProvider>;
 function App() {
   const { ready } = useLook();
   const [loaded, failed] = useFonts({
-    'ElMessiri-SemiBold': require('../assets/fonts/ElMessiri-SemiBold.ttf'), 'Hanken-Regular': require('../assets/fonts/Hanken-Regular.ttf'),
+    'Belleza-Lining': require('../assets/fonts/Belleza-Lining.ttf'), 'Hanken-Regular': require('../assets/fonts/Hanken-Regular.ttf'),
     'Hanken-SemiBold': require('../assets/fonts/Hanken-SemiBold.ttf'), 'Hanken-Bold': require('../assets/fonts/Hanken-Bold.ttf'), Amiri: require('../assets/fonts/Amiri.ttf'),
   });
   const go = (loaded || failed) && ready;

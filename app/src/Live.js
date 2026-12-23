@@ -46,7 +46,7 @@ export function ListenBar({ open }) {
     <Tap label="Listen live" onPress={() => open('live')} style={s.bar}>
       <Glow id="listen" spots={[[30, 34, 150, 0.22]]} />
       <View style={s.chip}><Icon n="live" color={C.ink} /></View>
-      <View style={{ flex: 1 }}><T s="h2" style={{ color: C.white, fontSize: 20, lineHeight: 25 }}>Listen live</T><T style={{ color: C.heroSoft, lineHeight: 21 }}>{on ? 'You are connected' : 'Hear the masjid at home'}</T></View>
+      <View style={{ flex: 1 }}><T s="h2" style={{ color: C.white, fontSize: 22.5, lineHeight: 25 }}>Listen live</T><T style={{ color: C.heroSoft, lineHeight: 21 }}>{on ? 'You are connected' : 'Hear the masjid at home'}</T></View>
       <Icon n="on" size={20} color={C.white} />
     </Tap>
   );
