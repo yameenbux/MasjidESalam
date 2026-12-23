@@ -14,7 +14,7 @@ const G = {
   donate: 'M12 20S4 15.5 4 9.6A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 8 2.2C20 15.5 12 20 12 20Z',
   more: 'M5 12h.01M12 12h.01M19 12h.01',
   bell: 'M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7ZM10 20.5h4',
-  back: 'm15 5-7 7 7 7', on: 'm9 5 7 7-7 7', tick: 'm5 12.5 4.5 4.5L19 7.5',
+  back: 'm15 5-7 7 7 7', on: 'm9 5 7 7-7 7', go: 'M5 12h14M13 6l6 6-6 6', tick: 'm5 12.5 4.5 4.5L19 7.5',
   pin: 'M12 21s-6.5-6.3-6.5-11a6.5 6.5 0 0 1 13 0c0 4.7-6.5 11-6.5 11ZM14.3 10a2.3 2.3 0 1 1-4.6 0 2.3 2.3 0 1 1 4.6 0Z',
   web: 'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM4 12h16M12 4c3 3 3 13 0 16-3-3-3-13 0-16Z',
   build: 'M4 20h16M6 20V11c0-3 4-4 6-7 2 3 6 4 6 7v9M10 20v-5a2 2 0 0 1 4 0v5',
@@ -70,6 +70,19 @@ export const Glow = ({ id, spots }) => (
     <Svg width="100%" height="100%">
       <Defs>{spots.map(([x, y, size, strength], i) => <RadialGradient key={i} id={id + i} gradientUnits="userSpaceOnUse" cx={x} cy={y} r={size}><Stop offset="0" stopColor={B.brass} stopOpacity={strength} /><Stop offset="1" stopColor={B.brass} stopOpacity="0" /></RadialGradient>)}</Defs>
       {spots.map((_, i) => <Rect key={i} width="100%" height="100%" fill={`url(#${id + i})`} />)}
+    </Svg>
+  </View>
+);
+
+// The same pattern, larger and in brass lines, fading in from the right of a dark card. `over` is the card's own colour.
+export const Stars = ({ over }) => (
+  <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+    <Svg width="100%" height="100%">
+      <Defs>
+        <LinearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><Stop offset="0.4" stopColor={over} stopOpacity="1" /><Stop offset="1" stopColor={over} stopOpacity="0" /></LinearGradient>
+        <Pattern id="bigstars" width="72" height="72" patternUnits="userSpaceOnUse"><Group fill="none" stroke={B.brass} strokeOpacity="0.3" strokeWidth="1.2"><Path d="M16 16h40v40H16Z" /><Path d="M36 7.800 64.200 36 36 64.200 7.800 36ZM0 36h7.800M64.200 36H72M36 0v7.800M36 64.200V72" /></Group></Pattern>
+      </Defs>
+      <Rect width="100%" height="100%" fill="url(#bigstars)" /><Rect width="100%" height="100%" fill="url(#fade)" />
     </Svg>
   </View>
 );

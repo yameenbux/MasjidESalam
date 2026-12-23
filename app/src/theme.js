@@ -4,7 +4,7 @@ import { Appearance, Platform, StyleSheet, useColorScheme } from 'react-native';
 import { useSaved } from './store';
 
 // The brand colours, the same in both looks. Brass is never used for words on white.
-export const B = { navy: '#16264A', ink: '#0B1428', brass: '#CC9A3E', white: '#fff' };
+export const B = { navy: '#16264A', ink: '#0B1428', brass: '#CC9A3E', white: '#fff', lit: '#F0C877' };
 
 /* hero: the top of each screen, always dark, so words on it are always white.
    accent: buttons and whatever is chosen. next: the icon of the prayer that is next. tint: the bar shown while listening. note: sunrise, Fridays and short notices. */
