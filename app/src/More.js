@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Image, Platform, ScrollView, StyleSheet, Switch, View } from 'react-native';
-import { ADDRESS, NOTICES, WEBSITE } from './content';
+import { ADDRESS, MAP, NOTICES, WEBSITE } from './content';
 import { Tag } from './Events';
 import * as notify from './notify';
 import { NAMES, longDate } from './times';
@@ -12,12 +12,12 @@ const Page = ({ title, onBack, children }) => (
     <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ios ? 120 : 24, gap: 12 }}>{children}</ScrollView>
   </View>
 );
-const MAP = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Masjid-e-Salaam, ${ADDRESS}`)}`;
 
 export default function More({ open }) {
   return (
     <Page title="More">
       <Card style={s.list}>
+        <Row icon="live" title="Listen live" sub="Hear the masjid at home" onPress={() => open('live')} />
         <Row icon="bell" title="Announcements" sub="News from the masjid" onPress={() => open('notices')} />
         <Row icon="times" title="Prayer reminders" sub="Choose which prayers" onPress={() => open('reminders')} />
         <Row icon="build" title="Our new masjid" sub="How the building is going" onPress={() => open('build')} last />
@@ -98,6 +98,7 @@ export const About = ({ onBack }) => (
     <Card style={{ gap: 8 }}>
       <T s="h2">This works</T>
       <T>Prayer times, the countdown and Islamic dates, from the masjid’s own 2026 timetable.</T>
+      <T>Listen live, which is the masjid’s own broadcast. The links to the masjid’s website are real too.</T>
       <T>Prayer reminders and the sample announcement, in the installed app.</T>
     </Card>
     <Card style={{ gap: 8 }}>

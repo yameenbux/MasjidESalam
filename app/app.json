@@ -11,7 +11,7 @@
     "ios": {
       "bundleIdentifier": "uk.co.masjidone.masjidesalaam.prototype",
       "supportsTablet": false,
-      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false, "UIBackgroundModes": ["audio"] }
     },
     "android": {
       "package": "uk.co.masjidone.masjidesalaam.prototype",
@@ -21,12 +21,13 @@
         "backgroundColor": "#16264A"
       },
       "permissions": ["android.permission.POST_NOTIFICATIONS", "android.permission.SCHEDULE_EXACT_ALARM", "android.permission.USE_EXACT_ALARM"],
-      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE"]
+      "blockedPermissions": ["android.permission.RECORD_AUDIO", "android.permission.SYSTEM_ALERT_WINDOW", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE"]
     },
     "web": { "bundler": "metro", "output": "single", "favicon": "./assets/icon.png" },
     "plugins": [
       ["expo-splash-screen", { "image": "./assets/splash.png", "imageWidth": 170, "backgroundColor": "#16264A" }],
       ["expo-notifications", { "icon": "./assets/notification.png", "color": "#16264A" }],
+      ["expo-audio", { "microphonePermission": false, "recordAudioAndroid": false }],
       ["expo-font", { "fonts": ["./assets/fonts/ElMessiri-SemiBold.ttf", "./assets/fonts/Hanken-Regular.ttf", "./assets/fonts/Hanken-SemiBold.ttf", "./assets/fonts/Hanken-Bold.ttf", "./assets/fonts/Amiri.ttf"] }]
     ]
   }

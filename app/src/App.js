@@ -7,6 +7,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import Donate from './Donate';
 import Events from './Events';
 import Home from './Home';
+import Live, { PlayingBar } from './Live';
 import More, { About, Build, Event, Notices, Reminders } from './More';
 import Times from './Times';
 import { NOTICES } from './content';
@@ -36,7 +37,7 @@ function useNow() {
 
 function Shell() {
   const now = useNow(), { bottom } = useSafeAreaInsets();
-  const [tab, setTab] = useState('home'), [page, setPage] = useState(null), [gift, setGift] = useState(null);
+  const [tab, setTab] = useState('home'), [page, setPage] = useState(null), [gift, setGift] = useState(null), [view, setView] = useState(null);
   const [prefs, setPrefs, ready] = useSaved('reminders', { on: [false, false, false, false, false], before: 10 });
   const [read, setRead, readReady] = useSaved('read', []);
   const today = now.toDateString();
@@ -45,6 +46,7 @@ function Shell() {
   const open = useCallback((where, what) => {
     if (TABS.some(([id]) => id === where)) {
       setPage(null); setTab(where);
+      setView(where === 'times' ? what : null);
       if (where === 'donate' && what) setGift({ amount: what });
     } else setPage({ where, what });
     if (where === 'notices') setRead(NOTICES.map(n => n.id));
@@ -61,14 +63,15 @@ function Shell() {
 
   const unread = readReady ? NOTICES.filter(n => !read.includes(n.id)).length : 0;
   const p = page && {
-    notices: <Notices onBack={back} />, build: <Build onBack={back} open={open} />, about: <About onBack={back} />,
+    live: <Live now={now} open={open} onBack={back} />, notices: <Notices onBack={back} />, build: <Build onBack={back} open={open} />, about: <About onBack={back} />,
     reminders: <Reminders prefs={prefs} setPrefs={setPrefs} onBack={back} />, event: <Event e={page.what} onBack={back} />,
   }[page.where];
-  const screen = { home: <Home now={now} open={open} unread={unread} />, times: <Times now={now} open={open} />, events: <Events now={now} open={open} />, donate: <Donate start={gift} open={open} />, more: <More open={open} /> };
+  const screen = { home: <Home now={now} open={open} unread={unread} />, times: <Times now={now} open={open} start={view} />, events: <Events now={now} open={open} />, donate: <Donate start={gift} open={open} />, more: <More open={open} /> };
   return (
     <View style={s.app}>
       <StatusBar style="light" />
       <View style={{ flex: 1 }}>{p || screen[tab]}</View>
+      {page?.where !== 'live' && <PlayingBar open={open} style={ios && { position: 'absolute', left: 16, right: 16, bottom: Math.max(bottom - 8, 14) + 70, borderRadius: 24 }} />}
       <View accessibilityRole="tablist" style={ios ? [s.pill, { bottom: Math.max(bottom - 8, 14) }] : [s.bar, { paddingBottom: bottom + 8 }]}>
         {TABS.map(([id, name]) => {
           const on = tab === id;
@@ -96,8 +99,8 @@ export default function App() {
 }
 
 const s = StyleSheet.create({
-  app: { flex: 1, backgroundColor: C.cloud, width: '100%', maxWidth: Platform.OS === 'web' ? 430 : undefined, alignSelf: 'center', overflow: 'hidden' },
-  pill: { position: 'absolute', left: 16, right: 16, height: 62, flexDirection: 'row', padding: 4, borderRadius: 31, backgroundColor: 'rgba(250,251,253,.97)', shadowColor: C.ink, shadowOpacity: 0.18, shadowRadius: 16, shadowOffset: { width: 0, height: 6 } },
+  app: { flex: 1, backgroundColor: C.cloud, width: '100%', maxWidth: Platform.OS === 'web' ? 480 : undefined, alignSelf: 'center', overflow: 'hidden' },
+  pill: { position: 'absolute', left: 16, right: 16, height: 62, flexDirection: 'row', padding: 4, borderRadius: 31, backgroundColor: '#FAFBFD', shadowColor: C.ink, shadowOpacity: 0.18, shadowRadius: 16, shadowOffset: { width: 0, height: 6 } },
   bar: { flexDirection: 'row', backgroundColor: C.white, paddingTop: 8 },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 27, minHeight: 52 },
   pillOn: { backgroundColor: '#DFE3EB' },

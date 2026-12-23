@@ -1,8 +1,21 @@
 // Words the masjid will change. Anything marked `example` is made up to show the layout, and the app says so.
-import { addDays } from './times';
+import { addDays, key } from './times';
 
 export const ADDRESS = '4 Ramsey Street, Bolton';
 export const WEBSITE = 'https://www.masjidesalaam.com';
+export const RADIO = '462.275 MHz';
+export const MAP = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Masjid-e-Salaam, ${ADDRESS}`)}`;
+// Home-screen shortcuts: `go` opens a screen here, `href` opens the masjid's own page.
+export const LINKS = [
+  { icon: 'bell', name: 'Prayer reminders', go: 'reminders' },
+  { icon: 'times', name: 'Month timetable', go: 'times', what: 'Month' },
+  { icon: 'build', name: 'Our new masjid', go: 'build' },
+  { icon: 'pin', name: 'Find us', href: MAP },
+  { icon: 'p0', name: 'Fajr Challenge', href: 'https://salaah.masjidesalaam.com' },
+  { icon: 'book', name: 'Join madrasah', href: 'https://registrations.ibeuk.org/masjidesalaam' },
+  { icon: 'people', name: 'Parent portal', href: `${WEBSITE}/index.php/parent-portal` },
+  { icon: 'card', name: 'Become a member', href: `${WEBSITE}/index.php/payment-donate` },
+];
 export const FUNDS = [['New masjid', 'Phase 5 of the building work'], ['Masjid Lillah', 'The day-to-day running of the masjid']];
 
 // From masjidesalaam.com and the 2026 timetable.
@@ -12,9 +25,16 @@ export const NOTICES = [
   { id: 'times', title: 'Jama\u2018ah times can change', body: 'The masjid may alter jama\u2018ah times if it needs to. Changes will be announced here.' },
 ];
 
-const nextOn = (now, weekday) => addDays(now, (weekday - now.getDay() + 7) % 7 || 7);
-export const events = now => [
-  { id: 'e1', date: nextOn(now, 5), time: 'After \u2018Isha', title: 'Weekly talk', place: 'at the masjid', body: 'A short talk for the whole community, with time for questions at the end.' },
-  { id: 'e2', date: nextOn(now, 6), time: '10:30 am', title: 'New masjid open morning', place: 'at the masjid', body: 'See how the building work is going and ask the committee your questions.' },
-  { id: 'e3', date: addDays(nextOn(now, 0), 7), time: '2:00 pm', title: 'Getting ready for Ramadan', place: 'at the masjid', body: 'Practical advice for the month ahead, for adults and older children.' },
-].map(e => ({ ...e, example: true })).sort((a, b) => a.date - b.date);
+// Two months back to four months ahead, so the calendar has something in it whichever way people look.
+export function events(now) {
+  const out = [], add = (date, time, title, body) => out.push({ id: `${title}${key(date)}`, date, time, title, body, place: 'at the masjid', example: true });
+  for (let m = -2; m <= 4; m++) {
+    const first = new Date(now.getFullYear(), now.getMonth() + m, 1), days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    const nth = (weekday, n) => addDays(first, (weekday - first.getDay() + 7) % 7 + 7 * (n - 1));
+    for (let n = 1; nth(5, n).getMonth() === first.getMonth(); n++) add(nth(5, n), 'After \u2018Isha', 'Weekly talk', 'A short talk for the whole community, with time for questions at the end.');
+    add(nth(3, 2), '11:00 am', 'Sisters\u2019 morning', 'A relaxed morning for sisters of all ages, with tea and a short reminder.');
+    const last = addDays(first, days - 1);
+    add(addDays(last, -((last.getDay() + 1) % 7)), '10:30 am', 'New masjid open morning', 'See how the building work is going and ask the committee your questions.');
+  }
+  return out.sort((a, b) => a.date - b.date);
+}

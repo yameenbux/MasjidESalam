@@ -6,8 +6,8 @@ import { C, Card, Choice, F, Header, Icon, Note, Row, T, Tap, ios } from './ui';
 
 const SAMPLE = 'Sample times. These are the 2026 times, shown until the app has the timetable for this year.';
 
-export default function Times({ now, open }) {
-  const [view, setView] = useState('Day'), [show, setShow] = useState('Jama\u2018ah'), [offset, setOffset] = useState(0);
+export default function Times({ now, open, start }) {
+  const [view, setView] = useState(start || 'Day'), [show, setShow] = useState('Jama\u2018ah'), [offset, setOffset] = useState(0);
   const month = view === 'Month';
   const date = month ? new Date(now.getFullYear(), now.getMonth() + offset, 1) : addDays(now, offset);
   const d = day(table, date), n = next(table, now);

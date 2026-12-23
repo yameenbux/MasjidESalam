@@ -2,9 +2,11 @@ import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { ClipPath, Defs, Image as SvgImage, Path, SvgXml } from 'react-native-svg';
 import LOGO from './logo';
+import { ListenBar } from './Live';
+import { LINKS } from './content';
 import table from './timetable.json';
 import { NAMES, ampm, clock, longDate, next, span } from './times';
-import { C, F, Icon, T, Tap, ios } from './ui';
+import { C, F, Icon, T, Tap, ios, web } from './ui';
 
 // The logo's outer arch: right half, x from the centre (1 = full), y in widths.
 const ARCH = [[0, 0], [0.0403, 0.0277], [0.0623, 0.0417], [0.0856, 0.0552], [0.1102, 0.0683], [0.1359, 0.0809], [0.1626, 0.0932], [0.1903, 0.1051], [0.2189, 0.1167], [0.2483, 0.128], [0.2784, 0.1391], [0.309, 0.1499], [0.3402, 0.1606], [0.3718, 0.1712], [0.4036, 0.1817], [0.4357, 0.1921], [0.4678, 0.2025], [0.4999, 0.2129], [0.532, 0.2234], [0.5639, 0.234], [0.5954, 0.2448], [0.6266, 0.2557], [0.6573, 0.2669], [0.6874, 0.2783], [0.7168, 0.2901], [0.7454, 0.3022], [0.7731, 0.3148], [0.7998, 0.3277], [0.8253, 0.3412], [0.8496, 0.3553], [0.8726, 0.3699], [0.894, 0.3852], [0.9138, 0.4012], [0.932, 0.4178], [0.9482, 0.4352], [0.9624, 0.4533], [0.9745, 0.4722], [0.9885, 0.5021], [0.9971, 0.5339], [1, 0.5676]];
@@ -73,6 +75,8 @@ export default function Home({ now, open, unread }) {
         <View style={s.rise}><Icon n="sunrise" size={22} color={C.brass} /><T s="bold">Sunrise {clock(d.sunrise)}</T><T>Fajr ends</T></View>
         {d.sample && <T style={{ marginTop: 8 }}>These are the 2026 times, shown as a sample until the app has the new timetable.</T>}
 
+        <ListenBar open={open} />
+
         <View style={s.give}>
           <Tap label="About the new masjid" onPress={() => open('build')}>
             <Svg width={110} height={112.75}>
@@ -81,13 +85,23 @@ export default function Home({ now, open, unread }) {
             </Svg>
           </Tap>
           <View style={{ flex: 1, paddingVertical: 12 }}>
-            <T s="h2" style={{ fontSize: 20 }} numberOfLines={1} adjustsFontSizeToFit>Build our new masjid</T>
+            <T s="h2" style={{ fontSize: width < 385 ? 17.5 : 20 }} numberOfLines={1} adjustsFontSizeToFit>Build our new masjid</T>
             <T numberOfLines={1} adjustsFontSizeToFit>Phase 5 goal: £550,000</T>
             <View style={s.amounts}>
               {[10, 20, 50].map(a => <Tap key={a} label={`Donate £${a}`} onPress={() => open('donate', a)} style={s.amount}><T maxFontSizeMultiplier={1.05} s="bold" style={{ color: C.white }}>£{a}</T></Tap>)}
               <Tap label="Donate another amount" onPress={() => open('donate', 'other')} style={[s.amount, s.other]}><T maxFontSizeMultiplier={1.05} s="bold" numberOfLines={1}>Other</T></Tap>
             </View>
           </View>
+        </View>
+
+        <T s="h2" accessibilityRole="header" style={{ marginTop: 18, marginBottom: 8 }}>Quick links</T>
+        <View style={s.links}>
+          {LINKS.map(l => (
+            <Tap key={l.name} label={l.name} {...(l.href ? web(l.href) : { onPress: () => open(l.go, l.what) })} style={s.link}>
+              <View style={s.linkIcon}><Icon n={l.icon} /></View>
+              <T maxFontSizeMultiplier={1.1} style={s.linkName}>{l.name}</T>
+            </Tap>
+          ))}
         </View>
       </View>
     </ScrollView>
@@ -115,6 +129,10 @@ const s = StyleSheet.create({
   cell: { fontSize: 16, lineHeight: 23 },
   rise: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 7, minHeight: 38, borderRadius: 12, backgroundColor: C.sand, borderWidth: 1, borderColor: C.sandLine },
   give: { flexDirection: 'row', gap: 12, marginTop: 11, paddingLeft: 12, paddingRight: 12, borderRadius: 18, backgroundColor: C.white, alignItems: 'flex-end' },
+  links: { flexDirection: 'row', flexWrap: 'wrap', backgroundColor: C.white, borderRadius: 18, paddingVertical: 8, paddingHorizontal: 4 },
+  link: { width: '25%', alignItems: 'center', gap: 6, paddingVertical: 8, paddingHorizontal: 2 },
+  linkIcon: { width: 48, height: 48, borderRadius: 14, backgroundColor: C.cloud, alignItems: 'center', justifyContent: 'center' },
+  linkName: { fontSize: 14, lineHeight: 18, textAlign: 'center', color: C.navy, maxWidth: 78 },
   amounts: { flexDirection: 'row', gap: 6, marginTop: 8 },
   amount: { flex: 1, height: 44, borderRadius: 11, backgroundColor: C.navy, alignItems: 'center', justifyContent: 'center' },
   other: { flex: 1.3, backgroundColor: C.white, borderWidth: 1.5, borderColor: C.navy },

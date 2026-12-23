@@ -18,6 +18,11 @@ const G = {
   pin: 'M12 21s-6.5-6.3-6.5-11a6.5 6.5 0 0 1 13 0c0 4.7-6.5 11-6.5 11ZM14.3 10a2.3 2.3 0 1 1-4.6 0 2.3 2.3 0 1 1 4.6 0Z',
   web: 'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM4 12h16M12 4c3 3 3 13 0 16-3-3-3-13 0-16Z',
   build: 'M4 20h16M6 20V11c0-3 4-4 6-7 2 3 6 4 6 7v9M10 20v-5a2 2 0 0 1 4 0v5',
+  live: 'M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4',
+  play: 'M9 6.5v11l8.5-5.500Z', stop: 'M8 8h8v8H8Z',
+  book: 'M12 6.500C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.500V5c-3-.5-6 0-8 1.500ZM12 6.500v13',
+  people: 'M12.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM2.5 19.500c.5-4 3-6 6.5-6s6 2 6.5 6M15.5 4.800a3.5 3.5 0 0 1 0 6.400M18 14.200c2 .9 3.2 2.7 3.5 5.3',
+  card: 'M5.5 5h13A2.5 2.5 0 0 1 21 7.500v9a2.5 2.5 0 0 1-2.5 2.500h-13A2.5 2.5 0 0 1 3 16.500v-9A2.5 2.5 0 0 1 5.5 5ZM3 9.500h18M7 15h4',
   info: 'M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0ZM12 11v5M12 8h.01',
   // Fajr: light before the sun is up. Zuhr: high sun. Asr: low sun. Maghrib: going down. Isha: moon and star.
   p0: 'M2.5 16.5h19M6.5 20.3h11M6.5 16.5a5.5 5.5 0 0 1 11 0M12 5v2.6M4.4 8.8 6 10.4M19.6 8.8 18 10.4',
@@ -80,9 +85,11 @@ export const Choice = ({ options, value, onChange, dark }) => (
   </View>
 );
 
-// `href` opens a web page. In a browser it has to be a real link, or the page it sits in may block it.
+// Opens a web page. In a browser it has to be a real link, or the page it sits in may block it.
+export const web = href => ({ accessibilityRole: 'link', ...(Platform.OS === 'web' ? { href, hrefAttrs: { target: '_blank', rel: 'noopener' } } : { onPress: () => Linking.openURL(href).catch(() => {}) }) });
+
 export const Row = ({ icon, title, sub, onPress, href, last }) => (
-  <Tap {...(href ? (Platform.OS === 'web' ? { href, hrefAttrs: { target: '_blank', rel: 'noopener' }, accessibilityRole: 'link' } : { onPress: () => Linking.openURL(href).catch(() => {}), accessibilityRole: 'link' }) : { onPress })} style={[u.row, !last && u.rowLine]}>
+  <Tap {...(href ? web(href) : { onPress })} style={[u.row, !last && u.rowLine]}>
     <Icon n={icon} />
     <View style={{ flex: 1 }}><T s="strong">{title}</T>{sub && <T>{sub}</T>}</View>
     <Icon n="on" size={18} color={C.soft} />
