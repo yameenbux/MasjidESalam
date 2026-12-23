@@ -24,9 +24,9 @@ const FRAME_D = line(arch(110, 112.75)) + 'Z';
 const UNDER = 20; // how far the dark top carries on behind the prayer card
 
 // A heading with a line running on beside it, so each part of the page has a clear start.
-function Section({ title }) {
+function Section({ title, tag }) {
   const { s } = useS();
-  return <View style={s.section}><T s="h2" accessibilityRole="header">{title}</T><View style={s.beside} /></View>;
+  return <View style={s.section}><T s="h2" accessibilityRole="header">{title}</T><View style={s.beside} />{tag && <T maxFontSizeMultiplier={1.1} style={s.tag}>{tag}</T>}</View>;
 }
 
 export default function Home({ now, open, news }) {
@@ -73,7 +73,7 @@ export default function Home({ now, open, news }) {
           <T maxFontSizeMultiplier={1.1} s="h2" style={s.date}>{date}</T>
           <T maxFontSizeMultiplier={1.1} s="strong" style={{ color: C.ink }}>{islamic}</T>
         </Tap>
-        <Section title="Today" />
+        <Section title="Today" tag="Beginning & jama‘ah" />
         <Tap label="Open prayer times" onPress={() => open('times')} style={s.today}>
         <View style={s.cols}>
         {NAMES.map((name, i) => {
@@ -90,6 +90,7 @@ export default function Home({ now, open, news }) {
         </View>
         </Tap>
         <View style={s.rise}><Icon n="sunrise" size={17} color={C.brass} /><T s="bold" style={s.riseText}>Sunrise {clock(d.sunrise)}</T><T style={s.riseText}>Fajr ends</T></View>
+        <Tap label="Full timetable" onPress={() => open('times', 'Month')} hitSlop={{ top: 4, bottom: 8, left: 12, right: 12 }} style={s.full}><T s="bold" style={s.fullText}>Full timetable</T><Icon n="on" size={15} color={C.text} /></Tap>
         <View style={s.rule} />
         {d.sample && <T style={{ marginTop: 8 }}>These are the 2026 times, shown as a sample until the app has the new timetable.</T>}
 
@@ -153,7 +154,10 @@ const useS = themed(C => ({
   colOn: { borderColor: C.brass, backgroundColor: C.note },
   section: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 14, marginBottom: 7, paddingHorizontal: 4 },
   beside: { flex: 1, height: 1, marginTop: 3, backgroundColor: C.rule },
-  rule: { height: 1, marginTop: 13, marginBottom: 2, marginHorizontal: 4, backgroundColor: C.rule },
+  tag: { fontSize: 14, lineHeight: 19, marginTop: 3 },
+  full: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-end', gap: 2, minHeight: 32, marginTop: 3, paddingHorizontal: 4 },
+  fullText: { fontSize: 14, lineHeight: 19 },
+  rule: { height: 1, marginTop: 5, marginBottom: 2, marginHorizontal: 4, backgroundColor: C.rule },
   rise: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 7, minHeight: 28, borderRadius: 14, backgroundColor: C.note, borderWidth: 1, borderColor: C.noteLine },
   riseText: { fontSize: 14, lineHeight: 19 },
   give: { flexDirection: 'row', gap: 12, marginTop: 11, paddingHorizontal: 12, borderRadius: 20, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line, alignItems: 'flex-end' },

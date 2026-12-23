@@ -18,7 +18,7 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
     await p.tap1('button', 'Back'); await p.getByRole('button', { name: 'Announcements', exact: true }).waitFor();
     await p.tap1('button', 'Donate £35'); await p.tap1('button', 'Give £35'); await p.sees('No money will be taken'); await p.pic('pay');
     await p.tap1('button', 'Pay by card'); await p.sees(/no money was taken/); await p.pic('done'); await p.tap1('button', 'Done'); await p.sees('42 min');
-    await p.tap1('button', /^More about The New/); await p.sees('A reward that outlives you'); await p.sees('Sahih Muslim 1631'); await p.tap1('button', 'Another amount'); assert(await p.getByRole('button', { name: 'Choose an amount' }).isDisabled());
+    await p.tap1('button', 'Full timetable'); await p.sees('December 2026'); await p.tap1('tab', 'Home'); await p.tap1('button', /^More about The New/); await p.sees('A reward that outlives you'); await p.sees('Sahih Muslim 1631'); await p.tap1('button', 'Another amount'); assert(await p.getByRole('button', { name: 'Choose an amount' }).isDisabled());
     await p.getByLabel('Another amount in pounds').fill('12.345'); await p.sees('Give £12.34'); await p.getByLabel('Another amount in pounds').fill('0'); await p.sees('Choose an amount');
     await p.getByLabel('Another amount in pounds').fill('99999'); await p.sees(/speak to the masjid/); await p.pic('donate');
     await p.tap1('tab', 'Prayer times'); await p.pic('times'); await p.tap1('button', 'Next day'); await p.sees('Wednesday 23 December'); await p.tap1('button', 'Back to today');
