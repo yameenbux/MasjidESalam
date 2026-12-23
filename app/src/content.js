@@ -14,7 +14,7 @@ export const LINKS = [
   { icon: 'people', name: 'Parent portal', href: `${WEBSITE}/index.php/parent-portal` },
   { icon: 'card', name: 'Become a member', href: `${WEBSITE}/index.php/payment-donate` },
 ];
-export const FUNDS = [['New masjid', 'Phase 5 of the building work'], ['Masjid Lillah', 'The day-to-day running of the masjid']];
+export const FUNDS = [['The New Masjid-e-Salaam', 'Phase 5 of the building work'], ['Masjid Lillah', 'The day-to-day running of the masjid']];
 
 // From masjidesalaam.com and the 2026 timetable.
 export const NOTICES = [

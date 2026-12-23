@@ -32,7 +32,7 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
     await p.getByText('Become a member').scrollIntoViewIfNeeded(); await p.pic('links'); assert.equal(await p.getByRole('link').count(), 5); await p.tap1('button', 'Prayer reminders'); await p.sees('How long before?');
     await p.tap1('tab', 'More'); await p.pic('more'); await p.tap1('button', /Prayer reminders/); await p.getByRole('switch', { name: 'Remind me for Fajr' }).click(); await p.pic('reminders');
     await p.reload(); await p.getByText('Fajr ends').first().waitFor(); await p.tap1('tab', 'More'); await p.tap1('button', /Prayer reminders/); assert(await p.getByRole('switch', { name: 'Remind me for Fajr' }).isChecked(), 'reminder choice was not remembered');
-    await p.tap1('button', 'Back'); await p.tap1('button', /Our new masjid/); await p.pic('build'); await p.tap1('button', 'Back'); await p.tap1('button', /About this/); await p.pic('about');
+    await p.tap1('button', 'Back'); await p.tap1('button', /The New Masjid-e-Salaam/); await p.pic('build'); await p.tap1('button', 'Back'); await p.tap1('button', /About this/); await p.pic('about');
     const wide = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth); assert(!wide, `${name} scrolls sideways`);
   };
   await Promise.all([

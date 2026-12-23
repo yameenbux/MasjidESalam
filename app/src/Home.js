@@ -98,7 +98,7 @@ export default function Home({ now, open, news }) {
 
         <View style={s.give}>
           <Glow id="give" spots={[[40, 130, 190, 0.3]]} />
-          <Tap label="About the new masjid" onPress={() => open('build')}>
+          <Tap label="About The New Masjid-e-Salaam" onPress={() => open('build')}>
             <Svg width={110} height={112.75}>
               <Defs><ClipPath id="arch"><Path d={FRAME_D} /></ClipPath></Defs>
               <SvgImage href={require('../assets/new-masjid.jpg')} width={110} height={112.75} preserveAspectRatio="xMidYMax slice" clipPath="url(#arch)" />
@@ -106,8 +106,8 @@ export default function Home({ now, open, news }) {
             </Svg>
           </Tap>
           <View style={{ flex: 1, paddingVertical: 12 }}>
-            <T s="h2" style={{ fontSize: width < 385 ? 20 : 22.5 }} numberOfLines={1} adjustsFontSizeToFit>Build our new masjid</T>
-            <T numberOfLines={1} adjustsFontSizeToFit>Phase 5 goal: £550,000</T>
+            <T s="h2" style={{ fontSize: Math.min(21, (width - 184) / 10.7) }} numberOfLines={1} adjustsFontSizeToFit>The New Masjid-e-Salaam</T>
+            <T numberOfLines={1} adjustsFontSizeToFit>Help us raise £550,000</T>
             <View style={s.amounts}>
               {[10, 20, 50].map(a => <Tap key={a} label={`Donate £${a}`} onPress={() => open('donate', a)} style={s.amount}><T maxFontSizeMultiplier={1.05} s="bold" style={{ color: C.onAccent }}>£{a}</T></Tap>)}
               <Tap label="Donate another amount" onPress={() => open('donate', 'other')} style={[s.amount, s.other]}><T maxFontSizeMultiplier={1.05} s="bold" numberOfLines={1}>Other</T></Tap>

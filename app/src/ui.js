@@ -1,4 +1,4 @@
-import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Linking, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { B, themed } from './theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, G as Group, LinearGradient, Path, Pattern, RadialGradient, Rect, Stop } from 'react-native-svg';
@@ -91,12 +91,13 @@ export const Card = ({ style, ...p }) => <View {...p} style={[useU().s.card, sty
 export const Note = ({ children, style }) => <View style={[useU().s.note, style]}><T s="note">{children}</T></View>;
 
 export function Header({ title, onBack, children }) {
+  const { width } = useWindowDimensions(); // a long title shrinks to stay on one line beside the back button
   const { top } = useSafeAreaInsets(), { C, s: u } = useU();
   return (
     <View style={[u.header, { paddingTop: top + 12 }]}>
       <View style={u.headerRow}>
         {onBack && <Tap label="Back" onPress={onBack} hitSlop={8} style={u.back}><Icon n="back" color={C.white} /></Tap>}
-        <T s="h1" accessibilityRole="header" style={u.title}>{title}</T>
+        <T s="h1" accessibilityRole="header" numberOfLines={1} style={[u.title, { fontSize: Math.min(25, (width - 130) / (title.length * 0.47)) }]}>{title}</T>
       </View>
       {children}
     </View>

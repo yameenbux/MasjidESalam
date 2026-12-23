@@ -23,7 +23,7 @@ export default function More({ open }) {
         <Row icon="live" title="Listen live" sub="Hear the masjid at home" onPress={() => open('live')} />
         <Row icon="bell" title="Announcements" sub="News from the masjid" onPress={() => open('notices')} />
         <Row icon="times" title="Prayer reminders" sub="Choose which prayers" onPress={() => open('reminders')} />
-        <Row icon="build" title="Our new masjid" sub="How the building is going" onPress={() => open('build')} last />
+        <Row icon="build" title="The New Masjid-e-Salaam" sub="How the building is going" onPress={() => open('build')} last />
       </Card>
       <Card style={s.list}>
         <Row icon="pin" title="Find us" sub={ADDRESS} href={MAP} />
@@ -85,8 +85,8 @@ export function Reminders({ prefs, setPrefs, onBack }) {
 }
 
 export const Build = ({ onBack, open }) => (
-  <Page title="Our new masjid" onBack={onBack}>
-    <View style={useS().s.photo}><Image source={require('../assets/new-masjid.jpg')} accessibilityLabel="Design picture of the new masjid at night" resizeMode="cover" style={useS().s.fill} /></View>
+  <Page title="The New Masjid-e-Salaam" onBack={onBack}>
+    <View style={useS().s.photo}><Image source={require('../assets/new-masjid.jpg')} accessibilityLabel="Design picture of The New Masjid-e-Salaam at night" resizeMode="cover" style={useS().s.fill} /></View>
     <Card style={{ gap: 2 }}>
       {[1, 2, 3, 4].map(p => <T key={p}>Phase {p}: <T s="strong">finished</T></T>)}
       <T>Phase 5: <T s="bold">blockwork and brickwork, happening now</T></T>
