@@ -42,7 +42,7 @@ export default function Events({ now, open }) {
                 return (
                   <Tap key={i} disabled={!has} selected={on} label={`${d} ${name}${isToday ? ', today' : ''}${has ? ', event' : ''}`} onPress={() => setPicked(on ? null : id)} style={s.cell}>
                     <View key={`${on}${isToday}`} style={[s.day, isToday && s.today, on && s.on]}><T maxFontSizeMultiplier={1.1} s={has || isToday ? 'bold' : undefined} style={[s.num, on && { color: C.ink }]}>{d}</T></View>
-                    <View style={[s.dot, has && { backgroundColor: C.brass }]} />
+                    <View style={[s.dot, has && !on && { backgroundColor: C.brass }]} />
                   </Tap>
                 );
               })}
