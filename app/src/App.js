@@ -1,0 +1,106 @@
+import { useFonts } from 'expo-font';
+import * as Splash from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useCallback, useEffect, useState } from 'react';
+import { AppState, BackHandler, Platform, StyleSheet, View } from 'react-native';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import Donate from './Donate';
+import Events from './Events';
+import Home from './Home';
+import More, { About, Build, Event, Notices, Reminders } from './More';
+import Times from './Times';
+import { NOTICES } from './content';
+import * as notify from './notify';
+import { useSaved } from './store';
+import table from './timetable.json';
+import { C, Icon, T, Tap, ios } from './ui';
+
+Splash.preventAutoHideAsync().catch(() => {});
+const TABS = [['home', 'Home'], ['times', 'Prayer times'], ['events', 'Events'], ['donate', 'Donate'], ['more', 'More']];
+
+// In a browser, ?at=2026-12-22T15:15 shows the app at another time, for checking and for pictures.
+const pretend = Platform.OS === 'web' && new URLSearchParams(window.location.search).get('at');
+const clockNow = () => (pretend ? new Date(pretend) : new Date());
+
+function useNow() {
+  const [now, set] = useState(clockNow);
+  useEffect(() => {
+    let timer;
+    const tick = () => { clearTimeout(timer); set(clockNow()); timer = setTimeout(tick, 60050 - (Date.now() % 60000)); }; // on each new minute
+    tick();
+    const sub = AppState.addEventListener('change', s => s === 'active' && tick());
+    return () => { clearTimeout(timer); sub.remove(); };
+  }, []);
+  return now;
+}
+
+function Shell() {
+  const now = useNow(), { bottom } = useSafeAreaInsets();
+  const [tab, setTab] = useState('home'), [page, setPage] = useState(null), [gift, setGift] = useState(null);
+  const [prefs, setPrefs, ready] = useSaved('reminders', { on: [false, false, false, false, false], before: 10 });
+  const [read, setRead, readReady] = useSaved('read', []);
+  const today = now.toDateString();
+  useEffect(() => { if (ready) notify.schedule(table, prefs).catch(() => {}); }, [ready, prefs, today]);
+
+  const open = useCallback((where, what) => {
+    if (TABS.some(([id]) => id === where)) {
+      setPage(null); setTab(where);
+      if (where === 'donate' && what) setGift({ amount: what });
+    } else setPage({ where, what });
+    if (where === 'notices') setRead(NOTICES.map(n => n.id));
+  }, []);
+  const back = useCallback(() => setPage(null), []);
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (page) return back(), true;
+      if (tab !== 'home') return setTab('home'), true;
+      return false;
+    });
+    return () => sub.remove();
+  }, [page, tab]);
+
+  const unread = readReady ? NOTICES.filter(n => !read.includes(n.id)).length : 0;
+  const p = page && {
+    notices: <Notices onBack={back} />, build: <Build onBack={back} open={open} />, about: <About onBack={back} />,
+    reminders: <Reminders prefs={prefs} setPrefs={setPrefs} onBack={back} />, event: <Event e={page.what} onBack={back} />,
+  }[page.where];
+  const screen = { home: <Home now={now} open={open} unread={unread} />, times: <Times now={now} open={open} />, events: <Events now={now} open={open} />, donate: <Donate start={gift} open={open} />, more: <More open={open} /> };
+  return (
+    <View style={s.app}>
+      <StatusBar style="light" />
+      <View style={{ flex: 1 }}>{p || screen[tab]}</View>
+      <View accessibilityRole="tablist" style={ios ? [s.pill, { bottom: Math.max(bottom - 8, 14) }] : [s.bar, { paddingBottom: bottom + 8 }]}>
+        {TABS.map(([id, name]) => {
+          const on = tab === id;
+          return (
+            <Tap key={id} label={name} selected={on} accessibilityRole="tab" onPress={() => open(id)} style={[s.tab, ios && on && s.pillOn]}>
+              <View style={!ios && [s.mark, on && s.markOn]}><Icon n={id} color={on ? C.navy : C.soft} fill={on && id === 'home' ? C.navy : 'none'} /></View>
+              <T maxFontSizeMultiplier={1.1} numberOfLines={1} s={on ? 'bold' : undefined} style={s.label}>{name}</T>
+            </Tap>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
+export default function App() {
+  const [loaded, failed] = useFonts({
+    'ElMessiri-SemiBold': require('../assets/fonts/ElMessiri-SemiBold.ttf'), 'Hanken-Regular': require('../assets/fonts/Hanken-Regular.ttf'),
+    'Hanken-SemiBold': require('../assets/fonts/Hanken-SemiBold.ttf'), 'Hanken-Bold': require('../assets/fonts/Hanken-Bold.ttf'), Amiri: require('../assets/fonts/Amiri.ttf'),
+  });
+  const go = loaded || failed;
+  useEffect(() => { if (go) Splash.hideAsync().catch(() => {}); }, [go]);
+  return go ? <SafeAreaProvider><Shell /></SafeAreaProvider> : null;
+}
+
+const s = StyleSheet.create({
+  app: { flex: 1, backgroundColor: C.cloud, width: '100%', maxWidth: Platform.OS === 'web' ? 430 : undefined, alignSelf: 'center', overflow: 'hidden' },
+  pill: { position: 'absolute', left: 16, right: 16, height: 62, flexDirection: 'row', padding: 4, borderRadius: 31, backgroundColor: 'rgba(250,251,253,.97)', shadowColor: C.ink, shadowOpacity: 0.18, shadowRadius: 16, shadowOffset: { width: 0, height: 6 } },
+  bar: { flexDirection: 'row', backgroundColor: C.white, paddingTop: 8 },
+  tab: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 27, minHeight: 52 },
+  pillOn: { backgroundColor: '#DFE3EB' },
+  mark: { width: 58, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  markOn: { backgroundColor: '#D3DAEA' },
+  label: { fontSize: 12, lineHeight: 16 },
+});

@@ -1,0 +1,104 @@
+import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Path } from 'react-native-svg';
+
+export const C = { navy: '#16264A', brass: '#CC9A3E', cloud: '#EAEDF3', ink: '#0B1428', soft: '#4A5570', sand: '#F7EEDD', sandLine: '#E6CD9F', line: '#DDE1EA', white: '#fff' };
+export const F = { head: 'ElMessiri-SemiBold', body: 'Hanken-Regular', semi: 'Hanken-SemiBold', bold: 'Hanken-Bold', arabic: 'Amiri' };
+// The iPhone look, or the Android look. In a browser, follow the phone it is running on.
+export const ios = Platform.OS === 'ios' || (Platform.OS === 'web' && !/Android/i.test(navigator.userAgent));
+
+const G = {
+  home: 'M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1Z',
+  times: 'M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0ZM12 7v5l3.2 2',
+  events: 'M7 5.5h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3ZM4 10.5h16M8.5 3v4M15.5 3v4',
+  donate: 'M12 20S4 15.5 4 9.6A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 8 2.2C20 15.5 12 20 12 20Z',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
+  bell: 'M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7ZM10 20.5h4',
+  back: 'm15 5-7 7 7 7', on: 'm9 5 7 7-7 7', tick: 'm5 12.5 4.5 4.5L19 7.5',
+  pin: 'M12 21s-6.5-6.3-6.5-11a6.5 6.5 0 0 1 13 0c0 4.7-6.5 11-6.5 11ZM14.3 10a2.3 2.3 0 1 1-4.6 0 2.3 2.3 0 1 1 4.6 0Z',
+  web: 'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM4 12h16M12 4c3 3 3 13 0 16-3-3-3-13 0-16Z',
+  build: 'M4 20h16M6 20V11c0-3 4-4 6-7 2 3 6 4 6 7v9M10 20v-5a2 2 0 0 1 4 0v5',
+  info: 'M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0ZM12 11v5M12 8h.01',
+  // Fajr: light before the sun is up. Zuhr: high sun. Asr: low sun. Maghrib: going down. Isha: moon and star.
+  p0: 'M2.5 16.5h19M6.5 20.3h11M6.5 16.5a5.5 5.5 0 0 1 11 0M12 5v2.6M4.4 8.8 6 10.4M19.6 8.8 18 10.4',
+  p1: 'M16.2 12a4.2 4.2 0 1 1-8.4 0 4.2 4.2 0 1 1 8.4 0M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4',
+  p2: 'M2.5 20.3h19M17.7 12.4a3.7 3.7 0 1 1-7.4 0 3.7 3.7 0 1 1 7.4 0M14 4.4v1.8M5.8 12.4h1.8M20.4 12.4h1.2M8.3 6.7l1.3 1.3M19.7 6.7l-1.3 1.3',
+  p3: 'M2.5 18.5h19M7 18.5a5 5 0 0 1 10 0M12 3.5v6M9.5 7.3 12 9.8l2.5-2.5M4.6 11.4l1.5 1.3M19.4 11.4l-1.5 1.3',
+  p4: 'M19.5 14.8A8 8 0 1 1 10 4.3a6.6 6.6 0 0 0 9.5 10.5ZM17.6 3.4v4M15.6 5.4h4',
+  sunrise: 'M2.5 18.5h19M7 18.5a5 5 0 0 1 10 0M12 9.8v-6M9.5 6 12 3.5 14.5 6M4.6 11.4l1.5 1.3M19.4 11.4l-1.5 1.3',
+};
+export const Icon = ({ n, size = 24, color = C.navy, fill = 'none' }) => (
+  <Svg width={size} height={size} viewBox="0 0 24 24"><Path d={G[n]} stroke={color} fill={fill} strokeWidth={n === 'more' ? 3.2 : 1.8} strokeLinecap="round" strokeLinejoin="round" /></Svg>
+);
+
+// Text grows with the phone's own text-size setting, up to a third bigger, so the layout holds.
+export const T = ({ s, style, ...p }) => <Text maxFontSizeMultiplier={1.3} {...p} style={[t.body, t[s], style]} />;
+const t = StyleSheet.create({
+  body: { fontFamily: F.body, fontSize: 16, lineHeight: 23, color: C.soft, includeFontPadding: false },
+  h1: { fontFamily: F.head, fontSize: 28, lineHeight: 36, color: C.white },
+  h2: { fontFamily: F.head, fontSize: 21, lineHeight: 28, color: C.navy },
+  strong: { fontFamily: F.semi, color: C.navy },
+  bold: { fontFamily: F.bold, color: C.navy },
+});
+
+export const Tap = ({ label, selected, style, children, ...p }) => (
+  <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={selected === undefined ? undefined : { selected }} {...p}
+    style={({ pressed }) => [style, pressed && { opacity: 0.65 }]}>{children}</Pressable>
+);
+
+export const Button = ({ title, quiet, style, disabled, ...p }) => (
+  <Tap disabled={disabled} {...p} style={[u.button, quiet && u.quiet, disabled && { opacity: 0.4 }, style]}>
+    <T s="bold" style={{ fontSize: 17, color: quiet ? C.navy : C.white }}>{title}</T>
+  </Tap>
+);
+
+export const Card = ({ style, ...p }) => <View {...p} style={[u.card, style]} />;
+export const Note = ({ children, style }) => <View style={[u.note, style]}><T style={{ color: C.ink }}>{children}</T></View>;
+
+export function Header({ title, onBack, children }) {
+  const { top } = useSafeAreaInsets();
+  return (
+    <View style={[u.header, { paddingTop: top + 12 }]}>
+      <View style={u.headerRow}>
+        {onBack && <Tap label="Back" onPress={onBack} hitSlop={8} style={u.back}><Icon n="back" color={C.white} /></Tap>}
+        <T s="h1" accessibilityRole="header" style={{ flex: 1 }}>{title}</T>
+      </View>
+      {children}
+    </View>
+  );
+}
+
+// Two or three choices side by side.
+export const Choice = ({ options, value, onChange, dark }) => (
+  <View style={[u.choice, dark && { backgroundColor: 'rgba(255,255,255,.12)' }]}>
+    {options.map(o => {
+      const on = o === value;
+      return <Tap key={o} selected={on} onPress={() => onChange(o)} style={[u.option, on && { backgroundColor: dark ? C.white : C.navy }]}>
+        <T s="strong" style={{ color: on ? (dark ? C.navy : C.white) : (dark ? C.white : C.navy) }}>{o}</T>
+      </Tap>;
+    })}
+  </View>
+);
+
+// `href` opens a web page. In a browser it has to be a real link, or the page it sits in may block it.
+export const Row = ({ icon, title, sub, onPress, href, last }) => (
+  <Tap {...(href ? (Platform.OS === 'web' ? { href, hrefAttrs: { target: '_blank', rel: 'noopener' }, accessibilityRole: 'link' } : { onPress: () => Linking.openURL(href).catch(() => {}), accessibilityRole: 'link' }) : { onPress })} style={[u.row, !last && u.rowLine]}>
+    <Icon n={icon} />
+    <View style={{ flex: 1 }}><T s="strong">{title}</T>{sub && <T>{sub}</T>}</View>
+    <Icon n="on" size={18} color={C.soft} />
+  </Tap>
+);
+
+const u = StyleSheet.create({
+  button: { minHeight: 52, borderRadius: 14, backgroundColor: C.navy, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18 },
+  quiet: { backgroundColor: C.white, borderWidth: 1.5, borderColor: C.navy },
+  card: { backgroundColor: C.white, borderRadius: 18, padding: 16 },
+  note: { backgroundColor: C.sand, borderColor: C.sandLine, borderWidth: 1, borderRadius: 12, padding: 12 },
+  header: { backgroundColor: C.navy, paddingHorizontal: 16, paddingBottom: 14 },
+  headerRow: { flexDirection: 'row', alignItems: 'center', minHeight: 44 },
+  back: { width: 40, height: 44, marginLeft: -8, justifyContent: 'center' },
+  choice: { flexDirection: 'row', backgroundColor: C.white, borderRadius: 14, padding: 4 },
+  option: { flex: 1, minHeight: 44, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, minHeight: 60 },
+  rowLine: { borderBottomWidth: 1, borderBottomColor: C.line },
+});

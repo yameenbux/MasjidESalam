@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Masjid-e-Salaam",
+    "slug": "masjid-e-salaam",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "backgroundColor": "#EAEDF3",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "uk.co.masjidone.masjidesalaam.prototype",
+      "supportsTablet": false,
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+    },
+    "android": {
+      "package": "uk.co.masjidone.masjidesalaam.prototype",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive.png",
+        "monochromeImage": "./assets/mono.png",
+        "backgroundColor": "#16264A"
+      },
+      "permissions": ["android.permission.POST_NOTIFICATIONS", "android.permission.SCHEDULE_EXACT_ALARM", "android.permission.USE_EXACT_ALARM"],
+      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE"]
+    },
+    "web": { "bundler": "metro", "output": "single", "favicon": "./assets/icon.png" },
+    "plugins": [
+      ["expo-splash-screen", { "image": "./assets/splash.png", "imageWidth": 170, "backgroundColor": "#16264A" }],
+      ["expo-notifications", { "icon": "./assets/notification.png", "color": "#16264A" }],
+      ["expo-font", { "fonts": ["./assets/fonts/ElMessiri-SemiBold.ttf", "./assets/fonts/Hanken-Regular.ttf", "./assets/fonts/Hanken-SemiBold.ttf", "./assets/fonts/Hanken-Bold.ttf", "./assets/fonts/Amiri.ttf"] }]
+    ]
+  }
+}
