@@ -5,11 +5,11 @@ const G={me:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1-4 4-5.5 7-5.5s
  cal:'<path d="M5 6h14v14H5ZM5 10.5h14M9 3.5V7M15 3.5V7"/>',mail:'<path d="M4 6h16v12H4Zm0 1 8 6 8-6"/>',map:'<path d="M12 21s-6.5-6.3-6.5-11a6.5 6.5 0 0 1 13 0c0 4.700-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>',
  pic:'<path d="M4 5h16v14H4Zm0 11 5-5 4 4 3-3 4 4"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',web:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16-3-3-3-13 0-16Z"/>',find:'<circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4.5 4.5"/>'};
 const g=(n,s=26)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${G[n]}</svg>`;
-const shot=(t,c)=>`<div class="shot ${c}"><b>${t}</b><div class="ios mini"><div class="screen"><div class="status"><span>${NOW}</span><span>${iosIcons}</span></div><div class="island"></div>${app(0)}</div></div></div>`;
+const shot=(t,c,n)=>`<div class="shot ${c}"><b>${t}</b><div class="ios mini"><div class="screen"><div class="status"><span>${NOW}</span><span>${iosIcons}</span></div><div class="island"></div>${app(n)}</div></div></div>`;
 const store=`<div class="store"><div class="sbar">${g('left')}${g('share')}</div>
  <div class="top"><img src="assets/app-icon-masjid.svg" alt=""><div><h1>Masjid-e-Salaam Bolton</h1><p>Prayer times and events</p><span class="get">Get</span></div></div>
  <div class="facts"><div>Age<b>4+</b></div><div>Category<b>Lifestyle</b></div><div>Price<b>Free</b></div></div>
- <div class="shots">${shot(`Every jama${Q}ah time, at a glance`,'')}${shot('Help build our new masjid','low')}</div></div>`;
+ <div class="shots">${shot(`Every jama${Q}ah time, at a glance`,'',0)}${shot('Help build our new masjid','low',2)}</div></div>`;
 const a=(n,l,c)=>`<div class="ap"><i style="background:${c}">${g(n,28)}</i>${l}</div>`;
 const launcher=`<div class="launch"><div class="big">3:15</div><div class="day">Tuesday 22 December</div>
  <div class="grid">${a('cal','Calendar','#5b7fb5')}${a('mail','Mail','#7d8aa5')}${a('map','Maps','#5f9a86')}${a('pic','Photos','#a98bb0')}
