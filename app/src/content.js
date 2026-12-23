@@ -39,3 +39,6 @@ export function events(now) {
   }
   return out.sort((a, b) => a.date - b.date);
 }
+
+// The trust's name and number on the Charity Commission register.
+export const CHARITY = ['Masjid-e-Salaam and Madrasah Trust, Bolton', 'Registered charity 1081944'];

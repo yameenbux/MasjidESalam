@@ -3,7 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { ClipPath, Defs, Image as SvgImage, Path, SvgXml } from 'react-native-svg';
 import LOGO from './logo';
 import { ListenBar } from './Live';
-import { LINKS, GIFTS, MOTTO } from './content';
+import { CHARITY, LINKS, GIFTS, MOTTO } from './content';
 import table from './timetable.json';
 import { NAMES, ampm, clock, longDate, next, span } from './times';
 import { themed } from './theme';
@@ -20,6 +20,7 @@ const line = pts => 'M' + pts.map(p => p.map(n => n.toFixed(2)).join(' ')).join(
 const length = pts => pts.slice(1).reduce((sum, [x, y], i) => sum + Math.hypot(x - pts[i][0], y - pts[i][1]), 0);
 const GATE = arch(326, 272), GATE_D = line(GATE), GATE_LEN = length(GATE);
 const SLOP = { top: 6, bottom: 9, left: 3, right: 3 }; // the donation buttons look slim but still take a full-size tap
+const STAR_D = 'M12.00 0.50L13.76 7.75L20.13 3.87L16.25 10.24L23.50 12.00L16.25 13.76L20.13 20.13L13.76 16.25L12.00 23.50L10.24 16.25L3.87 20.13L7.75 13.76L0.50 12.00L7.75 10.24L3.87 3.87L10.24 7.75Z';
 const FRAME_D = line(arch(110, 112.75)) + 'Z';
 
 const UNDER = 20; // how far the dark top carries on behind the prayer card
@@ -125,6 +126,11 @@ export default function Home({ now, open, news }) {
             </Key>
           ))}
         </View>
+
+        <View style={s.foot}>
+          <Svg width={18} height={18} viewBox="0 0 24 24"><Path d={STAR_D} fill={C.brass} /></Svg>
+          {CHARITY.map(t => <T key={t} style={s.footText}>{t}</T>)}
+        </View>
       </View>
     </ScrollView>
     </View>
@@ -163,6 +169,8 @@ const useS = themed(C => ({
   give: { flexDirection: 'row', gap: 12, marginTop: 11, paddingHorizontal: 12, borderRadius: 20, overflow: 'hidden', backgroundColor: C.feature, borderWidth: 1, borderColor: C.brass, alignItems: 'flex-end' },
   links: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   linkPlace: { flexGrow: 1, flexBasis: '30%' },
+  foot: { alignItems: 'center', marginTop: 22, marginBottom: 6 },
+  footText: { fontSize: 13, lineHeight: 19, textAlign: 'center' },
   link: { flexGrow: 1, minHeight: 68, paddingVertical: 9, paddingHorizontal: 3, gap: 7, alignItems: 'center', justifyContent: 'center', borderRadius: 14, backgroundColor: C.card, borderWidth: 1, borderColor: C.line, boxShadow: '0 2px 5px rgba(11, 20, 40, 0.09)' },
   linkName: { lineHeight: 16, textAlign: 'center' },
   amounts: { flexDirection: 'row', gap: 6, marginTop: 6 },
