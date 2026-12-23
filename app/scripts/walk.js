@@ -1,0 +1,53 @@
+// Walks through the browser build like a person would. Serve dist/ on 8099, then: node scripts/walk.js <folder for pictures>
+const { chromium } = require('playwright'), assert = require('assert'), out = process.argv[2];
+const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1', AND = 'Mozilla/5.0 (Linux; Android 15; Pixel 9) Chrome/130 Mobile Safari/537.36';
+(async () => {
+  const b = await chromium.launch(), errors = [];
+  const phone = async (name, w, h, ua, at, look = 'light') => {
+    const c = await b.newContext({ viewport: { width: w, height: h }, userAgent: ua, colorScheme: look, timezoneId: 'Europe/London', hasTouch: true }), p = await c.newPage();
+    p.on('pageerror', e => errors.push(`${name}: ${e}`)); p.on('console', m => m.type() === 'error' && errors.push(`${name}: ${m.text()}`));
+    await p.goto(`http://localhost:8099/?at=${at}`); await p.getByText('Fajr ends').first().waitFor();
+    p.pic = n => p.waitForTimeout(150).then(() => p.screenshot({ path: `${out}/${name}-${n}.png` }));
+    p.tap1 = (r, n, o) => p.getByRole(r, { name: n, ...o }).first().click();
+    p.sees = async t => assert(await p.getByText(t).first().isVisible(), `${name}: cannot see "${t}"`);
+    return p;
+  };
+  const walk = async (name, w, h, ua, look) => {
+    const p = await phone(name, w, h, ua, '2026-12-22T15:15', look); await p.sees('42 min'); await p.sees('Tuesday 22 December'); await p.sees('13 Rajab 1448'); await p.pic('home');
+    await p.tap1('button', /Announcements, 3 new/); await p.sees('Phase 5 has started'); await p.pic('notices');
+    await p.tap1('button', 'Back'); await p.getByRole('button', { name: 'Announcements', exact: true }).waitFor();
+    await p.tap1('button', 'Donate £35'); await p.tap1('button', 'Give £35'); await p.sees('No money will be taken'); await p.pic('pay');
+    await p.tap1('button', 'Pay by card'); await p.sees(/no money was taken/); await p.pic('done'); await p.tap1('button', 'Done'); await p.sees('42 min');
+    await p.tap1('button', 'Full timetable'); await p.sees('December 2026'); await p.tap1('tab', 'Home'); await p.tap1('button', /^More about The New/); await p.sees('A reward that outlives you'); await p.sees('Sahih Muslim 1631'); await p.tap1('button', 'Another amount'); assert(await p.getByRole('button', { name: 'Choose an amount' }).isDisabled());
+    await p.getByLabel('Another amount in pounds').fill('12.345'); await p.sees('Give £12.34'); await p.getByLabel('Another amount in pounds').fill('0'); await p.sees('Choose an amount');
+    await p.getByLabel('Another amount in pounds').fill('99999'); await p.sees(/speak to the masjid/); await p.pic('donate');
+    await p.tap1('tab', 'Prayer times'); await p.pic('times'); await p.tap1('button', 'Next day'); await p.sees('Wednesday 23 December'); await p.tap1('button', 'Back to today');
+    await p.tap1('button', 'Month'); await p.sees('December 2026'); await p.pic('month'); await p.tap1('button', 'Next month'); await p.sees(/Sample times/);
+    await p.tap1('button', 'Hijri'); await p.sees('Rajab 1448 AH'); await p.sees(/rest of Rajab/); await p.sees(/^13 Tu/); assert(await p.getByRole('button', { name: 'Next month' }).isDisabled()); await p.pic('hijri');
+    await p.tap1('button', 'Previous month'); await p.sees('Jumada al-Akhirah 1448 AH'); await p.sees('11 Nov to 9 Dec 2026'); await p.tap1('button', 'Day'); await p.sees('Tuesday 22 December'); await p.pic('hijri-day');
+    await p.tap1('tab', 'Home'); await p.tap1('tab', 'Prayer times'); assert.equal(await p.getByRole('heading', { name: '13 Rajab 1448 AH' }).count(), 1, 'calendar choice was not remembered'); await p.sees('13 Rajab 1448 AH'); await p.tap1('button', 'Gregorian');
+    await p.tap1('tab', 'Events'); await p.sees('December 2026'); await p.sees('Coming up'); await p.pic('events'); await p.tap1('button', /^26 December 2026/); await p.sees('Saturday 26 December'); assert(!await p.getByRole('button', { name: /Weekly talk/ }).count()); await p.tap1('button', 'Show all');
+    await p.tap1('button', 'Next month'); await p.sees('January 2027'); await p.pic('events-next'); await p.tap1('button', 'Previous month'); await p.tap1('button', /Weekly talk/); await p.pic('event'); await p.tap1('button', 'Back');
+    await p.tap1('tab', 'Home'); await p.tap1('button', 'Listen live'); await p.pic('live'); assert.match(await p.getByRole('link', { name: /Play the live/ }).getAttribute('href'), /radioca\.st/); await p.tap1('button', 'Back');
+    await p.getByText('Membership').scrollIntoViewIfNeeded(); await p.pic('links'); assert.equal(await p.getByRole('link').count(), 5); await p.tap1('button', 'Prayer reminders'); await p.sees('How long before?');
+    await p.tap1('tab', 'More'); await p.pic('more'); await p.tap1('button', /Prayer reminders/); await p.getByRole('switch', { name: 'Remind me for Fajr' }).click(); await p.pic('reminders');
+    await p.reload(); await p.getByText('Fajr ends').first().waitFor(); await p.tap1('tab', 'More'); await p.tap1('button', /Prayer reminders/); assert(await p.getByRole('switch', { name: 'Remind me for Fajr' }).isChecked(), 'reminder choice was not remembered');
+    await p.tap1('button', 'Back'); await p.tap1('button', /The New Masjid-e-Salaam/); await p.pic('build'); await p.tap1('button', 'Back'); await p.tap1('button', /About this/); await p.pic('about');
+    const wide = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth); assert(!wide, `${name} scrolls sideways`);
+  };
+  await Promise.all([
+    walk('iphone', 402, 874, IOS), walk('max', 440, 956, IOS, 'dark'), walk('android', 412, 915, AND), walk('small', 360, 640, AND, 'dark'),
+    // Follows the phone until someone chooses, then keeps their choice.
+    phone('look', 402, 874, IOS, '2026-12-22T15:15').then(async p => {
+      const bg = () => p.waitForTimeout(200).then(() => p.evaluate(() => getComputedStyle(document.body).backgroundColor)), DARK = 'rgb(11, 20, 40)', LIGHT = 'rgb(234, 237, 243)';
+      assert.equal(await bg(), LIGHT); await p.emulateMedia({ colorScheme: 'dark' }); assert.equal(await bg(), DARK);
+      await p.tap1('tab', 'More'); await p.tap1('button', 'Light'); assert.equal(await bg(), LIGHT);
+      await p.reload(); await p.getByText('Fajr ends').first().waitFor(); assert.equal(await bg(), LIGHT, 'the chosen look was not remembered');
+      await p.tap1('tab', 'More'); await p.tap1('button', 'Auto'); assert.equal(await bg(), DARK);
+    }),
+    phone('late', 402, 874, IOS, '2026-12-22T20:30').then(async p => { await p.sees('Fajr tomorrow'); await p.sees('10 hr 15 min'); await p.pic('home'); }),
+    phone('newyear', 402, 874, IOS, '2027-01-03T11:00').then(async p => { await p.sees(/shown as a sample/); await p.pic('home'); await p.tap1('tab', 'Prayer times'); await p.tap1('button', 'Hijri'); await p.sees(/Islamic dates will show/); await p.tap1('button', 'Month'); await p.sees('January 2027'); await p.pic('hijri'); }),
+    phone('ramadan', 402, 874, IOS, '2026-02-20T14:00').then(async p => { await p.tap1('tab', 'Prayer times'); await p.sees(/Sehri ends 5:26/); await p.pic('times'); }),
+  ]);
+  await b.close(); console.log(errors.length ? errors.join('\n') : 'walked every screen, no errors');
+})().catch(e => { console.error(String(e).slice(0, 700)); process.exit(1); });

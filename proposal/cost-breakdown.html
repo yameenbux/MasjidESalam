@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Masjid-e-Salaam Cost Breakdown | MasjidOne</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  body { font-size: 10pt; }
+  .page { padding-top: 28mm; }
+  .band { position: absolute; left: 0; right: 0; top: 0; height: 70mm; background: var(--green); color: var(--cream); padding: 13mm 20mm; }
+  .band::after { content: ""; position: absolute; left: 20mm; right: 20mm; bottom: 0; height: .5mm; background: var(--gold); }
+  .band .top { display: flex; justify-content: space-between; align-items: center; }
+  .band .top .doc { font-size: 7.5pt; letter-spacing: 2pt; text-transform: uppercase; color: var(--gold); }
+  .band h1 { font-family: "Inter Display", sans-serif; font-weight: 700; font-size: 28pt; letter-spacing: -.8pt; line-height: 1.05; margin-top: 6mm; }
+  .band h1 span { color: var(--gold); }
+  .band .sub { font-size: 9.8pt; color: rgba(244,235,219,.8); margin-top: 3mm; max-width: 150mm; }
+  .first { margin-top: 48mm; }
+
+  table.cost { width: 100%; border-collapse: collapse; font-size: 9.4pt; }
+  table.cost th { text-align: left; font-size: 6.8pt; letter-spacing: 1.4pt; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 0 0 2mm; border-bottom: .35mm solid var(--green); }
+  table.cost td { padding: 1.3mm 0; border-bottom: .25mm solid var(--rule); vertical-align: top; }
+  table.cost .n { text-align: right; white-space: nowrap; padding-left: 4mm; font-variant-numeric: tabular-nums; }
+  table.cost td.n { font-weight: 600; color: var(--green); }
+  table.cost td.was { color: var(--muted); font-weight: 400; }
+  table.cost .d { color: var(--muted); font-size: 8.4pt; display: block; margin-top: .4mm; }
+  table.cost tr.sub td { font-weight: 700; color: var(--green); border-bottom: .35mm solid var(--green); }
+  table.cost tr.sub td.was { font-weight: 600; }
+  table.cost tr.total td { background: var(--green); color: var(--cream); font-weight: 700; padding: 2.4mm 3mm; border: 0; }
+  table.cost tr.total td.n, table.cost tr.total td.was { color: var(--cream); }
+  table.cost tr.total td:first-child { border-radius: 1.5mm 0 0 1.5mm; }
+  table.cost tr.total td:last-child { border-radius: 0 1.5mm 1.5mm 0; }
+  table.cost .grp td { padding-top: 2.6mm; font-family: "Inter Display", sans-serif; font-weight: 700; font-size: 11pt; color: var(--green); border-bottom: .35mm solid var(--green); }
+  .note { font-size: 8.4pt; color: var(--muted); margin-top: 2.5mm; }
+
+  .sum { display: grid; grid-template-columns: repeat(3, 1fr); border-top: .35mm solid var(--green); }
+  .sum > div { padding: 4.5mm 5mm 4.5mm 0; }
+  .sum > div + div { padding-left: 5mm; border-left: .25mm solid var(--rule); }
+  .sum .k { font-size: 7pt; letter-spacing: 1.4pt; text-transform: uppercase; color: var(--muted); }
+  .sum .v { font-family: "Inter Display", sans-serif; font-weight: 700; font-size: 24pt; letter-spacing: -.6pt; color: var(--green); line-height: 1.2; }
+  .sum .s { font-size: 8.4pt; color: var(--muted); line-height: 1.45; }
+  .rates { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .rates > div { background: #fff; border: .3mm solid var(--rule); border-radius: 2.5mm; padding: 5mm 6mm; }
+  .rates > div.dk { background: var(--green); border-color: var(--green); color: var(--cream); }
+  .rates .k { font-size: 7pt; letter-spacing: 1.4pt; text-transform: uppercase; color: var(--muted); }
+  .rates .dk .k { color: var(--gold); }
+  .rates .v { font-family: "Inter Display", sans-serif; font-size: 18pt; font-weight: 700; color: var(--green); margin: 1mm 0; }
+  .rates .dk .v { color: var(--cream); }
+  .rates .s { font-size: 8.8pt; color: var(--muted); line-height: 1.5; }
+  .rates .dk .s { color: rgba(244,235,219,.8); }
+  .sec-head { margin-bottom: 5mm; }
+  .sec-head h2 { font-size: 17pt; }
+  .sec-num { font-size: 17pt; }
+  .legal { position: absolute; left: 20mm; right: 20mm; bottom: 19.5mm; font-size: 6.8pt; color: var(--muted); }
+
+  .mo-logo { display: block; }
+  .mo-logo.sm { height: 8mm; }
+  .mo-logo.lg { height: 13mm; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="band">
+    <div class="top">
+      <img class="mo-logo lg" src="masjidone-logo-dark.png" alt="MasjidOne">
+      <div class="doc">Cost breakdown &nbsp;/&nbsp; 22 December 2026</div>
+    </div>
+    <h1>Where every pound goes<br><span>Masjid-e-Salaam</span></h1>
+    <div class="sub">A record for the committee of every cost, so that anyone at the masjid can see what is being paid and why.</div>
+  </div>
+
+  <div class="first">
+    <div class="sec-head"><div class="sec-num">01</div><h2>What the masjid pays</h2></div>
+    <div class="indent">
+      <p class="body" style="margin-bottom:5mm">For the new look, app and videos, including the fees Apple and Google charge.</p>
+      <div class="sum">
+        <div><div class="k">Paid once</div><div class="v">&pound;2,350</div><div class="s">New look, app and videos</div></div>
+        <div><div class="k">First year in total</div><div class="v">&pound;2,724</div><div class="s">&pound;2,350, plus 11 months of fees and the Apple and Google accounts</div></div>
+        <div><div class="k">Each year after</div><div class="v">&pound;379</div><div class="s">Monthly fee (&pound;300) and the Apple account (&pound;79)</div></div>
+      </div>
+      <p class="note">Card fees on donations are extra and depend on how much is given (see page 4). <span class="ph">[VAT status]</span></p>
+    </div>
+
+    <div class="sec-head" style="margin-top:9mm"><div class="sec-num">02</div><h2>How we work out your price</h2></div>
+    <div class="indent">
+      <div class="rates">
+        <div><div class="k">Normal price</div><div class="v">&pound;50 an hour</div><div class="s">Plus a charge for using the MasjidOne system: &pound;1,500 for the app, &pound;500 for a website, &pound;1,000 for a madrasah system.</div></div>
+        <div class="dk"><div class="k">Your price</div><div class="v">&pound;25 an hour</div><div class="s">Half our normal rate, and no charge for using the MasjidOne system. We give that as sadaqah.</div></div>
+      </div>
+      <p class="note">The new look is a fixed price for the finished design, not charged by the hour: &pound;1,500 normally, &pound;750 for you. Everything else is priced by the hour. Example: the app takes 50 hours. Normal price is 50 &times; &pound;50 + &pound;1,500 = &pound;4,000. Your price is 50 &times; &pound;25 = &pound;1,250.</p>
+    </div>
+  </div>
+  <div class="run-foot"><span>MasjidOne, a trading name of YSB Ventures Ltd &middot; masjidone.co.uk</span><span class="pg">01</span></div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="run-head"><img class="mo-logo sm" src="masjidone-logo-light.png" alt="MasjidOne"><div class="t">Masjid-e-Salaam &middot; Cost breakdown</div></div>
+  <div class="sec-head"><div class="sec-num">03</div><h2>The work, and what it costs</h2></div>
+  <div class="indent">
+    <table class="cost">
+      <tr><th>Work</th><th class="n">Hours</th><th class="n">Your price</th><th class="n">Normal price</th></tr>
+      <tr class="grp"><td colspan="4">New look (already designed, fixed price)</td></tr>
+      <tr><td>Logo, in masjid and madrasah versions</td><td class="n">&mdash;</td><td class="n" colspan="2" style="color:var(--muted);font-weight:400">Included</td></tr>
+      <tr><td>Colours, typefaces and doorway pattern</td><td class="n">&mdash;</td><td class="n" colspan="2" style="color:var(--muted);font-weight:400">Included</td></tr>
+      <tr><td>Letterhead and email signature</td><td class="n">&mdash;</td><td class="n" colspan="2" style="color:var(--muted);font-weight:400">Included</td></tr>
+      <tr><td>Designs for signs, certificates and social media</td><td class="n">&mdash;</td><td class="n" colspan="2" style="color:var(--muted);font-weight:400">Included</td></tr>
+      <tr><td>16-page brand guide and all the files</td><td class="n">&mdash;</td><td class="n" colspan="2" style="color:var(--muted);font-weight:400">Included</td></tr>
+      <tr><td>One round of changes after you review it</td><td class="n">&mdash;</td><td class="n" colspan="2" style="color:var(--muted);font-weight:400">Included</td></tr>
+      <tr class="sub"><td>New look, fixed price</td><td class="n">&mdash;</td><td class="n">&pound;750</td><td class="n was">&pound;1,500</td></tr>
+      <tr class="grp"><td colspan="4">App</td></tr>
+      <tr><td>First meeting and setting up</td><td class="n">4</td><td class="n">&pound;100</td><td class="n was">&pound;200</td></tr>
+      <tr><td>Putting the new look into the app</td><td class="n">8</td><td class="n">&pound;200</td><td class="n was">&pound;400</td></tr>
+      <tr><td>Adding prayer times, timetables and events</td><td class="n">6</td><td class="n">&pound;150</td><td class="n was">&pound;300</td></tr>
+      <tr><td>Setting up donations to the masjid's account</td><td class="n">6</td><td class="n">&pound;150</td><td class="n was">&pound;300</td></tr>
+      <tr><td>Testing on iPhones and Android phones</td><td class="n">10</td><td class="n">&pound;250</td><td class="n was">&pound;500</td></tr>
+      <tr><td>Getting it into the App Store and Google Play</td><td class="n">6</td><td class="n">&pound;150</td><td class="n was">&pound;300</td></tr>
+      <tr><td>Meetings with the committee</td><td class="n">6</td><td class="n">&pound;150</td><td class="n was">&pound;300</td></tr>
+      <tr><td>Launch day help and training</td><td class="n">4</td><td class="n">&pound;100</td><td class="n was">&pound;200</td></tr>
+      <tr><td>Using the MasjidOne system</td><td class="n">&mdash;</td><td class="n">&pound;0</td><td class="n was">&pound;1,500</td></tr>
+      <tr class="sub"><td>App</td><td class="n">50</td><td class="n">&pound;1,250</td><td class="n was">&pound;4,000</td></tr>
+      <tr class="grp"><td colspan="4">Videos</td></tr>
+      <tr><td>Planning and writing</td><td class="n">2</td><td class="n">&pound;50</td><td class="n was">&pound;100</td></tr>
+      <tr><td>Launch video, 60 to 90 seconds</td><td class="n">6</td><td class="n">&pound;150</td><td class="n was">&pound;300</td></tr>
+      <tr><td>Five how-to videos</td><td class="n">5</td><td class="n">&pound;125</td><td class="n was">&pound;250</td></tr>
+      <tr><td>Final changes and sizing for WhatsApp</td><td class="n">1</td><td class="n">&pound;25</td><td class="n was">&pound;50</td></tr>
+      <tr class="sub"><td>Videos</td><td class="n">14</td><td class="n">&pound;350</td><td class="n was">&pound;700</td></tr>
+      <tr class="total"><td>Total, paid once</td><td class="n"></td><td class="n">&pound;2,350</td><td class="n was">&pound;6,200</td></tr>
+    </table>
+    <p class="note" style="font-weight:600;color:var(--gold-dk)">You save &pound;3,850.</p>
+  </div>
+  <div class="run-foot"><span>MasjidOne, a trading name of YSB Ventures Ltd &middot; masjidone.co.uk</span><span class="pg">02</span></div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="run-head"><img class="mo-logo sm" src="masjidone-logo-light.png" alt="MasjidOne"><div class="t">Masjid-e-Salaam &middot; Cost breakdown</div></div>
+  <div class="sec-head"><div class="sec-num">04</div><h2>Later: website and madrasah</h2></div>
+  <div class="indent">
+    <p class="body" style="margin-bottom:4mm">Only if the masjid decides to go ahead. These prices are held for 12 months.</p>
+    <table class="cost">
+      <tr><th>Work</th><th class="n">Hours</th><th class="n">Your price</th><th class="n">Normal price</th></tr>
+      <tr class="grp"><td colspan="4">Website</td></tr>
+      <tr><td>Planning the pages</td><td class="n">3</td><td class="n">&pound;75</td><td class="n was">&pound;150</td></tr>
+      <tr><td>Designing it in the new look</td><td class="n">8</td><td class="n">&pound;200</td><td class="n was">&pound;400</td></tr>
+      <tr><td>Building the pages and adding your words and photos</td><td class="n">12</td><td class="n">&pound;300</td><td class="n was">&pound;600</td></tr>
+      <tr><td>Linking prayer times and news to the app</td><td class="n">4</td><td class="n">&pound;100</td><td class="n was">&pound;200</td></tr>
+      <tr><td>Donations page</td><td class="n">3</td><td class="n">&pound;75</td><td class="n was">&pound;150</td></tr>
+      <tr><td>Hall hire and nikaah request forms</td><td class="n">5</td><td class="n">&pound;125</td><td class="n was">&pound;250</td></tr>
+      <tr><td>Testing and going live</td><td class="n">3</td><td class="n">&pound;75</td><td class="n was">&pound;150</td></tr>
+      <tr><td>Showing you how to update it</td><td class="n">2</td><td class="n">&pound;50</td><td class="n was">&pound;100</td></tr>
+      <tr><td>Using the MasjidOne system</td><td class="n">&mdash;</td><td class="n">&pound;0</td><td class="n was">&pound;500</td></tr>
+      <tr class="sub"><td>Website</td><td class="n">40</td><td class="n">&pound;1,000</td><td class="n was">&pound;2,500</td></tr>
+      <tr class="grp"><td colspan="4">Madrasah system</td></tr>
+      <tr><td>Setting it up for your madrasah</td><td class="n">4</td><td class="n">&pound;100</td><td class="n was">&pound;200</td></tr>
+      <tr><td>Adding your pupils, families and classes</td><td class="n">8</td><td class="n">&pound;200</td><td class="n was">&pound;400</td></tr>
+      <tr><td>Setting up fees for each family</td><td class="n">6</td><td class="n">&pound;150</td><td class="n was">&pound;300</td></tr>
+      <tr><td>Parent logins and messages</td><td class="n">5</td><td class="n">&pound;125</td><td class="n was">&pound;250</td></tr>
+      <tr><td>Training your teachers</td><td class="n">6</td><td class="n">&pound;150</td><td class="n was">&pound;300</td></tr>
+      <tr><td>Training whoever runs the office</td><td class="n">3</td><td class="n">&pound;75</td><td class="n was">&pound;150</td></tr>
+      <tr><td>Data protection paperwork for children's details</td><td class="n">5</td><td class="n">&pound;125</td><td class="n was">&pound;250</td></tr>
+      <tr><td>Testing and first-week help</td><td class="n">3</td><td class="n">&pound;75</td><td class="n was">&pound;150</td></tr>
+      <tr><td>Using the MasjidOne system</td><td class="n">&mdash;</td><td class="n">&pound;0</td><td class="n was">&pound;1,000</td></tr>
+      <tr class="sub"><td>Madrasah system</td><td class="n">40</td><td class="n">&pound;1,000</td><td class="n was">&pound;3,000</td></tr>
+    </table>
+    <p class="note">Anything else you ask for is charged at &pound;25 an hour and always priced in writing first. A first 30-minute chat is free.</p>
+  </div>
+  <div class="run-foot"><span>MasjidOne, a trading name of YSB Ventures Ltd &middot; masjidone.co.uk</span><span class="pg">03</span></div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <div class="run-head"><img class="mo-logo sm" src="masjidone-logo-light.png" alt="MasjidOne"><div class="t">Masjid-e-Salaam &middot; Cost breakdown</div></div>
+  <div class="sec-head"><div class="sec-num">05</div><h2>What the monthly fee pays for</h2></div>
+  <div class="indent">
+    <table class="cost">
+      <tr><th>Each month</th><th class="n">App</th><th class="n">Website</th><th class="n">Madrasah</th></tr>
+      <tr><td>Keeping it online<span class="d">The masjid's share of our online servers, where the app and its information are stored and backed up</span></td><td class="n">&pound;7</td><td class="n">&pound;3</td><td class="n">&pound;8</td></tr>
+      <tr><td>Phone reminders<span class="d">The service that sends reminders to people's phones. Free at the masjid's size.</span></td><td class="n">&pound;0</td><td class="n">&mdash;</td><td class="n">&mdash;</td></tr>
+      <tr><td>Keeping it up to date<span class="d">So it keeps working on new phones, stays secure, and gets new features</span></td><td class="n">&pound;8</td><td class="n">&pound;4</td><td class="n">&pound;10</td></tr>
+      <tr><td>Help when you need it<span class="d">Loading new timetables, small changes, fixing problems within two days</span></td><td class="n">&pound;10</td><td class="n">&pound;8</td><td class="n">&pound;17</td></tr>
+      <tr class="total"><td>Your monthly fee</td><td class="n">&pound;25</td><td class="n">&pound;15</td><td class="n">&pound;35</td></tr>
+      <tr><td style="color:var(--muted)">Normal monthly fee</td><td class="n was">&pound;50</td><td class="n was">&pound;30</td><td class="n was">&pound;70</td></tr>
+    </table>
+    <p class="note">Your monthly fee stays the same for two years, then rises by no more than 5% a year. No charge per pupil or per user.</p>
+  </div>
+
+  <div class="sec-head" style="margin-top:9mm"><div class="sec-num">06</div><h2>Paid by the masjid to others</h2></div>
+  <div class="indent">
+    <table class="cost">
+      <tr><th>Who</th><th class="n">Cost</th></tr>
+      <tr><td>Apple<span class="d">Needed to put the app in the App Store</span></td><td class="n">About &pound;79 a year</td></tr>
+      <tr><td>Google<span class="d">Needed to put the app in Google Play</span></td><td class="n">About &pound;20, once</td></tr>
+      <tr><td>Web address<span class="d">Only if you have the website</span></td><td class="n">About &pound;10&ndash;15 a year</td></tr>
+      <tr><td>Card fees on donations<span class="d">Taken by the card company from each donation, like any card payment. Charities can ask for a lower rate. MasjidOne takes nothing.</span></td><td class="n">About 1.5% + 20p</td></tr>
+    </table>
+    <p class="note">The masjid pays these directly, in its own name. We add nothing on top.</p>
+  </div>
+
+  <div class="legal">MasjidOne is a trading name of YSB Ventures Ltd &middot; Registered in England &amp; Wales No. <span class="ph">[company no.]</span> &middot; Registered office: <span class="ph">[address]</span> &middot; info@masjidone.co.uk &middot; 07466 487591</div>
+  <div class="run-foot"><span>MasjidOne, a trading name of YSB Ventures Ltd &middot; masjidone.co.uk</span><span class="pg">04</span></div>
+</div>
+
+</body>
+</html>

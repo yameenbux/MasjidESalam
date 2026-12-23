@@ -1,0 +1,77 @@
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { RADIO } from './content';
+import { STREAM, supported, toggle, useLive } from './live';
+import table from './timetable.json';
+import { NAMES, clock, next } from './times';
+import { themed } from './theme';
+import { Card, Header, Icon, Row, T, Tap, ios, web } from './ui';
+
+const LABEL = { off: 'Live from the masjid', connecting: 'Connecting', on: 'You are connected', failed: 'Could not connect' };
+const HINT = {
+  off: 'Tap to hear the masjid wherever you are.', connecting: 'This can take a few seconds.',
+  on: 'It is quiet between prayers. Leave it on and you will hear the masjid when it starts.',
+  failed: 'Check your internet, then tap to try again.',
+};
+
+export default function Live({ now, onBack, open }) {
+  const { C, s } = useS();
+  const state = useLive(), n = next(table, now), on = state === 'on' || state === 'connecting';
+  const link = supported ? { onPress: toggle } : web(STREAM);
+  return (
+    <View style={{ flex: 1 }}>
+      <Header title="Listen live" onBack={onBack} />
+      <ScrollView contentContainerStyle={{ paddingBottom: ios ? 120 : 24 }} bounces={false}>
+        <View style={s.hero}>
+          <Tap label={on ? 'Stop the live broadcast' : 'Play the live broadcast'} {...link} style={s.ring}>
+            <View key={state} style={s.play}><Icon n={on ? 'stop' : 'play'} size={52} color={C.ink} fill={C.ink} /></View>
+          </Tap>
+          <T s="h1" accessibilityLiveRegion="polite" style={{ textAlign: 'center' }}>{LABEL[state]}</T>
+          <T style={s.hint}>{supported ? HINT[state] : 'Tap to open the broadcast. It is quiet between prayers.'}</T>
+        </View>
+        <View style={{ padding: 16, gap: 12 }}>
+          {!n.today.sample && <Card style={s.next}><Icon n={`p${n.i}`} /><T style={{ flex: 1 }}>Next jama‘ah{n.tomorrow ? ' tomorrow' : ''}</T><T s="bold" style={{ fontSize: 18 }}>{NAMES[n.i]} {clock(n.time)}</T></Card>}
+          <Card style={{ paddingVertical: 2 }}><Row icon="bell" title="Remind me before jama‘ah" sub="So you do not miss the start" onPress={() => open('reminders')} last /></Card>
+          <T style={{ textAlign: 'center' }}>Radio receiver: <T s="strong">{RADIO}</T></T>
+        </View>
+      </ScrollView>
+    </View>
+  );
+}
+
+// The wide bar on the home screen.
+export function ListenBar({ open }) {
+  const { C, s } = useS();
+  const on = useLive() === 'on';
+  return (
+    <Tap label="Listen live" onPress={() => open('live')} style={s.bar}>
+      <View style={s.chip}><Icon n="live" color={C.ink} /></View>
+      <View style={{ flex: 1 }}><T s="h2" style={{ color: C.white, fontSize: 22.5, lineHeight: 25 }}>Listen live</T><T style={{ color: C.heroSoft, lineHeight: 21 }}>{on ? 'You are connected' : 'Hear the masjid at home'}</T></View>
+      <Icon n="on" size={20} color={C.white} />
+    </Tap>
+  );
+}
+
+// While it plays, every other screen can still stop it.
+export function PlayingBar({ open, style }) {
+  const { C, s } = useS();
+  if (useLive() !== 'on') return null;
+  return (
+    <View style={[s.playing, style]}>
+      <Tap label="Open listen live" onPress={() => open('live')} style={s.playingText}><Icon n="live" size={20} color={C.brass} /><T s="strong" style={{ color: C.white }}>Listening to the masjid</T></Tap>
+      <Tap label="Stop the live broadcast" onPress={toggle} style={s.stop}><Icon n="stop" color={C.white} fill={C.white} /></Tap>
+    </View>
+  );
+}
+
+const useS = themed(C => ({
+  hero: { backgroundColor: C.hero, alignItems: 'center', paddingTop: 18, paddingBottom: 28, paddingHorizontal: 24, gap: 6 },
+  ring: { width: 160, height: 160, borderRadius: 80, borderWidth: 2, borderColor: 'rgba(221,170,46,.55)', padding: 10, marginBottom: 14 },
+  play: { flex: 1, borderRadius: 70, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
+  hint: { color: C.heroSoft, textAlign: 'center', maxWidth: 300, minHeight: 46 },
+  next: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  bar: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 11, padding: 12, borderRadius: 20, overflow: 'hidden', backgroundColor: C.ink, borderWidth: 1, borderColor: C.hero === 'transparent' ? C.heroLine : C.ink },
+  chip: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
+  playing: { flexDirection: 'row', alignItems: 'center', height: 48, backgroundColor: C.tint, borderWidth: 1, borderColor: C.heroLine, paddingLeft: 16, paddingRight: 4 },
+  playingText: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, height: 48 },
+  stop: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
+}));
