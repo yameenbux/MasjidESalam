@@ -13,7 +13,7 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
     return p;
   };
   const walk = async (name, w, h, ua, look) => {
-    const p = await phone(name, w, h, ua, '2026-12-22T15:15', look); await p.sees('42 min'); await p.sees('13 Rajab 1448 AH'); await p.pic('home');
+    const p = await phone(name, w, h, ua, '2026-12-22T15:15', look); await p.sees('42 min'); await p.sees('Tuesday 22 December'); await p.sees('13 Rajab 1448'); await p.pic('home');
     await p.tap1('button', /Announcements, 3 new/); await p.sees('Phase 5 has started'); await p.pic('notices');
     await p.tap1('button', 'Back'); await p.getByRole('button', { name: 'Announcements', exact: true }).waitFor();
     await p.tap1('button', 'Donate £50'); await p.tap1('button', 'Give £50'); await p.sees('No money will be taken'); await p.pic('pay');

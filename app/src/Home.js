@@ -27,8 +27,9 @@ export default function Home({ now, open, news }) {
   const { C, s } = useS();
   const { top } = useSafeAreaInsets(), { width } = useWindowDimensions();
   const gap = Math.max(0, 24 - top); // the status bar's own space is kept outside the scrolling page
-  const [weekday, ...date] = longDate(now).split(' ');
   const n = next(table, now), d = n.today;
+  const date = longDate(now), islamic = d.hijri ? d.hijri.replace(' AH', '') : 'Sample times';
+  const tall = date.length * 9.6 + islamic.length * 8.4 > width - 76; // too long for one line, so the Islamic date goes underneath
   const k = Math.min(1, (Math.min(width, 430) - 32) / 338); // shrink the arch on narrow phones
   const time = `${clock(n.time)} ${ampm(n.time)}`;
   return (
@@ -38,11 +39,10 @@ export default function Home({ now, open, news }) {
         <View style={[s.logo, { top: gap + (ios ? 0 : 4) }]} accessible accessibilityRole="image" accessibilityLabel="Masjid-e-Salaam, Bolton">
           <SvgXml xml={LOGO} width={77.8} height={90} />
         </View>
-        <View style={[s.when, { top: gap + 12 }]} accessible>
-          <T maxFontSizeMultiplier={1.1} s="h2" style={s.whenDay}>{weekday}</T>
-          <T maxFontSizeMultiplier={1.1} s="h2" style={s.whenDay}>{date.join(' ')}</T>
-          <T maxFontSizeMultiplier={1.1} style={s.whenIslamic}>{d.hijri || 'Sample times'}</T>
-        </View>
+        <Tap label={news.length ? `Announcements, ${news.length} new` : 'Announcements'} hitSlop={6} onPress={() => open('notices')} style={[s.bell, { top: gap + 14 }]}>
+          <Icon n="bell" size={24} color={C.white} />
+          {news.length > 0 && <View style={s.badge}><T allowFontScaling={false} s="bold" style={s.badgeText}>{news.length}</T></View>}
+        </Tap>
         <View style={{ width: 338 * k, height: 280 * k }}>
           <View style={[s.gate, { transform: [{ scale: k }] }]} accessible accessibilityLabel={`${NAMES[n.i]} jama\u2018ah ${n.tomorrow ? 'tomorrow ' : ''}at ${time}, in ${span(n.left)}`}>
             <Svg width={338} height={280} viewBox="-6 -8 338 280" style={StyleSheet.absoluteFill}>
@@ -62,19 +62,11 @@ export default function Home({ now, open, news }) {
 
       <View style={{ paddingHorizontal: 16, marginTop: -UNDER }}>
         <View style={s.today}>
-          <View style={s.band}>
+          <Tap label={`${date}, ${islamic}. Open prayer times`} onPress={() => open('times')} style={[s.band, tall && s.tall]}>
             <Brass />
-            {news.length ? (
-              <Tap label={`Announcements, ${news.length} new`} hitSlop={4} onPress={() => open('notices')} style={s.bandRow}>
-                <Icon n="bell" size={20} color={C.ink} />
-                <T maxFontSizeMultiplier={1.1} s="strong" numberOfLines={1} style={s.bandText}>{news[0].title}</T>
-                <View style={s.count}><T maxFontSizeMultiplier={1.1} s="bold" style={s.countText}>{news.length} new</T></View>
-              </Tap>
-            ) : <>
-              <Tap label="Today’s prayer times" hitSlop={4} onPress={() => open('times')} style={s.bandRow}><T maxFontSizeMultiplier={1.1} s="strong" style={s.bandText}>Today’s prayer times</T></Tap>
-              <Tap label="Announcements" hitSlop={4} onPress={() => open('notices')} style={s.bandBell}><Icon n="bell" size={20} color={C.ink} /></Tap>
-            </>}
-          </View>
+            <T maxFontSizeMultiplier={1.1} s="h2" style={s.date}>{date}</T>
+            <T maxFontSizeMultiplier={1.1} s="strong" style={{ color: C.ink }}>{islamic}</T>
+          </Tap>
           <Tap label="Open prayer times" onPress={() => open('times')}>
           <View style={s.cols}>
           {NAMES.map((name, i) => {
@@ -134,9 +126,9 @@ export default function Home({ now, open, news }) {
 const useS = themed(C => ({
   hero: { alignItems: 'center', backgroundColor: C.hero, paddingBottom: UNDER },
   logo: { position: 'absolute', left: 18 },
-  when: { position: 'absolute', right: 18, maxWidth: 156, alignItems: 'flex-end' },
-  whenDay: { fontSize: 20.5, lineHeight: 24, color: C.white },
-  whenIslamic: { fontSize: 15, lineHeight: 21, color: C.heroSoft, textAlign: 'right' },
+  bell: { position: 'absolute', right: 16, width: 46, height: 46, borderRadius: 23, backgroundColor: C.heroChoice, borderWidth: 1, borderColor: C.heroLine, alignItems: 'center', justifyContent: 'center' },
+  badge: { position: 'absolute', top: -5, right: -4, minWidth: 21, height: 21, paddingHorizontal: 5, borderRadius: 11, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
+  badgeText: { fontSize: 13, lineHeight: 17, color: C.ink },
   gate: { width: 338, height: 280, transformOrigin: 'top left', alignItems: 'center', paddingTop: 78 },
   salam: { fontFamily: F.arabic, fontSize: 24, lineHeight: 42, color: C.brass, writingDirection: 'rtl' },
   name: { fontFamily: F.head, fontSize: 33, lineHeight: 36, marginTop: -9, marginBottom: 4, color: C.white },
@@ -145,12 +137,9 @@ const useS = themed(C => ({
   ampm: { fontFamily: F.head, fontSize: 28, lineHeight: 32, marginBottom: 6, marginLeft: 5, color: C.white },
   left: { fontSize: 19, lineHeight: 25, color: C.heroSoft },
   today: { borderRadius: 20, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
-  band: { flexDirection: 'row', height: 40, borderRadius: 18, overflow: 'hidden' },
-  bandRow: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 9, paddingLeft: 14, paddingRight: 9 },
-  bandText: { flex: 1, color: C.ink },
-  bandBell: { width: 48, alignItems: 'center', justifyContent: 'center' },
-  count: { backgroundColor: C.ink, borderRadius: 12, paddingHorizontal: 9, height: 24, justifyContent: 'center' },
-  countText: { color: C.white, fontSize: 14, lineHeight: 18 },
+  band: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 42, paddingHorizontal: 15, borderRadius: 18, overflow: 'hidden' },
+  tall: { flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center', paddingVertical: 7 },
+  date: { fontSize: 20.5, lineHeight: 26, color: C.ink },
   cols: { flexDirection: 'row', padding: 6 },
   col: { flex: 1, alignItems: 'center', paddingTop: 7, paddingBottom: 6, borderRadius: 14, borderWidth: 2, borderColor: 'transparent' },
   sun: { width: 30, height: 30, marginVertical: 8 },
