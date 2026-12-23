@@ -3,8 +3,8 @@ const { chromium } = require('playwright'), assert = require('assert'), out = pr
 const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1', AND = 'Mozilla/5.0 (Linux; Android 15; Pixel 9) Chrome/130 Mobile Safari/537.36';
 (async () => {
   const b = await chromium.launch(), errors = [];
-  const phone = async (name, w, h, ua, at) => {
-    const c = await b.newContext({ viewport: { width: w, height: h }, userAgent: ua, timezoneId: 'Europe/London', hasTouch: true }), p = await c.newPage();
+  const phone = async (name, w, h, ua, at, look = 'light') => {
+    const c = await b.newContext({ viewport: { width: w, height: h }, userAgent: ua, colorScheme: look, timezoneId: 'Europe/London', hasTouch: true }), p = await c.newPage();
     p.on('pageerror', e => errors.push(`${name}: ${e}`)); p.on('console', m => m.type() === 'error' && errors.push(`${name}: ${m.text()}`));
     await p.goto(`http://localhost:8099/?at=${at}`); await p.getByText('Begins, then').first().waitFor();
     p.pic = n => p.waitForTimeout(150).then(() => p.screenshot({ path: `${out}/${name}-${n}.png` }));
@@ -12,8 +12,8 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
     p.sees = async t => assert(await p.getByText(t).first().isVisible(), `${name}: cannot see "${t}"`);
     return p;
   };
-  const walk = async (name, w, h, ua) => {
-    const p = await phone(name, w, h, ua, '2026-12-22T15:15'); await p.sees('42 min'); await p.sees('13 Rajab 1448 AH'); await p.pic('home');
+  const walk = async (name, w, h, ua, look) => {
+    const p = await phone(name, w, h, ua, '2026-12-22T15:15', look); await p.sees('42 min'); await p.sees('13 Rajab 1448 AH'); await p.pic('home');
     await p.tap1('button', /Announcements, 3 new/); await p.sees('Phase 5 has started'); await p.pic('notices');
     await p.tap1('button', 'Back'); await p.getByRole('button', { name: 'Announcements', exact: true }).waitFor();
     await p.tap1('button', 'Donate £50'); await p.tap1('button', 'Give £50'); await p.sees('No money will be taken'); await p.pic('pay');
@@ -33,7 +33,15 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
     const wide = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth); assert(!wide, `${name} scrolls sideways`);
   };
   await Promise.all([
-    walk('iphone', 402, 874, IOS), walk('max', 440, 956, IOS), walk('android', 412, 915, AND), walk('small', 360, 640, AND),
+    walk('iphone', 402, 874, IOS), walk('max', 440, 956, IOS, 'dark'), walk('android', 412, 915, AND), walk('small', 360, 640, AND, 'dark'),
+    // Follows the phone until someone chooses, then keeps their choice.
+    phone('look', 402, 874, IOS, '2026-12-22T15:15').then(async p => {
+      const bg = () => p.waitForTimeout(200).then(() => p.evaluate(() => getComputedStyle(document.body).backgroundColor)), DARK = 'rgb(11, 20, 40)', LIGHT = 'rgb(234, 237, 243)';
+      assert.equal(await bg(), LIGHT); await p.emulateMedia({ colorScheme: 'dark' }); assert.equal(await bg(), DARK);
+      await p.tap1('tab', 'More'); await p.tap1('button', 'Light'); assert.equal(await bg(), LIGHT);
+      await p.reload(); await p.getByText('Begins, then').first().waitFor(); assert.equal(await bg(), LIGHT, 'the chosen look was not remembered');
+      await p.tap1('tab', 'More'); await p.tap1('button', 'Auto'); assert.equal(await bg(), DARK);
+    }),
     phone('late', 402, 874, IOS, '2026-12-22T20:30').then(async p => { await p.sees('Fajr tomorrow'); await p.sees('10 hr 15 min'); await p.pic('home'); }),
     phone('newyear', 402, 874, IOS, '2027-01-03T11:00').then(async p => { await p.sees(/shown as a sample/); await p.pic('home'); }),
     phone('ramadan', 402, 874, IOS, '2026-02-20T14:00').then(async p => { await p.tap1('tab', 'Prayer times'); await p.sees(/Sehri ends 5:26/); await p.pic('times'); }),

@@ -3,7 +3,8 @@ import { RADIO } from './content';
 import { STREAM, supported, toggle, useLive } from './live';
 import table from './timetable.json';
 import { NAMES, clock, next } from './times';
-import { C, Card, Glow, Header, Icon, Row, T, Tap, ios, web } from './ui';
+import { themed } from './theme';
+import { Card, Glow, Header, Icon, Row, T, Tap, ios, web } from './ui';
 
 const LABEL = { off: 'Live from the masjid', connecting: 'Connecting', on: 'You are connected', failed: 'Could not connect' };
 const HINT = {
@@ -13,6 +14,7 @@ const HINT = {
 };
 
 export default function Live({ now, onBack, open }) {
+  const { C, s } = useS();
   const state = useLive(), n = next(table, now), on = state === 'on' || state === 'connecting';
   const link = supported ? { onPress: toggle } : web(STREAM);
   return (
@@ -38,12 +40,13 @@ export default function Live({ now, onBack, open }) {
 
 // The wide bar on the home screen.
 export function ListenBar({ open }) {
+  const { C, s } = useS();
   const on = useLive() === 'on';
   return (
     <Tap label="Listen live" onPress={() => open('live')} style={s.bar}>
       <Glow id="listen" spots={[[30, 34, 150, 0.22]]} />
       <View style={s.chip}><Icon n="live" color={C.ink} /></View>
-      <View style={{ flex: 1 }}><T s="h2" style={{ color: C.white, fontSize: 20, lineHeight: 25 }}>Listen live</T><T style={{ color: C.soft, lineHeight: 21 }}>{on ? 'You are connected' : 'Hear the masjid at home'}</T></View>
+      <View style={{ flex: 1 }}><T s="h2" style={{ color: C.white, fontSize: 20, lineHeight: 25 }}>Listen live</T><T style={{ color: C.heroSoft, lineHeight: 21 }}>{on ? 'You are connected' : 'Hear the masjid at home'}</T></View>
       <Icon n="on" size={20} color={C.white} />
     </Tap>
   );
@@ -51,6 +54,7 @@ export function ListenBar({ open }) {
 
 // While it plays, every other screen can still stop it.
 export function PlayingBar({ open, style }) {
+  const { C, s } = useS();
   if (useLive() !== 'on') return null;
   return (
     <View style={[s.playing, style]}>
@@ -60,15 +64,15 @@ export function PlayingBar({ open, style }) {
   );
 }
 
-const s = StyleSheet.create({
-  hero: { alignItems: 'center', paddingTop: 18, paddingBottom: 28, paddingHorizontal: 24, gap: 6 },
+const useS = themed(C => ({
+  hero: { backgroundColor: C.hero, alignItems: 'center', paddingTop: 18, paddingBottom: 28, paddingHorizontal: 24, gap: 6 },
   ring: { width: 160, height: 160, borderRadius: 80, borderWidth: 2, borderColor: 'rgba(204,154,62,.55)', padding: 10, marginBottom: 14 },
   play: { flex: 1, borderRadius: 70, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
-  hint: { color: C.soft, textAlign: 'center', maxWidth: 300, minHeight: 46 },
+  hint: { color: C.heroSoft, textAlign: 'center', maxWidth: 300, minHeight: 46 },
   next: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  bar: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 11, padding: 12, borderRadius: 20, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
+  bar: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 11, padding: 12, borderRadius: 20, overflow: 'hidden', backgroundColor: C.feature, borderWidth: 1, borderColor: C.heroLine },
   chip: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
-  playing: { flexDirection: 'row', alignItems: 'center', height: 48, backgroundColor: C.tint, borderWidth: 1, borderColor: C.line, paddingLeft: 16, paddingRight: 4 },
+  playing: { flexDirection: 'row', alignItems: 'center', height: 48, backgroundColor: C.tint, borderWidth: 1, borderColor: C.heroLine, paddingLeft: 16, paddingRight: 4 },
   playingText: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, height: 48 },
   stop: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
-});
+}));

@@ -4,7 +4,8 @@ import { ADDRESS, MAP, NOTICES, WEBSITE } from './content';
 import { Tag } from './Events';
 import * as notify from './notify';
 import { NAMES, longDate } from './times';
-import { Button, C, Card, Choice, Header, Note, Row, T, ios } from './ui';
+import { themed, useLook } from './theme';
+import { Button, Card, Choice, Header, Note, Row, T, ios } from './ui';
 
 const Page = ({ title, onBack, children }) => (
   <View style={{ flex: 1 }}>
@@ -13,7 +14,9 @@ const Page = ({ title, onBack, children }) => (
   </View>
 );
 
+const LOOK = { Auto: 'auto', Light: 'light', Dark: 'dark' };
 export default function More({ open }) {
+  const { s } = useS(), { choice, setChoice } = useLook();
   return (
     <Page title="More">
       <Card style={s.list}>
@@ -25,6 +28,10 @@ export default function More({ open }) {
       <Card style={s.list}>
         <Row icon="pin" title="Find us" sub={ADDRESS} href={MAP} />
         <Row icon="web" title="Website" sub="masjidesalaam.com" href={WEBSITE} last />
+      </Card>
+      <Card style={{ gap: 10 }}>
+        <View><T s="h2" style={{ fontSize: 20 }}>Light or dark</T><T>Auto matches your phone’s own setting.</T></View>
+        <Choice options={Object.keys(LOOK)} value={Object.keys(LOOK).find(k => LOOK[k] === choice)} onChange={k => setChoice(LOOK[k])} />
       </Card>
       <Card style={s.list}><Row icon="info" title="About this prototype" sub="What works and what is an example" onPress={() => open('about')} last /></Card>
     </Page>
@@ -51,6 +58,7 @@ function TryIt() {
 
 const BEFORE = { 'At jama\u2018ah': 0, '10 min': 10, '20 min': 20 };
 export function Reminders({ prefs, setPrefs, onBack }) {
+  const { C, s } = useS();
   const [blocked, setBlocked] = useState(false);
   const flip = async (i, v) => {
     if (v && notify.supported && !(await notify.allowed(true))) return setBlocked(true);
@@ -65,7 +73,7 @@ export function Reminders({ prefs, setPrefs, onBack }) {
         {NAMES.map((n, i) => (
           <View key={n} style={[s.switch, i < 4 && s.line]}>
             <T s="strong" style={{ flex: 1, fontSize: 18 }}>{n}</T>
-            <Switch accessibilityLabel={`Remind me for ${n}`} value={prefs.on[i]} onValueChange={v => flip(i, v)} trackColor={{ true: C.brass, false: '#56648A' }} thumbColor={C.white} {...(Platform.OS === 'web' && { activeThumbColor: C.white })} />
+            <Switch accessibilityLabel={`Remind me for ${n}`} value={prefs.on[i]} onValueChange={v => flip(i, v)} trackColor={{ true: C.accent, false: C.off }} thumbColor={C.white} {...(Platform.OS === 'web' && { activeThumbColor: C.white })} />
           </View>
         ))}
       </Card>
@@ -78,7 +86,7 @@ export function Reminders({ prefs, setPrefs, onBack }) {
 
 export const Build = ({ onBack, open }) => (
   <Page title="Our new masjid" onBack={onBack}>
-    <View style={s.photo}><Image source={require('../assets/new-masjid.jpg')} accessibilityLabel="Design picture of the new masjid at night" resizeMode="cover" style={s.fill} /></View>
+    <View style={useS().s.photo}><Image source={require('../assets/new-masjid.jpg')} accessibilityLabel="Design picture of the new masjid at night" resizeMode="cover" style={useS().s.fill} /></View>
     <Card style={{ gap: 2 }}>
       {[1, 2, 3, 4].map(p => <T key={p}>Phase {p}: <T s="strong">finished</T></T>)}
       <T>Phase 5: <T s="bold">blockwork and brickwork, happening now</T></T>
@@ -110,11 +118,11 @@ export const About = ({ onBack }) => (
   </Page>
 );
 
-const s = StyleSheet.create({
+const useS = themed(C => ({
   list: { paddingVertical: 2 },
   switch: { flexDirection: 'row', alignItems: 'center', minHeight: 58 },
   line: { borderBottomWidth: 1, borderBottomColor: C.line },
   photo: { height: 300, borderRadius: 20, overflow: 'hidden', borderWidth: 1, borderColor: C.line },
   // Taller than its frame and pinned to the bottom, so the whole building shows and only sky is cut.
   fill: { position: 'absolute', bottom: 0, left: 0, width: '100%', height: 380 },
-});
+}));

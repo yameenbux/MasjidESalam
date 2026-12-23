@@ -1,0 +1,43 @@
+import { createContext, useContext, useEffect } from 'react';
+import { Appearance, Platform, StyleSheet, useColorScheme } from 'react-native';
+import { useSaved } from './store';
+
+// The brand colours, the same in both looks. Brass is never used for words on white.
+export const B = { navy: '#16264A', ink: '#0B1428', brass: '#CC9A3E', white: '#fff' };
+
+/* hero: the top of each screen, always dark, so words on it are always white.
+   accent: buttons and whatever is chosen. tint: the prayer that is next. note: sunrise, Fridays and short notices. */
+const LOOKS = {
+  light: {
+    ...B, bg: '#EAEDF3', hero: B.navy, heroButton: '#2B3A5B', heroLine: '#2B3A5B', heroChoice: '#2B3A5B', heroOn: B.white, heroOnText: B.navy, heroSoft: '#DFE4EF',
+    text: B.navy, soft: '#4A5570', icon: B.navy, card: B.white, line: '#DDE1EA', edge: B.navy, accent: B.navy, onAccent: B.white, accentIcon: B.brass, tint: B.navy, feature: B.navy,
+    note: '#F7EEDD', noteLine: '#E6CD9F', chip: '#D9DFEC', bar: B.white, tabIcon: B.navy, off: '#B4BBCB',
+  },
+  dark: {
+    ...B, bg: B.ink, hero: 'transparent', heroButton: '#132041', heroLine: '#31426A', heroChoice: '#132041', heroOn: B.brass, heroOnText: B.ink, heroSoft: '#BCC5D8',
+    text: B.white, soft: '#BCC5D8', icon: B.brass, card: '#132041', line: '#31426A', edge: '#BCC5D8', accent: B.brass, onAccent: B.ink, accentIcon: B.ink, tint: '#24365F', feature: '#132041',
+    note: '#2B2A37', noteLine: '#7A6440', chip: '#24365F', bar: B.navy, tabIcon: B.brass, off: '#56648A',
+  },
+};
+
+const Look = createContext({ look: 'light' });
+export const useLook = () => useContext(Look);
+
+// `choice` is auto, light or dark. Auto follows the phone, and changes with it.
+export function LookProvider({ children }) {
+  const [choice, setChoice, ready] = useSaved('look', 'auto'), phone = useColorScheme();
+  // Tells the phone too, so its keyboard, messages and button strip match.
+  useEffect(() => { if (ready && Platform.OS !== 'web') Appearance.setColorScheme(choice === 'auto' ? 'unspecified' : choice); }, [choice, ready]);
+  const look = choice === 'auto' ? (phone === 'dark' ? 'dark' : 'light') : choice;
+  useEffect(() => { if (Platform.OS === 'web') document.body.style.background = LOOKS[look].bg; }, [look]);
+  return <Look.Provider value={{ look, choice, setChoice, ready }}>{children}</Look.Provider>;
+}
+
+// Styles written once and made for both looks: `const useS = themed(C => ({ ... }))`, then `const { C, s } = useS()`.
+export function themed(make) {
+  const made = {};
+  return () => {
+    const { look } = useLook(), C = LOOKS[look];
+    return (made[look] ??= { C, s: StyleSheet.create(make(C)) });
+  };
+}

@@ -2,6 +2,8 @@
 
 One Expo app (SDK 54) for iPhone and Android. It has no server and takes no money. Listen live plays the masjid's own broadcast (`src/live.js`), which is silent between prayers; the browser version links to it instead.
 
+The app has a light and a dark look, both in `src/theme.js`. It follows the phone unless someone chooses under More.
+
 - `src/timetable.json`: the masjid's 2026 timetable. To add a year: `pdftotext -layout timetable.pdf t.txt`, then `python3 scripts/timetable.py t.txt 2027`. The script stops if a day is missing or the times are out of order. **It replaces the file, and the app then shows only that year.**
 - `src/times.js`: next jama'ah, countdown, Islamic date, reminders. Check it with `npm test`.
 - `src/content.js`: announcements and example events.

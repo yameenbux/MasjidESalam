@@ -13,6 +13,6 @@ open(sys.argv[1], 'w', encoding='utf8').write(f'''<!DOCTYPE html>
 <meta name="claude:search" content="A working prototype of a mosque app for phones, in navy and brass. People see the next prayer counting down inside an arch, browse prayer times by day or month, look at example events, walk through a donation that takes no money, and read announcements.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<style>html,body{{height:100%;margin:0;background:#EAEDF3}}body{{overflow:hidden}}#root{{display:flex;height:100%;flex:1}}</style>
+<style>html,body{{height:100%;margin:0;background:#EAEDF3}}@media(prefers-color-scheme:dark){{html,body{{background:#0B1428}}}}body{{overflow:hidden}}#root{{display:flex;height:100%;flex:1}}</style>
 </head><body><noscript>This prototype needs JavaScript.</noscript><div id="root"></div><script>{js}</script></body></html>''')
 print(n, 'files inlined')

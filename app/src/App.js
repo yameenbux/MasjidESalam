@@ -14,7 +14,8 @@ import { NOTICES } from './content';
 import * as notify from './notify';
 import { useSaved } from './store';
 import table from './timetable.json';
-import { C, Glow, Icon, T, Tap, ios } from './ui';
+import { LookProvider, themed, useLook } from './theme';
+import { Glow, Icon, T, Tap, ios } from './ui';
 
 Splash.preventAutoHideAsync().catch(() => {});
 const TABS = [['home', 'Home'], ['times', 'Prayer times'], ['events', 'Events'], ['donate', 'Donate'], ['more', 'More']];
@@ -36,7 +37,8 @@ function useNow() {
 }
 
 function Shell() {
-  const now = useNow(), { bottom } = useSafeAreaInsets();
+  const { C, s } = useS();
+  const { look } = useLook(), now = useNow(), { bottom } = useSafeAreaInsets();
   const [tab, setTab] = useState('home'), [page, setPage] = useState(null), [gift, setGift] = useState(null), [view, setView] = useState(null);
   const [prefs, setPrefs, ready] = useSaved('reminders', { on: [false, false, false, false, false], before: 10 });
   const [read, setRead, readReady] = useSaved('read', []);
@@ -70,7 +72,7 @@ function Shell() {
   return (
     <View style={s.app}>
       <StatusBar style="light" />
-      <Glow id="screen" spots={[[0, 0, 340, 0.2], [430, 560, 320, 0.16]]} />
+      {look === 'dark' && <Glow id="screen" spots={[[0, 0, 340, 0.2], [430, 560, 320, 0.16]]} />}
       <View style={{ flex: 1 }}>{p || screen[tab]}</View>
       {page?.where !== 'live' && <PlayingBar open={open} style={ios && { position: 'absolute', left: 16, right: 16, bottom: Math.max(bottom - 8, 14) + 70, borderRadius: 24 }} />}
       <View accessibilityRole="tablist" style={ios ? [s.pill, { bottom: Math.max(bottom - 8, 14) }] : [s.bar, { paddingBottom: bottom + 8 }]}>
@@ -79,7 +81,7 @@ function Shell() {
           return (
             <Tap key={id} label={name} selected={on} accessibilityRole="tab" onPress={() => open(id)} style={[s.tab, ios && on && s.pillOn]}>
               {/* `key`: Android squares off the corners if this view gains its colour after it is first drawn. */}
-              <View key={String(on)} style={!ios && [s.mark, on && s.markOn]}><Icon n={id} color={on ? C.brass : C.soft} fill={on && id === 'home' ? C.brass : 'none'} /></View>
+              <View key={String(on)} style={!ios && [s.mark, on && s.markOn]}><Icon n={id} color={on ? C.tabIcon : C.soft} fill={on && id === 'home' ? C.tabIcon : 'none'} /></View>
               <T maxFontSizeMultiplier={1.1} numberOfLines={1} s={on ? 'bold' : undefined} style={s.label}>{name}</T>
             </Tap>
           );
@@ -89,23 +91,26 @@ function Shell() {
   );
 }
 
-export default function App() {
+export default () => <LookProvider><App /></LookProvider>;
+
+function App() {
+  const { ready } = useLook();
   const [loaded, failed] = useFonts({
     'ElMessiri-SemiBold': require('../assets/fonts/ElMessiri-SemiBold.ttf'), 'Hanken-Regular': require('../assets/fonts/Hanken-Regular.ttf'),
     'Hanken-SemiBold': require('../assets/fonts/Hanken-SemiBold.ttf'), 'Hanken-Bold': require('../assets/fonts/Hanken-Bold.ttf'), Amiri: require('../assets/fonts/Amiri.ttf'),
   });
-  const go = loaded || failed;
+  const go = (loaded || failed) && ready;
   useEffect(() => { if (go) Splash.hideAsync().catch(() => {}); }, [go]);
   return go ? <SafeAreaProvider><Shell /></SafeAreaProvider> : null;
 }
 
-const s = StyleSheet.create({
-  app: { flex: 1, backgroundColor: C.ink, width: '100%', maxWidth: Platform.OS === 'web' ? 480 : undefined, alignSelf: 'center', overflow: 'hidden' },
-  pill: { position: 'absolute', left: 16, right: 16, height: 62, flexDirection: 'row', padding: 4, borderRadius: 31, backgroundColor: C.navy, borderWidth: 1, borderColor: C.line, shadowColor: '#000', shadowOpacity: 0.4, shadowRadius: 16, shadowOffset: { width: 0, height: 6 } },
-  bar: { flexDirection: 'row', backgroundColor: C.navy, borderTopWidth: 1, borderTopColor: C.line, paddingTop: 8 },
+const useS = themed(C => ({
+  app: { flex: 1, backgroundColor: C.bg, width: '100%', maxWidth: Platform.OS === 'web' ? 480 : undefined, alignSelf: 'center', overflow: 'hidden' },
+  pill: { position: 'absolute', left: 16, right: 16, height: 62, flexDirection: 'row', padding: 4, borderRadius: 31, backgroundColor: C.bar, borderWidth: 1, borderColor: C.line, shadowColor: '#000', shadowOpacity: C.bar === C.white ? 0.16 : 0.4, shadowRadius: 16, shadowOffset: { width: 0, height: 6 } },
+  bar: { flexDirection: 'row', backgroundColor: C.bar, borderTopWidth: 1, borderTopColor: C.line, paddingTop: 8 },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 27, minHeight: 52 },
-  pillOn: { backgroundColor: C.tint },
+  pillOn: { backgroundColor: C.chip },
   mark: { width: 58, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
-  markOn: { backgroundColor: C.tint },
+  markOn: { backgroundColor: C.chip },
   label: { fontSize: 12, lineHeight: 16 },
-});
+}));
