@@ -4,7 +4,7 @@ import { STREAM, supported, toggle, useLive } from './live';
 import table from './timetable.json';
 import { NAMES, clock, next } from './times';
 import { themed } from './theme';
-import { Blue, Card, Header, Icon, Row, T, Tap, ios, web } from './ui';
+import { Card, Header, Icon, Row, T, Tap, ios, web } from './ui';
 
 const LABEL = { off: 'Live from the masjid', connecting: 'Connecting', on: 'You are connected', failed: 'Could not connect' };
 const HINT = {
@@ -44,7 +44,6 @@ export function ListenBar({ open }) {
   const on = useLive() === 'on';
   return (
     <Tap label="Listen live" onPress={() => open('live')} style={s.bar}>
-      <Blue />
       <View style={s.chip}><Icon n="live" color={C.ink} /></View>
       <View style={{ flex: 1 }}><T s="h2" style={{ color: C.white, fontSize: 22.5, lineHeight: 25 }}>Listen live</T><T style={{ color: C.heroSoft, lineHeight: 21 }}>{on ? 'You are connected' : 'Hear the masjid at home'}</T></View>
       <Icon n="on" size={20} color={C.white} />
@@ -70,7 +69,7 @@ const useS = themed(C => ({
   play: { flex: 1, borderRadius: 70, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
   hint: { color: C.heroSoft, textAlign: 'center', maxWidth: 300, minHeight: 46 },
   next: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  bar: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 11, padding: 12, borderRadius: 20, overflow: 'hidden', backgroundColor: '#1D3568' },
+  bar: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 11, padding: 12, borderRadius: 20, overflow: 'hidden', backgroundColor: C.ink, borderWidth: 1, borderColor: C.hero === 'transparent' ? C.heroLine : C.ink },
   chip: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
   playing: { flexDirection: 'row', alignItems: 'center', height: 48, backgroundColor: C.tint, borderWidth: 1, borderColor: C.heroLine, paddingLeft: 16, paddingRight: 4 },
   playingText: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, height: 48 },

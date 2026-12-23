@@ -19,6 +19,7 @@ const arch = (w, h) => {
 const line = pts => 'M' + pts.map(p => p.map(n => n.toFixed(2)).join(' ')).join('L');
 const length = pts => pts.slice(1).reduce((sum, [x, y], i) => sum + Math.hypot(x - pts[i][0], y - pts[i][1]), 0);
 const GATE = arch(326, 272), GATE_D = line(GATE), GATE_LEN = length(GATE);
+const SLOP = { top: 6, bottom: 9, left: 3, right: 3 }; // the donation buttons look slim but still take a full-size tap
 const FRAME_D = line(arch(110, 112.75)) + 'Z';
 
 const UNDER = 20; // how far the dark top carries on behind the prayer card
@@ -99,18 +100,18 @@ export default function Home({ now, open, news }) {
         <View style={s.give}>
           <Stars over={C.feature} />
           <Tap label="About The New Masjid-e-Salaam" onPress={() => open('build')}>
-            <Svg width={110} height={112.75}>
+            <Svg width={86} height={88.15} viewBox="0 0 110 112.75">
               <Defs><ClipPath id="arch"><Path d={FRAME_D} /></ClipPath></Defs>
               <SvgImage href={require('../assets/new-masjid.jpg')} width={110} height={112.75} preserveAspectRatio="xMidYMax slice" clipPath="url(#arch)" />
-              <Path d={FRAME_D} fill="none" stroke={C.brass} strokeWidth={2.5} strokeLinejoin="round" clipPath="url(#arch)" />
+              <Path d={FRAME_D} fill="none" stroke={C.brass} strokeWidth={3} strokeLinejoin="round" clipPath="url(#arch)" />
             </Svg>
           </Tap>
-          <View style={{ flex: 1, paddingVertical: 12 }}>
-            <T s="strong" style={{ fontSize: Math.min(15, (width - 184) / 13), lineHeight: 20, color: C.lit }} numberOfLines={1} adjustsFontSizeToFit>The New Masjid-e-Salaam</T>
-            <T s="h2" style={{ fontSize: Math.min(22, (width - 184) / 11), color: C.white }} numberOfLines={1} adjustsFontSizeToFit>{MOTTO}</T>
+          <View style={{ flex: 1, paddingVertical: 9 }}>
+            <T s="strong" style={{ fontSize: Math.min(13.5, (width - 160) / 14), lineHeight: 17, color: C.lit }} numberOfLines={1} adjustsFontSizeToFit>The New Masjid-e-Salaam</T>
+            <T s="h2" style={{ fontSize: Math.min(20, (width - 160) / 11), lineHeight: 24, color: C.white }} numberOfLines={1} adjustsFontSizeToFit>{MOTTO}</T>
             <View style={s.amounts}>
-              {GIFTS.map(a => <Tap key={a} label={`Donate £${a}`} onPress={() => open('donate', a)} style={s.amount}><T maxFontSizeMultiplier={1.05} s="bold" style={{ color: C.lit }}>£{a}</T></Tap>)}
-              <Tap label="More about The New Masjid-e-Salaam, and other amounts" onPress={() => open('build')} style={s.go}><Icon n="go" size={22} color={C.ink} /></Tap>
+              {GIFTS.map(a => <Tap key={a} label={`Donate £${a}`} onPress={() => open('donate', a)} hitSlop={SLOP} style={s.amount}><T maxFontSizeMultiplier={1.05} s="bold" style={{ fontSize: 15, lineHeight: 19, color: C.lit }}>£{a}</T></Tap>)}
+              <Tap label="More about The New Masjid-e-Salaam, and other amounts" onPress={() => open('build')} hitSlop={SLOP} style={s.go}><Icon n="go" size={18} color={C.ink} /></Tap>
             </View>
           </View>
         </View>
@@ -160,12 +161,12 @@ const useS = themed(C => ({
   rule: { height: 1, marginTop: 5, marginBottom: 2, marginHorizontal: 4, backgroundColor: C.rule },
   rise: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 7, minHeight: 28, borderRadius: 14, backgroundColor: C.note, borderWidth: 1, borderColor: C.noteLine },
   riseText: { fontSize: 14, lineHeight: 19 },
-  give: { flexDirection: 'row', gap: 12, marginTop: 11, paddingHorizontal: 12, borderRadius: 20, overflow: 'hidden', backgroundColor: C.feature, borderWidth: 1, borderColor: C.featureLine, alignItems: 'flex-end' },
+  give: { flexDirection: 'row', gap: 12, marginTop: 11, paddingHorizontal: 12, borderRadius: 20, overflow: 'hidden', backgroundColor: C.feature, borderWidth: 1, borderColor: C.brass, alignItems: 'flex-end' },
   links: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   link: { flexGrow: 1, flexBasis: '30%', height: 104, padding: 11, borderRadius: 16, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line, justifyContent: 'space-between' },
   linkName: { fontSize: 16.5, lineHeight: 21 },
   linkFoot: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  amounts: { flexDirection: 'row', gap: 6, marginTop: 8 },
-  amount: { flex: 1, height: 44, borderRadius: 22, backgroundColor: C.feature, borderWidth: 1, borderColor: C.brass, alignItems: 'center', justifyContent: 'center' },
-  go: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
+  amounts: { flexDirection: 'row', gap: 6, marginTop: 6 },
+  amount: { flex: 1, height: 32, borderRadius: 16, backgroundColor: C.feature, borderWidth: 1, borderColor: C.brass, alignItems: 'center', justifyContent: 'center' },
+  go: { width: 32, height: 32, borderRadius: 16, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
 }));
