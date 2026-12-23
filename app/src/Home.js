@@ -31,6 +31,7 @@ export default function Home({ now, open, news }) {
   const date = longDate(now), islamic = d.hijri ? d.hijri.replace(' AH', '') : 'Sample times';
   const tall = date.length * 9.6 + islamic.length * 8.4 > width - 76; // too long for one line, so the Islamic date goes underneath
   const k = Math.min(1, (Math.min(width, 430) - 32) / 338); // shrink the arch on narrow phones
+  const z = Math.max(0.94, Math.min(1.08, width / 402)), cell = { fontSize: 15 * z, lineHeight: 20 * z }; // prayer times grow and shrink with the screen
   const time = `${clock(n.time)} ${ampm(n.time)}`;
   return (
     <View style={{ flex: 1, paddingTop: top, backgroundColor: C.hero }}>
@@ -61,28 +62,26 @@ export default function Home({ now, open, news }) {
       </View>
 
       <View style={{ paddingHorizontal: 16, marginTop: -UNDER }}>
-        <View style={s.today}>
-          <Tap label={`${date}, ${islamic}. Open prayer times`} onPress={() => open('times')} style={[s.band, tall && s.tall]}>
-            <Brass />
-            <T maxFontSizeMultiplier={1.1} s="h2" style={s.date}>{date}</T>
-            <T maxFontSizeMultiplier={1.1} s="strong" style={{ color: C.ink }}>{islamic}</T>
-          </Tap>
-          <Tap label="Open prayer times" onPress={() => open('times')}>
-          <View style={s.cols}>
-          {NAMES.map((name, i) => {
-            const on = i === n.i && !n.tomorrow;
-            return (
-              <View key={name + on} style={[s.col, i === 3 && { flex: 1.2 }, on && s.colOn]}>
-                <T maxFontSizeMultiplier={1.05} s={on ? 'bold' : undefined} style={s.cell}>{name}</T>
-                <View style={s.sun}><Icon n={`p${i}`} size={30} color={on ? C.next : C.soft} /></View>
-                <T maxFontSizeMultiplier={1.05} style={[s.cell, on && { color: C.text }]}>{clock(d.begins[i])}</T>
-                <T maxFontSizeMultiplier={1.05} s="bold" style={[s.cell, { fontSize: 18 }]}>{clock(d.jamaah[i])}</T>
-              </View>
-            );
-          })}
-          </View>
-          </Tap>
+        <Tap label={`${date}, ${islamic}. Open prayer times`} onPress={() => open('times')} style={[s.band, tall && s.tall]}>
+          <Brass />
+          <T maxFontSizeMultiplier={1.1} s="h2" style={s.date}>{date}</T>
+          <T maxFontSizeMultiplier={1.1} s="strong" style={{ color: C.ink }}>{islamic}</T>
+        </Tap>
+        <Tap label="Open prayer times" onPress={() => open('times')} style={s.today}>
+        <View style={s.cols}>
+        {NAMES.map((name, i) => {
+          const on = i === n.i && !n.tomorrow;
+          return (
+            <View key={name + on} style={[s.col, i === 3 && { flex: 1.2 }, on && s.colOn]}>
+              <T maxFontSizeMultiplier={1.05} s={on ? 'bold' : undefined} style={cell}>{name}</T>
+              <View style={s.sun}><Icon n={`p${i}`} size={24 * z} color={on ? C.next : C.soft} /></View>
+              <T maxFontSizeMultiplier={1.05} style={[cell, on && { color: C.text }]}>{clock(d.begins[i])}</T>
+              <T maxFontSizeMultiplier={1.05} s="bold" style={[cell, { fontSize: 16.5 * z }]}>{clock(d.jamaah[i])}</T>
+            </View>
+          );
+        })}
         </View>
+        </Tap>
         <View style={s.rise}><Icon n="sunrise" size={22} color={C.brass} /><T s="bold">Sunrise {clock(d.sunrise)}</T><T>Fajr ends</T></View>
         {d.sample && <T style={{ marginTop: 8 }}>These are the 2026 times, shown as a sample until the app has the new timetable.</T>}
 
@@ -136,15 +135,14 @@ const useS = themed(C => ({
   time: { fontFamily: F.head, fontSize: 84, lineHeight: 84, letterSpacing: -1.5, color: C.white },
   ampm: { fontFamily: F.head, fontSize: 28, lineHeight: 32, marginBottom: 6, marginLeft: 5, color: C.white },
   left: { fontSize: 19, lineHeight: 25, color: C.heroSoft },
-  today: { borderRadius: 20, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
-  band: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 42, paddingHorizontal: 15, borderRadius: 18, overflow: 'hidden' },
+  today: { marginTop: 9, borderRadius: 20, backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
+  band: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 42, paddingHorizontal: 16, borderRadius: 21, overflow: 'hidden' },
   tall: { flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center', paddingVertical: 7 },
   date: { fontSize: 20.5, lineHeight: 26, color: C.ink },
-  cols: { flexDirection: 'row', padding: 6 },
-  col: { flex: 1, alignItems: 'center', paddingTop: 7, paddingBottom: 6, borderRadius: 14, borderWidth: 2, borderColor: 'transparent' },
-  sun: { width: 30, height: 30, marginVertical: 8 },
+  cols: { flexDirection: 'row', padding: 5 },
+  col: { flex: 1, alignItems: 'center', paddingVertical: 5, borderRadius: 15, borderWidth: 2, borderColor: 'transparent' },
+  sun: { marginVertical: 4 },
   colOn: { borderColor: C.brass, backgroundColor: C.note },
-  cell: { fontSize: 16, lineHeight: 23 },
   rise: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 9, minHeight: 42, borderRadius: 21, backgroundColor: C.note, borderWidth: 1, borderColor: C.noteLine },
   give: { flexDirection: 'row', gap: 12, marginTop: 11, paddingHorizontal: 12, borderRadius: 20, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line, alignItems: 'flex-end' },
   links: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
