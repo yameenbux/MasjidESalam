@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Image, Platform, ScrollView, StyleSheet, Switch, View } from 'react-native';
-import { ADDRESS, MAP, NOTICES, WEBSITE } from './content';
+import { ADDRESS, GIFTS, HADITH, MAP, MOTTO, NOTICES, WEBSITE } from './content';
 import { Tag } from './Events';
 import * as notify from './notify';
 import { NAMES, longDate } from './times';
@@ -87,11 +87,17 @@ export function Reminders({ prefs, setPrefs, onBack }) {
 export const Build = ({ onBack, open }) => (
   <Page title="The New Masjid-e-Salaam" onBack={onBack}>
     <View style={useS().s.photo}><Image source={require('../assets/new-masjid.jpg')} accessibilityLabel="Design picture of The New Masjid-e-Salaam at night" resizeMode="cover" style={useS().s.fill} /></View>
+    <Card style={{ gap: 10 }}>
+      <T s="h2">{MOTTO}</T>
+      <T>“{HADITH[0]}” <T s="strong">{HADITH[1]}</T></T>
+      <View style={{ flexDirection: 'row', gap: 8 }}>{GIFTS.map(a => <Button key={a} title={`£${a}`} style={{ flex: 1 }} onPress={() => open('donate', a)} />)}</View>
+      <Button title="Another amount" quiet onPress={() => open('donate', 'other')} />
+    </Card>
     <Card style={{ gap: 2 }}>
+      <T s="h2" style={{ marginBottom: 6 }}>Phase 5 goal: £550,000</T>
       {[1, 2, 3, 4].map(p => <T key={p}>Phase {p}: <T s="strong">finished</T></T>)}
       <T>Phase 5: <T s="bold">blockwork and brickwork, happening now</T></T>
     </Card>
-    <Card style={{ gap: 10 }}><T s="h2">Phase 5 goal: £550,000</T><T>Every amount helps, big or small.</T><Button title="Donate" onPress={() => open('donate', 20)} /></Card>
   </Page>
 );
 

@@ -3,7 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { ClipPath, Defs, Image as SvgImage, Path, SvgXml } from 'react-native-svg';
 import LOGO from './logo';
 import { ListenBar } from './Live';
-import { LINKS } from './content';
+import { LINKS, GIFTS, MOTTO } from './content';
 import table from './timetable.json';
 import { NAMES, ampm, clock, longDate, next, span } from './times';
 import { themed } from './theme';
@@ -99,10 +99,10 @@ export default function Home({ now, open, news }) {
           </Tap>
           <View style={{ flex: 1, paddingVertical: 12 }}>
             <T s="h2" style={{ fontSize: Math.min(21, (width - 184) / 10.7) }} numberOfLines={1} adjustsFontSizeToFit>The New Masjid-e-Salaam</T>
-            <T numberOfLines={1} adjustsFontSizeToFit>Help us raise £550,000</T>
+            <T s="strong" style={{ fontSize: Math.min(16, (width - 184) / 12.4) }} numberOfLines={1} adjustsFontSizeToFit>{MOTTO}</T>
             <View style={s.amounts}>
-              {[10, 20, 50].map(a => <Tap key={a} label={`Donate £${a}`} onPress={() => open('donate', a)} style={s.amount}><T maxFontSizeMultiplier={1.05} s="bold" style={{ color: C.onAccent }}>£{a}</T></Tap>)}
-              <Tap label="Donate another amount" onPress={() => open('donate', 'other')} style={[s.amount, s.other]}><T maxFontSizeMultiplier={1.05} s="bold" numberOfLines={1}>Other</T></Tap>
+              {GIFTS.map(a => <Tap key={a} label={`Donate £${a}`} onPress={() => open('donate', a)} style={s.amount}><T maxFontSizeMultiplier={1.05} s="bold" style={{ color: C.onAccent }}>£{a}</T></Tap>)}
+              <Tap label="More about The New Masjid-e-Salaam, and other amounts" onPress={() => open('build')} style={[s.amount, s.other]}><Icon n="on" size={20} color={C.text} /></Tap>
             </View>
           </View>
         </View>
@@ -153,5 +153,5 @@ const useS = themed(C => ({
   linkFoot: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   amounts: { flexDirection: 'row', gap: 6, marginTop: 8 },
   amount: { flex: 1, height: 44, borderRadius: 22, backgroundColor: C.accent, alignItems: 'center', justifyContent: 'center' },
-  other: { flex: 1.3, backgroundColor: C.card, borderWidth: 1, borderColor: C.edge },
+  other: { backgroundColor: C.card, borderWidth: 1, borderColor: C.edge },
 }));

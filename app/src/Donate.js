@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
-import { FUNDS } from './content';
+import { FUNDS, GIFTS } from './content';
 import { themed } from './theme';
 import { Button, Card, F, Header, Icon, Note, T, Tap, ios } from './ui';
 
-const AMOUNTS = [10, 20, 50, 100];
+const AMOUNTS = [...GIFTS, 100];
 
 // A walk-through only. There is no payment code in this app: nothing here can take money.
 export default function Donate({ start, open }) {
   const { C, s } = useS();
-  const [step, setStep] = useState('amount'), [fund, setFund] = useState(0), [amount, setAmount] = useState(20), [other, setOther] = useState('');
+  const [step, setStep] = useState('amount'), [fund, setFund] = useState(0), [amount, setAmount] = useState(10), [other, setOther] = useState('');
   useEffect(() => { if (start) { setStep('amount'); setFund(0); setAmount(start.amount); setOther(''); } }, [start]);
   const total = amount === 'other' ? Number(other) : amount, good = total >= 1 && total <= 10000;
   const ways = [ios ? 'Apple Pay' : 'Google Pay', 'Card'];
