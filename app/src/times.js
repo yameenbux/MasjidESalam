@@ -57,3 +57,15 @@ export function reminders(table, now, on, before, days = 10) {
   }
   return out.slice(0, 60);
 }
+
+/* The Islamic months the timetable covers: [{ name: 'Rajab 1448 AH', from, days, cut }]. `cut` means the
+   timetable stops before the month does, which we say rather than guess the rest. */
+export function hijriMonths(table) {
+  const out = [];
+  for (const k of Object.keys(table).sort()) {
+    const [y, m, d] = k.split('-').map(Number), date = new Date(y, m - 1, d);
+    const [, n, name] = day(table, date).hijri.match(/^(\d+) (.*)$/), last = out[out.length - 1];
+    if (last && last.name === name) { last.days++; last.cut = +n < 29; } else out.push({ name, from: date, days: 1, cut: +n < 29 });
+  }
+  return out;
+}

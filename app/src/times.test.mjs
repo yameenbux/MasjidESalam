@@ -58,3 +58,11 @@ test('the night the clocks go forward is an hour shorter', { skip: process.env.T
   assert.equal(n.left, 60 + n.time - 60);
 });
 test('durations read naturally', () => assert.deepEqual([42, 60, 135].map(T.span), ['42 min', '1 hr', '2 hr 15 min']));
+test('Islamic months run on from each other, 29 or 30 days, and only the last is cut short', () => {
+  const m = T.hijriMonths(t);
+  assert.equal(m.length, 13);
+  assert.deepEqual([m[12].name, T.key(m[12].from), m[12].days, m[12].cut], ['Rajab 1448 AH', '2026-12-10', 22, true]);
+  assert.equal(m[2].name, 'Ramadan 1447 AH');
+  m.slice(1, 12).forEach((x, i) => { assert.ok([29, 30].includes(x.days) && !x.cut, x.name); assert.equal(T.key(T.addDays(x.from, x.days)), T.key(m[i + 2].from)); });
+  assert.equal(m.reduce((n, x) => n + x.days, 0), 365);
+});
