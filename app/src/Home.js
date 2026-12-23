@@ -7,7 +7,7 @@ import { LINKS, GIFTS, MOTTO } from './content';
 import table from './timetable.json';
 import { NAMES, ampm, clock, longDate, next, span } from './times';
 import { themed } from './theme';
-import { Brass, F, Glow, Icon, Stars, T, Tap, ios, web } from './ui';
+import { Brass, F, Icon, Stars, T, Tap, ios, web } from './ui';
 
 // The logo's outer arch: right half, x from the centre (1 = full), y in widths.
 const ARCH = [[0, 0], [0.0403, 0.0277], [0.0623, 0.0417], [0.0856, 0.0552], [0.1102, 0.0683], [0.1359, 0.0809], [0.1626, 0.0932], [0.1903, 0.1051], [0.2189, 0.1167], [0.2483, 0.128], [0.2784, 0.1391], [0.309, 0.1499], [0.3402, 0.1606], [0.3718, 0.1712], [0.4036, 0.1817], [0.4357, 0.1921], [0.4678, 0.2025], [0.4999, 0.2129], [0.532, 0.2234], [0.5639, 0.234], [0.5954, 0.2448], [0.6266, 0.2557], [0.6573, 0.2669], [0.6874, 0.2783], [0.7168, 0.2901], [0.7454, 0.3022], [0.7731, 0.3148], [0.7998, 0.3277], [0.8253, 0.3412], [0.8496, 0.3553], [0.8726, 0.3699], [0.894, 0.3852], [0.9138, 0.4012], [0.932, 0.4178], [0.9482, 0.4352], [0.9624, 0.4533], [0.9745, 0.4722], [0.9885, 0.5021], [0.9971, 0.5339], [1, 0.5676]];
@@ -118,11 +118,10 @@ export default function Home({ now, open, news }) {
 
         <Section title="Quick links" />
         <View style={s.links}>
-          {LINKS.map(l => (
-            <Tap key={l.name} label={l.name} {...(l.href ? web(l.href) : { onPress: () => open(l.go, l.what) })} style={s.link}>
-              <Glow id="link" spots={[[104, 104, 84, 0.3]]} />
-              <T maxFontSizeMultiplier={1.1} s="h2" style={s.linkName}>{l.name}</T>
-              <View style={s.linkFoot}><Icon n={l.icon} color={C.icon} /><Icon n="on" size={16} color={C.soft} /></View>
+          {LINKS.map((l, i) => (
+            <Tap key={l.name} label={l.name} {...(l.href ? web(l.href) : { onPress: () => open(l.go, l.what) })} style={[s.link, i % 3 > 0 && s.linkSide, i > 2 && s.linkTop]}>
+              <Icon n={l.icon} size={21} color={C.icon} />
+              <T s="strong" maxFontSizeMultiplier={1.3} numberOfLines={2} style={[s.linkName, { fontSize: Math.max(12, Math.min(13, width / 30.5)) }]}>{l.name}</T>
             </Tap>
           ))}
         </View>
@@ -162,10 +161,12 @@ const useS = themed(C => ({
   rise: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 7, minHeight: 28, borderRadius: 14, backgroundColor: C.note, borderWidth: 1, borderColor: C.noteLine },
   riseText: { fontSize: 14, lineHeight: 19 },
   give: { flexDirection: 'row', gap: 12, marginTop: 11, paddingHorizontal: 12, borderRadius: 20, overflow: 'hidden', backgroundColor: C.feature, borderWidth: 1, borderColor: C.brass, alignItems: 'flex-end' },
-  links: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  link: { flexGrow: 1, flexBasis: '30%', height: 104, padding: 11, borderRadius: 16, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line, justifyContent: 'space-between' },
-  linkName: { fontSize: 16.5, lineHeight: 21 },
-  linkFoot: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  // One card with fine lines between the links. The lines are the links' own edges, so they meet exactly.
+  links: { flexDirection: 'row', flexWrap: 'wrap', borderRadius: 16, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
+  link: { width: '33.333%', minHeight: 70, paddingVertical: 10, paddingHorizontal: 3, gap: 7, alignItems: 'center', justifyContent: 'center', borderColor: C.line },
+  linkSide: { borderLeftWidth: 1 },
+  linkTop: { borderTopWidth: 1 },
+  linkName: { lineHeight: 16, textAlign: 'center' },
   amounts: { flexDirection: 'row', gap: 6, marginTop: 6 },
   amount: { flex: 1, height: 32, borderRadius: 16, backgroundColor: C.feature, borderWidth: 1, borderColor: C.brass, alignItems: 'center', justifyContent: 'center' },
   go: { width: 32, height: 32, borderRadius: 16, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
