@@ -130,6 +130,12 @@ export function Header({ title, onBack, children }) {
   );
 }
 
+// A heading with a line running on beside it, so each part of the page has a clear start.
+export function Section({ title, tag }) {
+  const { s } = useU();
+  return <View style={s.section}><T s="h2" accessibilityRole="header">{title}</T><View style={s.beside} />{tag && <T maxFontSizeMultiplier={1.1} style={s.tag}>{tag}</T>}</View>;
+}
+
 // Two or three choices side by side.
 // `hero` is for one that sits on the dark top of a screen.
 export function Choice({ options, value, onChange, hero }) {
@@ -157,6 +163,9 @@ export function Row({ icon, title, sub, onPress, href, last }) {
 }
 
 const useU = themed(C => ({
+  section: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 14, marginBottom: 7, paddingHorizontal: 4 },
+  beside: { flex: 1, height: 1, marginTop: 3, backgroundColor: C.rule },
+  tag: { fontSize: 14, lineHeight: 19, marginTop: 3 },
   button: { minHeight: 52, borderRadius: 26, backgroundColor: C.accent, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18 },
   quiet: { backgroundColor: C.card, borderWidth: 1, borderColor: C.edge },
   card: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 18, padding: 16 },

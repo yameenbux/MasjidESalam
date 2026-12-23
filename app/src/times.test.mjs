@@ -57,6 +57,10 @@ test('the night the clocks go forward is an hour shorter', { skip: process.env.T
   const n = T.next(t, D(2026, 3, 28, 23, 0));
   assert.equal(n.left, 60 + n.time - 60);
 });
+test('which prayer it is now, and which begins next', () => {
+  const c = (h, m) => { const now = D(2026, 12, 22, h, m), x = T.current(T.day(t, now), now); return [x.on, x.soon]; };
+  assert.deepEqual([c(3, 0), c(7, 0), c(8, 25), c(12, 12), c(15, 15), c(15, 57), c(23, 0)], [[-1, 0], [0, 1], [-1, 1], [1, 2], [2, 3], [3, 4], [4, -1]]);
+});
 test('durations read naturally', () => assert.deepEqual([42, 60, 135].map(T.span), ['42 min', '1 hr', '2 hr 15 min']));
 test('Islamic months run on from each other, 29 or 30 days, and only the last is cut short', () => {
   const m = T.hijriMonths(t);

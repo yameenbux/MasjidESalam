@@ -1,6 +1,7 @@
 // All prayer-time logic. Pure, so `npm test` can check it. Times are minutes after midnight, from the masjid's timetable.
 export const NAMES = ['Fajr', 'Zuhr', '\u2018Asr', 'Maghrib', '\u2018Isha'];
-const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+export const ARABIC = ['الفجر', 'الظهر', 'العصر', 'المغرب', 'العشاء'];
+export const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const HIJRI = { mhr: 'Muharram', saf: 'Safar', raw: 'Rabi\u2018 al-Awwal', rak: 'Rabi\u2018 al-Thani', jaw: 'Jumada al-Ula', jak: 'Jumada al-Akhirah', rjb: 'Rajab', sbn: 'Sha\u2018ban', rmd: 'Ramadan', shw: 'Shawwal', dqd: 'Dhul Qa\u2018dah', dhi: 'Dhul Hijjah' };
 
@@ -45,6 +46,12 @@ export function next(table, now) {
   const to = at(target.date, target.jamaah[i]), from = at(last.date, last.jamaah[tomorrow || !i ? 4 : i - 1]);
   const left = Math.round((to - at(now, mins)) / 6e4), gap = (to - from) / 6e4;
   return { i, tomorrow, time: target.jamaah[i], left, done: 1 - left / gap, today };
+}
+
+/* The prayer whose time it is now, and the next one to begin today. -1 when there is none: between sunrise and Zuhr it is no prayer's time. */
+export function current(d, now) {
+  const mins = now.getHours() * 60 + now.getMinutes(), begun = d.begins.filter(t => t <= mins).length;
+  return { on: begun === 1 && mins >= d.sunrise ? -1 : begun - 1, soon: begun < 5 ? begun : -1 };
 }
 
 /* Reminders for the coming days: [{ i, when }], soonest first. iPhones keep only 64 waiting, so we stay under it. */
