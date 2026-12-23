@@ -1,4 +1,6 @@
-import { Linking, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import * as Haptics from 'expo-haptics';
+import { useRef } from 'react';
+import { Animated, Linking, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { B, themed } from './theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, G as Group, LinearGradient, Path, Pattern, RadialGradient, Rect, Stop } from 'react-native-svg';
@@ -56,6 +58,18 @@ export const Tap = ({ label, selected, style, children, ...p }) => (
   <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={selected === undefined ? undefined : { selected }} {...p}
     style={({ pressed }) => [style, pressed && { opacity: 0.65 }]}>{children}</Pressable>
 );
+
+// The small tap a real button gives. Android uses its own key tap, so it follows the phone's touch feedback setting. Browsers on iPhone can't do this, only the installed app can.
+const buzz = () => (Platform.OS === 'android' ? Haptics.performAndroidHapticsAsync(Haptics.AndroidHaptics.Virtual_Key) : Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light))?.catch(() => {});
+
+// A button that sinks when held and taps back when pressed. It answers on the press, not the touch, so scrolling past it stays silent. `outer` places it, `style` draws it.
+export function Key({ outer, onPress, ...p }) {
+  const size = useRef(new Animated.Value(1)).current;
+  const to = (toValue, speed) => () => Animated.spring(size, { toValue, speed, bounciness: toValue === 1 ? 8 : 0, useNativeDriver: Platform.OS !== 'web' }).start();
+  return <Animated.View style={[outer, { transform: [{ scale: size }] }]}>
+    <Tap {...p} onPressIn={to(0.94, 60)} onPressOut={to(1, 24)} onPress={() => { buzz(); onPress?.(); }} />
+  </Animated.View>;
+}
 
 export function Button({ title, quiet, style, disabled, ...p }) {
   const { C, s: u } = useU();

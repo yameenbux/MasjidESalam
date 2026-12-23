@@ -12,7 +12,7 @@ export const LINKS = [
   { icon: 'p0', name: 'Fajr Challenge', href: 'https://salaah.masjidesalaam.com' },
   { icon: 'book', name: 'Join madrasah', href: 'https://registrations.ibeuk.org/masjidesalaam' },
   { icon: 'people', name: 'Parent portal', href: `${WEBSITE}/index.php/parent-portal` },
-  { icon: 'card', name: 'Become a member', href: `${WEBSITE}/index.php/payment-donate` },
+  { icon: 'card', name: 'Membership', href: `${WEBSITE}/index.php/payment-donate` },
 ];
 // The new masjid's appeal. The motto rests on the hadith of ongoing charity, shown in full on its page.
 export const MOTTO = 'A reward that outlives you', GIFTS = [5, 10, 35];
