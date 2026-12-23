@@ -80,8 +80,7 @@ export default function Home({ now, open, news }) {
           {NAMES.map((name, i) => {
             const on = i === n.i && !n.tomorrow;
             return (
-              <View key={name + on} style={s.col}>
-                {on && <View style={s.halo}><Glow id="next" spots={[[48, 48, 48, 0.48]]} /></View>}
+              <View key={name + on} style={[s.col, i === 3 && { flex: 1.2 }, on && s.colOn]}>
                 <T maxFontSizeMultiplier={1.05} s={on ? 'bold' : undefined} style={s.cell}>{name}</T>
                 <View style={s.sun}><Icon n={`p${i}`} size={30} color={on ? C.next : C.soft} /></View>
                 <T maxFontSizeMultiplier={1.05} style={[s.cell, on && { color: C.text }]}>{clock(d.begins[i])}</T>
@@ -90,7 +89,6 @@ export default function Home({ now, open, news }) {
             );
           })}
           </View>
-          <T style={s.cap}>Begins, then <T s="bold">jama‘ah</T></T>
           </Tap>
         </View>
         <View style={s.rise}><Icon n="sunrise" size={22} color={C.brass} /><T s="bold">Sunrise {clock(d.sunrise)}</T><T>Fajr ends</T></View>
@@ -153,12 +151,11 @@ const useS = themed(C => ({
   bandBell: { width: 48, alignItems: 'center', justifyContent: 'center' },
   count: { backgroundColor: C.ink, borderRadius: 12, paddingHorizontal: 9, height: 24, justifyContent: 'center' },
   countText: { color: C.white, fontSize: 14, lineHeight: 18 },
-  cols: { flexDirection: 'row', padding: 6, paddingBottom: 0 },
-  col: { flex: 1, alignItems: 'center', paddingTop: 8, paddingBottom: 6 },
+  cols: { flexDirection: 'row', padding: 6 },
+  col: { flex: 1, alignItems: 'center', paddingTop: 7, paddingBottom: 6, borderRadius: 14, borderWidth: 2, borderColor: 'transparent' },
   sun: { width: 30, height: 30, marginVertical: 8 },
-  halo: { position: 'absolute', left: '50%', marginLeft: -48, top: 6, width: 96, height: 96 },
-  cell: { fontSize: 16, lineHeight: 23, zIndex: 1 },
-  cap: { textAlign: 'center', fontSize: 15, lineHeight: 21, paddingTop: 2, paddingBottom: 9 },
+  colOn: { borderColor: C.brass, backgroundColor: C.note },
+  cell: { fontSize: 16, lineHeight: 23 },
   rise: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 9, minHeight: 42, borderRadius: 21, backgroundColor: C.note, borderWidth: 1, borderColor: C.noteLine },
   give: { flexDirection: 'row', gap: 12, marginTop: 11, paddingHorizontal: 12, borderRadius: 20, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line, alignItems: 'flex-end' },
   links: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },

@@ -6,7 +6,7 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
   const phone = async (name, w, h, ua, at, look = 'light') => {
     const c = await b.newContext({ viewport: { width: w, height: h }, userAgent: ua, colorScheme: look, timezoneId: 'Europe/London', hasTouch: true }), p = await c.newPage();
     p.on('pageerror', e => errors.push(`${name}: ${e}`)); p.on('console', m => m.type() === 'error' && errors.push(`${name}: ${m.text()}`));
-    await p.goto(`http://localhost:8099/?at=${at}`); await p.getByText('Begins, then').first().waitFor();
+    await p.goto(`http://localhost:8099/?at=${at}`); await p.getByText('Fajr ends').first().waitFor();
     p.pic = n => p.waitForTimeout(150).then(() => p.screenshot({ path: `${out}/${name}-${n}.png` }));
     p.tap1 = (r, n, o) => p.getByRole(r, { name: n, ...o }).first().click();
     p.sees = async t => assert(await p.getByText(t).first().isVisible(), `${name}: cannot see "${t}"`);
@@ -28,7 +28,7 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
     await p.tap1('tab', 'Home'); await p.tap1('button', 'Listen live'); await p.pic('live'); assert.match(await p.getByRole('link', { name: /Play the live/ }).getAttribute('href'), /radioca\.st/); await p.tap1('button', 'Back');
     await p.getByText('Become a member').scrollIntoViewIfNeeded(); await p.pic('links'); assert.equal(await p.getByRole('link').count(), 5); await p.tap1('button', 'Prayer reminders'); await p.sees('How long before?');
     await p.tap1('tab', 'More'); await p.pic('more'); await p.tap1('button', /Prayer reminders/); await p.getByRole('switch', { name: 'Remind me for Fajr' }).click(); await p.pic('reminders');
-    await p.reload(); await p.getByText('Begins, then').first().waitFor(); await p.tap1('tab', 'More'); await p.tap1('button', /Prayer reminders/); assert(await p.getByRole('switch', { name: 'Remind me for Fajr' }).isChecked(), 'reminder choice was not remembered');
+    await p.reload(); await p.getByText('Fajr ends').first().waitFor(); await p.tap1('tab', 'More'); await p.tap1('button', /Prayer reminders/); assert(await p.getByRole('switch', { name: 'Remind me for Fajr' }).isChecked(), 'reminder choice was not remembered');
     await p.tap1('button', 'Back'); await p.tap1('button', /Our new masjid/); await p.pic('build'); await p.tap1('button', 'Back'); await p.tap1('button', /About this/); await p.pic('about');
     const wide = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth); assert(!wide, `${name} scrolls sideways`);
   };
@@ -39,7 +39,7 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
       const bg = () => p.waitForTimeout(200).then(() => p.evaluate(() => getComputedStyle(document.body).backgroundColor)), DARK = 'rgb(11, 20, 40)', LIGHT = 'rgb(234, 237, 243)';
       assert.equal(await bg(), LIGHT); await p.emulateMedia({ colorScheme: 'dark' }); assert.equal(await bg(), DARK);
       await p.tap1('tab', 'More'); await p.tap1('button', 'Light'); assert.equal(await bg(), LIGHT);
-      await p.reload(); await p.getByText('Begins, then').first().waitFor(); assert.equal(await bg(), LIGHT, 'the chosen look was not remembered');
+      await p.reload(); await p.getByText('Fajr ends').first().waitFor(); assert.equal(await bg(), LIGHT, 'the chosen look was not remembered');
       await p.tap1('tab', 'More'); await p.tap1('button', 'Auto'); assert.equal(await bg(), DARK);
     }),
     phone('late', 402, 874, IOS, '2026-12-22T20:30').then(async p => { await p.sees('Fajr tomorrow'); await p.sees('10 hr 15 min'); await p.pic('home'); }),
