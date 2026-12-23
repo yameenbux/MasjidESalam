@@ -44,9 +44,8 @@ function TryIt() {
   const go = async () => say(await notify.sample().catch(() => false) ? 'Lock your phone now. It will arrive in about 5 seconds.' : 'Notifications are turned off for this app. You can turn them on in your phone\u2019s settings.');
   return <Card style={{ gap: 10 }}>
     <T s="h2" style={{ fontSize: 20 }}>See one arrive</T>
-    <T>Announcements also come to people’s phones. Send yourself a sample.</T>
+    <T accessibilityLiveRegion="polite" s={said ? 'strong' : undefined}>{said || 'Announcements also come to people\u2019s phones. Send yourself a sample.'}</T>
     <Button quiet title="Send me a sample" onPress={go} />
-    {!!said && <T accessibilityLiveRegion="polite" s="strong">{said}</T>}
   </Card>;
 }
 

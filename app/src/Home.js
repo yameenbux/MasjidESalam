@@ -24,6 +24,7 @@ export default function Home({ now, open, unread }) {
   const k = Math.min(1, (Math.min(width, 430) - 32) / 338); // shrink the arch on narrow phones
   const time = `${clock(n.time)} ${ampm(n.time)}`;
   return (
+    <View style={{ flex: 1 }}>
     <ScrollView style={{ backgroundColor: C.cloud }} contentContainerStyle={{ paddingBottom: ios ? 112 : 20 }} bounces={false} overScrollMode="never">
       <View style={[s.hero, { paddingTop: Math.max(top, 24) + 66 }]}>
         <View style={[s.logo, { top: Math.max(top, 24) + (ios ? 0 : 4) }]} accessible accessibilityRole="image" accessibilityLabel="Masjid-e-Salaam, Bolton">
@@ -60,7 +61,7 @@ export default function Home({ now, open, unread }) {
           {NAMES.map((name, i) => {
             const on = i === n.i && !n.tomorrow, c = on ? C.white : C.navy;
             return (
-              <View key={name} style={[s.col, on && { backgroundColor: C.navy }]}>
+              <View key={name + on} style={[s.col, on && { backgroundColor: C.navy }]}>
                 <Icon n={`p${i}`} color={on ? C.brass : C.navy} />
                 <T maxFontSizeMultiplier={1.05} style={[s.cell, on && { color: '#DFE4EF' }]}>{name}</T>
                 <T maxFontSizeMultiplier={1.05} style={[s.cell, on && { color: '#DFE4EF' }]}>{clock(d.begins[i])}</T>
@@ -90,6 +91,9 @@ export default function Home({ now, open, unread }) {
         </View>
       </View>
     </ScrollView>
+    {/* Keeps the phone's own clock readable while the page scrolls. */}
+    <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: top, backgroundColor: C.navy }} />
+    </View>
   );
 }
 

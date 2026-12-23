@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { FUNDS } from './content';
 import { Button, C, Card, F, Header, Icon, Note, T, Tap, ios } from './ui';
 
@@ -22,7 +22,7 @@ export default function Donate({ start, open }) {
             {FUNDS.map(([name, sub], i) => (
               <Tap key={name} selected={fund === i} onPress={() => setFund(i)} style={[s.fund, i === 0 && s.line]}>
                 <View style={{ flex: 1 }}><T s="strong">{name}</T><T>{sub}</T></View>
-                <View style={[s.radio, fund === i && { backgroundColor: C.navy, borderColor: C.navy }]}>{fund === i && <Icon n="tick" size={18} color={C.white} />}</View>
+                <View key={String(fund === i)} style={[s.radio, fund === i && { backgroundColor: C.navy, borderColor: C.navy }]}>{fund === i && <Icon n="tick" size={18} color={C.white} />}</View>
               </Tap>
             ))}
           </Card>
@@ -63,6 +63,6 @@ const s = StyleSheet.create({
   amount: { flex: 1, height: 56, borderRadius: 14, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
   on: { backgroundColor: C.navy },
   other: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 56, borderRadius: 14, backgroundColor: C.white, paddingHorizontal: 16, borderWidth: 1.5, borderColor: C.white },
-  input: { flex: 1, height: 52, fontFamily: F.semi, fontSize: 18, color: C.ink, outlineStyle: 'none' },
+  input: { flex: 1, height: 52, fontFamily: F.semi, fontSize: 18, color: C.ink, ...(Platform.OS === 'web' && { outlineStyle: 'none' }) },
   tick: { width: 68, height: 68, borderRadius: 34, backgroundColor: C.sand, alignItems: 'center', justifyContent: 'center' },
 });

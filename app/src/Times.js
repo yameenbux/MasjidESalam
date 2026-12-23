@@ -35,7 +35,7 @@ export default function Times({ now, open }) {
             {NAMES.map((name, i) => {
               const on = offset === 0 && !n.tomorrow && n.i === i, c = on && { color: C.white };
               return (
-                <View key={name}>
+                <View key={name + on}>
                   <View accessible accessibilityLabel={`${name} begins ${clock(d.begins[i])}, jama\u2018ah ${clock(d.jamaah[i])} ${ampm(d.jamaah[i])}`} style={[s.row, on ? s.on : i < 4 && s.line]}>
                     <Icon n={`p${i}`} color={on ? C.brass : C.navy} />
                     <T s="strong" style={[{ flex: 1, fontSize: 18 }, c]}>{name}</T>
@@ -64,7 +64,7 @@ function Month({ date, now, show, setShow }) {
       {Array.from({ length: count }, (_, i) => {
         const d = day(table, addDays(date, i)), on = key(d.date) === key(now), friday = d.date.getDay() === 5;
         return (
-          <View key={i} style={[s.mrow, friday && { backgroundColor: C.sand }, on && { backgroundColor: C.navy }]}>
+          <View key={`${key(d.date)}${on}`} style={[s.mrow, friday && { backgroundColor: C.sand }, on && { backgroundColor: C.navy }]}>
             <T maxFontSizeMultiplier={1.05} s="strong" style={[s.mday, on && { color: C.white }]}>{i + 1} {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'][d.date.getDay()]}</T>
             {(show === 'Begins' ? d.begins : d.jamaah).map((t, j) => <T key={j} maxFontSizeMultiplier={1.05} style={[s.mcell, { color: on ? C.white : C.ink }]}>{clock(t)}</T>)}
           </View>
