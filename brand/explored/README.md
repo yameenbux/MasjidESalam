@@ -34,3 +34,4 @@ Each option folder holds `svg/` (master files, any size), `png/` (transparent, f
 ## Lettering and fonts
 
 Options A and B are original drawings. E1 to E3 reuse the lettering of A. The lettering in C is adapted from the typeface Gulzar. All fonts named here are under the SIL Open Font License.
+- `two-contemporary-logos`: The Building and The Open Door, turned down as too geometric
