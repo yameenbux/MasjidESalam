@@ -106,10 +106,9 @@ export const Brass = () => (
   <View pointerEvents="none" style={StyleSheet.absoluteFill}>
     <Svg width="100%" height="100%">
       <Defs>
-        <LinearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#DDB362" /><Stop offset="1" stopColor="#BE8B33" /></LinearGradient>
         <Pattern id="stars" width="36" height="36" patternUnits="userSpaceOnUse"><Group fill="none" stroke={B.ink} strokeOpacity="0.09" strokeWidth="1"><Path d="M8 8h20v20H8Z" /><Path d="M18 3.9 32.1 18 18 32.1 3.9 18ZM0 18h3.900M32.1 18H36M18 0v3.900M18 32.100V36" /></Group></Pattern>
       </Defs>
-      <Rect width="100%" height="100%" fill="url(#brass)" /><Rect width="100%" height="100%" fill="url(#stars)" />
+      <Rect width="100%" height="100%" fill={B.brass} /><Rect width="100%" height="100%" fill="url(#stars)" />
     </Svg>
   </View>
 );
