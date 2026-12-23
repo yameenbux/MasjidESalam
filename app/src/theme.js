@@ -3,8 +3,8 @@ import { createContext, useContext, useEffect } from 'react';
 import { Appearance, Platform, StyleSheet, useColorScheme } from 'react-native';
 import { useSaved } from './store';
 
-// The brand colours, the same in both looks. Brass is never used for words on white.
-export const B = { navy: '#16264A', ink: '#0B1428', brass: '#CC9A3E', white: '#fff', lit: '#F0C877' };
+// The brand colours, the same in both looks. `brass` is the masjid's gold and the only gold in the app. It is never used for words on white.
+export const B = { navy: '#16264A', ink: '#0B1428', brass: '#DDAA2E', white: '#fff', lit: '#DDAA2E' };
 
 /* hero: the top of each screen, always dark, so words on it are always white.
    accent: buttons and whatever is chosen. next: the icon of the prayer that is next. tint: the bar shown while listening. feature: the new masjid card, navy with a brass edge, so it reads apart from the ink Listen live card above it. note: sunrise, Fridays and short notices. */
@@ -12,12 +12,12 @@ const LOOKS = {
   light: {
     ...B, bg: '#EAEDF3', hero: B.navy, heroButton: '#2B3A5B', heroLine: '#2B3A5B', heroChoice: '#2B3A5B', heroOn: B.white, heroOnText: B.navy, heroSoft: '#DFE4EF',
     text: B.navy, soft: '#4A5570', icon: B.navy, card: B.white, line: '#DDE1EA', rule: '#C3CADB', edge: B.navy, accent: B.navy, onAccent: B.white, accentIcon: B.brass, tint: B.navy, next: B.navy, feature: B.navy,
-    note: '#F7EEDD', noteLine: '#E6CD9F', chip: '#D9DFEC', bar: B.white, tabIcon: B.navy, off: '#B4BBCB',
+    note: '#F9F0DA', noteLine: '#EED496', chip: '#D9DFEC', bar: B.white, tabIcon: B.navy, off: '#B4BBCB',
   },
   dark: {
     ...B, bg: B.ink, hero: 'transparent', heroButton: '#132041', heroLine: '#31426A', heroChoice: '#132041', heroOn: B.brass, heroOnText: B.ink, heroSoft: '#BCC5D8',
-    text: B.white, soft: '#BCC5D8', icon: B.brass, card: '#132041', line: '#31426A', rule: '#34436B', edge: '#BCC5D8', accent: B.brass, onAccent: B.ink, accentIcon: B.ink, tint: '#24365F', next: '#F0C877', feature: B.navy,
-    note: '#2B2A37', noteLine: '#7A6440', chip: '#24365F', bar: B.navy, tabIcon: B.brass, off: '#56648A',
+    text: B.white, soft: '#BCC5D8', icon: B.brass, card: '#132041', line: '#31426A', rule: '#34436B', edge: '#BCC5D8', accent: B.brass, onAccent: B.ink, accentIcon: B.ink, tint: '#24365F', next: B.brass, feature: B.navy,
+    note: '#2D2C35', noteLine: '#826C38', chip: '#24365F', bar: B.navy, tabIcon: B.brass, off: '#56648A',
   },
 };
 

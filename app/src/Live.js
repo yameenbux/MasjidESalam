@@ -65,7 +65,7 @@ export function PlayingBar({ open, style }) {
 
 const useS = themed(C => ({
   hero: { backgroundColor: C.hero, alignItems: 'center', paddingTop: 18, paddingBottom: 28, paddingHorizontal: 24, gap: 6 },
-  ring: { width: 160, height: 160, borderRadius: 80, borderWidth: 2, borderColor: 'rgba(204,154,62,.55)', padding: 10, marginBottom: 14 },
+  ring: { width: 160, height: 160, borderRadius: 80, borderWidth: 2, borderColor: 'rgba(221,170,46,.55)', padding: 10, marginBottom: 14 },
   play: { flex: 1, borderRadius: 70, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
   hint: { color: C.heroSoft, textAlign: 'center', maxWidth: 300, minHeight: 46 },
   next: { flexDirection: 'row', alignItems: 'center', gap: 12 },

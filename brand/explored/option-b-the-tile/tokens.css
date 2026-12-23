@@ -1,0 +1,13 @@
+/* Masjid-e-Salaam, option B: The Tile */
+:root {
+  --brand: #1b3fa0;      /* Cobalt: masjid */
+  --madrasah: #0b6670;   /* Kiln teal: madrasah */
+  --accent: #f2b134;     /* Marigold: shapes only, never text on white */
+  --surface: #e6f3f4;    /* Glaze: backgrounds */
+  --ink: #0c1a44;        /* Midnight: body text */
+  --on-brand: #ffffff;
+  --font-heading: "Readex Pro", sans-serif;
+  --font-body: "Readex Pro", sans-serif;
+}
+/* Madrasah pages: <body data-section="madrasah"> */
+[data-section="madrasah"] { --brand: #0b6670; }

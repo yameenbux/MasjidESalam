@@ -3,7 +3,7 @@
 @font-face{font-family:"El Messiri";src:url(assets/el-messiri-arabic-wght-normal.woff2);font-weight:400 700;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:"Hanken Grotesk";src:url(assets/hanken-grotesk-latin-wght-normal.woff2);font-weight:100 900}
 @font-face{font-family:Amiri;src:url(assets/amiri-arabic-400-normal.woff2)} /* vowelled Arabic only */
-:root{--brand:#16264a;--accent:#cc9a3e;--surface:#eaedf3;--ink:#0b1428;--head:"El Messiri",sans-serif}
+:root{--brand:#16264a;--accent:#ddaa2e;--surface:#eaedf3;--ink:#0b1428;--head:"El Messiri",sans-serif}
 *{box-sizing:border-box;margin:0}
 body{font-family:"Hanken Grotesk",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 #stage{position:relative;display:flex;align-items:center;justify-content:center;gap:120px;overflow:hidden;
@@ -69,7 +69,7 @@ body{font-family:"Hanken Grotesk",sans-serif;color:var(--ink);-webkit-font-smoot
 .cols .on{background:var(--brand);color:#dfe4ef}
 .cols .on svg{color:var(--accent)}
 .cols .on strong{color:#fff}
-.rise{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:7px;height:38px;border-radius:12px;background:#f7eedd;border:1px solid rgba(204,154,62,.4);font-size:16px;color:#4a5570} /* brass, tinted */
+.rise{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:7px;height:38px;border-radius:12px;background:#f9f0da;border:1px solid rgba(221,170,46,.4);font-size:16px;color:#4a5570} /* brass, tinted */
 .rise svg{width:22px;height:22px;color:var(--accent)}
 .rise b{font-weight:650;color:var(--brand)}
 /* key, so nobody has to guess which time is which */

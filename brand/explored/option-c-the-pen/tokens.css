@@ -1,0 +1,13 @@
+/* Masjid-e-Salaam, option C: The Pen */
+:root {
+  --brand: #5e1531;      /* Pomegranate: masjid */
+  --madrasah: #0e5160;   /* Peacock: madrasah */
+  --accent: #e9a13b;     /* Saffron: shapes only, never text on white */
+  --surface: #f8e6e3;    /* Rosewater: backgrounds */
+  --ink: #2a0f1b;        /* Aubergine: body text */
+  --on-brand: #ffffff;
+  --font-heading: "Gloock", serif;
+  --font-body: "Literata", serif;
+}
+/* Madrasah pages: <body data-section="madrasah"> */
+[data-section="madrasah"] { --brand: #0e5160; }
