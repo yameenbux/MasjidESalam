@@ -45,3 +45,4 @@ Options A and B are original drawings. E1 to E3 reuse the lettering of A. The le
 `options/logo-revamp`: the arch is original. The Arabic is adapted from Noto Nastaliq Urdu, Mirza and Katibeh, and the name is set in Jost, all under the SIL Open Font License.
 - `logo-revamp-lines-only`: the arch of upright lines before the name was added; liked, then developed into `options/logo-revamp`
 - `logo-revamp-kufic`: the same arch with square Kufic lettering; lettering style turned down
+`options/calligraphy-logo` is adapted from the typeface Amiri, with the name set in Jost. Both are under the SIL Open Font License.

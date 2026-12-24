@@ -11,7 +11,7 @@ Start with `masjid-e-salaam-brand-guidelines.pdf`.
 | `icons/` | App icons, browser tab icons and profile pictures |
 | `pattern/` | The doorway pattern |
 | `tokens.css` | Colours and fonts for the website and app |
-| `options/` | Logo and colour alternatives for the mosque to choose from, including two versions of The One Line and the current proposal, a revamp of the mosque's existing MSA logo (`logo-revamp.pdf`), plus the lettering options Katibeh, Mirza and Salaam in Nastaliq. Not final. `logo-and-colour-options.pdf` shows the colours before the gold was chosen |
+| `options/` | Logo and colour alternatives for the mosque to choose from, including two versions of The One Line and the current proposal, a calligraphy logo (`calligraphy-logo.pdf`), a revamp of the mosque's existing MSA logo (`logo-revamp.pdf`), plus the lettering options Katibeh, Mirza and Salaam in Nastaliq. Not final. `logo-and-colour-options.pdf` shows the colours before the gold was chosen |
 | `explored/` | Earlier options, not for use |
 
 Files start with `masjid` or `madrasah`. `reversed` is for dark backgrounds. Sizes are the height of the arch, not the name.
