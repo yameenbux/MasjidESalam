@@ -14,6 +14,9 @@ const HINT = {
   failed: 'Check your internet, then tap to try again.',
 };
 
+// For each state, the words on the home screen and how tall the sound wave is.
+const BAR = { off: ['Hear the masjid at home', 0.7], connecting: ['Connecting', 0.25], on: ['You are connected', 1], failed: ['Could not connect', 0.1] };
+
 export default function Live({ now, onBack, open }) {
   const { C, s } = useS();
   const state = useLive(), n = next(table, now), on = state === 'on' || state === 'connecting';
@@ -23,9 +26,10 @@ export default function Live({ now, onBack, open }) {
       <Header title="Listen live" onBack={onBack} />
       <ScrollView contentContainerStyle={{ paddingBottom: ios ? 120 : 24 }} bounces={false}>
         <View style={s.hero}>
-          <Tap label={on ? 'Stop the live broadcast' : 'Play the live broadcast'} {...link} style={s.ring}>
-            <View key={state} style={s.play}><Icon n={on ? 'stop' : 'play'} size={52} color={C.ink} fill={C.ink} /></View>
-          </Tap>
+          <Key label={on ? 'Stop the live broadcast' : 'Play the live broadcast'} {...link} style={s.ring}>
+            <View key={state} style={s.play}><Icon n={on ? 'stop' : 'play'} size={42} color={C.ink} fill={C.ink} /></View>
+          </Key>
+          <Wave level={BAR[state][1]} color={C.brass} height={56} style={s.wave} />
           <T s="h1" accessibilityLiveRegion="polite" style={{ textAlign: 'center' }}>{LABEL[state]}</T>
           <T style={s.hint}>{supported ? HINT[state] : 'Tap to open the broadcast. It is quiet between prayers.'}</T>
         </View>
@@ -40,7 +44,6 @@ export default function Live({ now, onBack, open }) {
 }
 
 // The player on the home screen. The button plays and stops, the rest opens the Listen live page.
-const BAR = { off: ['Hear the masjid at home', 0.7], connecting: ['Connecting', 0.25], on: ['You are connected', 1], failed: ['Could not connect', 0.1] };
 export function ListenBar({ open }) {
   const { C, s } = useS();
   const state = useLive(), on = state === 'on' || state === 'connecting', [words, level] = BAR[state];
@@ -71,8 +74,9 @@ export function PlayingBar({ open, style }) {
 
 const useS = themed(C => ({
   hero: { backgroundColor: C.hero, alignItems: 'center', paddingTop: 18, paddingBottom: 28, paddingHorizontal: 24, gap: 6 },
-  ring: { width: 160, height: 160, borderRadius: 80, borderWidth: 2, borderColor: 'rgba(221,170,46,.55)', padding: 10, marginBottom: 14 },
+  ring: { width: 124, height: 124, borderRadius: 62, borderWidth: 2, borderColor: 'rgba(221,170,46,.55)', padding: 8 },
   play: { flex: 1, borderRadius: 70, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
+  wave: { alignSelf: 'stretch', marginTop: 18, marginBottom: 10 },
   hint: { color: C.heroSoft, textAlign: 'center', maxWidth: 300, minHeight: 46 },
   next: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   bar: { flexDirection: 'row', alignItems: 'center', marginTop: 11, paddingLeft: 12, borderRadius: 20, backgroundColor: C.ink, borderWidth: 1, borderColor: C.hero === 'transparent' ? C.heroLine : C.ink },
