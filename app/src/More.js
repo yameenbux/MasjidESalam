@@ -118,7 +118,7 @@ export const About = ({ onBack }) => (
     </Card>
     <Card style={{ gap: 8 }}>
       <T s="h2">This is only an example</T>
-      <T>The events are made up. Donations show the steps, but no money is taken.</T>
+      <T>The events are made up. Donations and Gift Aid show the steps, but no money is taken and nothing you type is kept.</T>
       <T>From 1 January, the app shows the 2026 times as a sample until it has the masjid’s 2027 timetable. Reminders stop until then too, so nobody is reminded at the wrong time.</T>
     </Card>
     <T>Made by MasjidOne for the committee of Masjid-e-Salaam, Bolton.</T>

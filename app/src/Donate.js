@@ -5,7 +5,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { ClipPath, Defs, Image as SvgImage, Path, RadialGradient, Rect, Stop, SvgXml } from 'react-native-svg';
 import { arch, length, line } from './arch';
 import { Banner, Foot } from './Banner';
-import { FUNDS, GIFTS, HADITH } from './content';
+import { FUNDS, GIFTS, HADITH, money } from './content';
+import { GiftAid, extra } from './GiftAid';
 import LOGO from './logo';
 import { B, themed } from './theme';
 import { Card, Choice, F, Key, T, ios, starRow } from './ui';
@@ -15,12 +16,12 @@ const AMOUNTS = [...GIFTS, 100], MOST = 10000;
 // A walk-through only. There is no payment code in this app: nothing here can take money.
 export default function Donate({ start, open, news }) {
   const { C, s } = useS();
-  const [fund, setFund] = useState(FUNDS[0]), [text, setText] = useState('10'), [given, setGiven] = useState(false);
-  const input = useRef(null), page = useRef(null), pop = useRef(new Animated.Value(1)).current;
+  const [fund, setFund] = useState(FUNDS[0]), [text, setText] = useState('10'), [given, setGiven] = useState(false), [aided, setAided] = useState(false);
+  const input = useRef(null), page = useRef(null), below = useRef(0), pop = useRef(new Animated.Value(1)).current;
   const other = () => { setText(''); input.current?.focus(); };
   useEffect(() => {
     if (!start) return;
-    setGiven(false); setFund(FUNDS[0]);
+    setGiven(false); setAided(false); setFund(FUNDS[0]);
     start.amount === 'other' ? other() : setText(String(start.amount));
   }, [start]);
   const total = Number(text) || 0, good = total >= 1 && total <= MOST, listed = AMOUNTS.includes(total);
@@ -40,7 +41,7 @@ export default function Donate({ start, open, news }) {
           <Lights building={fund === FUNDS[0]} level={given ? 1 : good ? 0.12 + 0.7 * Math.min(1.1, Math.log1p(total) / Math.log1p(100)) : 0.05} />
           <View accessibilityLiveRegion="polite" style={{ alignItems: 'center' }}>
             <T s="h1" accessibilityRole="header" style={s.line}>{given ? 'JazakAllahu khairan' : fund.line}</T>
-            <T style={s.sub}>{given ? `${money(total)} for ${fund.name}` : fund.sub}</T>
+            <T style={s.sub}>{given ? `${money(aided ? total + extra(total) : total)}${aided ? ' with Gift Aid' : ''} for ${aided ? fund.short : fund.name}` : fund.sub}</T>
           </View>
           {!given && <View style={{ alignSelf: 'stretch', marginTop: 14 }}><Choice hero options={FUNDS.map(f => f.short)} value={fund.short} onChange={v => setFund(FUNDS.find(f => f.short === v))} /></View>}
         </View>
@@ -64,16 +65,17 @@ export default function Donate({ start, open, news }) {
           <Foot>In the finished app, donations go straight to the masjid’s own account.</Foot>
         </View>}
 
-        {given && <View style={[s.form, { paddingTop: 20, gap: 12 }]}>
-          {fund === FUNDS[0] && <Card style={{ gap: 6 }}><T style={{ color: C.text }}>“{HADITH[0]}”</T><T s="strong">{HADITH[1]}</T></Card>}
-          <T style={[s.small, { marginTop: 4, marginBottom: 4 }]}>In the finished app, your {money(total)} would now be with the masjid. This is a prototype, so no money was taken.</T>
-          <Key onPress={() => open('home')} style={s.pay}><T s="bold" style={{ fontSize: 17, color: C.onAccent }}>Done</T></Key>
+        {given && <View onLayout={e => { below.current = e.nativeEvent.layout.y; }} style={[s.form, { paddingTop: 16, gap: 12 }]}>
+          {!aided && <GiftAid total={total} onOpen={() => page.current?.scrollTo({ y: below.current, animated: true })} onAdd={() => { input.current?.blur(); setAided(true); page.current?.scrollTo({ y: 0, animated: true }); }} />}
+          {aided && fund === FUNDS[0] && <Card style={{ gap: 6 }}><T style={{ color: C.text }}>“{HADITH[0]}”</T><T s="strong">{HADITH[1]}</T></Card>}
+          <T style={[s.small, { marginTop: 4, marginBottom: 4 }]}>In the finished app, your {money(total)} would now be with the masjid{aided ? `, and it could claim the extra ${money(extra(total))}` : ''}. This is a prototype, so no money was taken.</T>
+          <Key onPress={() => open('home')} style={[s.pay, !aided && s.quiet]}><T s="bold" style={{ fontSize: 17, color: aided ? C.onAccent : C.text }}>Done</T></Key>
+          {aided && <T style={[s.small, { color: C.soft }]}>If you pay tax at the higher or additional rate, you can claim some back too. Include this gift in your Self Assessment.</T>}
         </View>}
       </ScrollView>
     </View>
   );
 }
-const money = n => `£${n % 1 ? n.toFixed(2) : n.toLocaleString('en-GB')}`;
 
 const W = 216, H = 220, PAD = 6;
 const EDGE = arch(W, H), SHAPE = line(EDGE) + 'Z', TOP = (EDGE.length - 1) / 2;
@@ -131,5 +133,6 @@ const useS = themed(C => ({
   small: { fontSize: 14, lineHeight: 20, textAlign: 'center', color: C.text, marginTop: 12, marginBottom: 10 },
   pay: { height: 54, borderRadius: 27, backgroundColor: C.accent, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   wait: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
+  quiet: { backgroundColor: 'transparent', borderWidth: 1, borderColor: C.edge },
   card: { height: 48, marginTop: 4, alignItems: 'center', justifyContent: 'center' },
 }));

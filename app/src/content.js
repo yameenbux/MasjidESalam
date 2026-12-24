@@ -14,6 +14,8 @@ export const LINKS = [
   { icon: 'people', name: 'Parent portal', href: `${WEBSITE}/index.php/parent-portal` },
   { icon: 'card', name: 'Membership', href: `${WEBSITE}/index.php/payment-donate` },
 ];
+export const money = n => `£${n % 1 ? n.toFixed(2) : n.toLocaleString('en-GB')}`;
+
 // The new masjid's appeal. The motto rests on the hadith of ongoing charity, shown in full on its page.
 export const MOTTO = 'A reward that outlives you', GIFTS = [5, 10, 35];
 export const HADITH = ['When a man dies, his acts come to an end, but three, recurring charity, or knowledge (by which people) benefit, or a pious child, who prays for him.', 'Sahih Muslim 1631'];
@@ -45,4 +47,5 @@ export function events(now) {
 }
 
 // The trust's name and number on the Charity Commission register.
-export const CHARITY = ['Masjid-e-Salaam and Madrasah Trust, Bolton', 'Registered charity 1081944'];
+export const TRUST = 'Masjid-e-Salaam and Madrasah Trust';
+export const CHARITY = [`${TRUST}, Bolton`, 'Registered charity 1081944'];
