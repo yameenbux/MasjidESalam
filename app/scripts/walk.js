@@ -16,11 +16,12 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
     const p = await phone(name, w, h, ua, '2026-12-22T15:15', look); await p.sees('42 min'); await p.sees('Tuesday 22 December'); await p.sees('13 Rajab 1448'); await p.pic('home');
     await p.tap1('button', /Announcements, 3 new/); await p.sees('Phase 5 has started'); await p.pic('notices');
     await p.tap1('button', 'Back'); await p.getByRole('button', { name: 'Announcements', exact: true }).waitFor();
-    await p.tap1('button', 'Donate £35'); await p.tap1('button', 'Give £35'); await p.sees('No money will be taken'); await p.pic('pay');
-    await p.tap1('button', 'Pay by card'); await p.sees(/no money was taken/); await p.pic('done'); await p.tap1('button', 'Done'); await p.sees('42 min');
+    await p.tap1('button', 'Donate £35'); await p.sees(/No money will be taken/); const amount = p.getByLabel('Amount in pounds'); assert.equal(await amount.inputValue(), '£35'); await p.waitForTimeout(900); await p.pic('donate');
+    await p.tap1('button', '£100'); await p.sees(/^Give £100 with/); await p.tap1('button', 'Masjid Lillah'); await p.sees('Look after your masjid'); await p.waitForTimeout(900); await p.pic('lillah');
+    await p.tap1('button', 'Pay by card'); await p.sees('JazakAllahu khairan'); await p.sees('£100 for Masjid Lillah'); await p.sees(/no money was taken/); await p.tap1('button', 'Done'); await p.sees('42 min');
     await p.tap1('button', 'Full timetable'); await p.sees('December 2026'); await p.tap1('tab', 'Home'); await p.tap1('button', /^More about The New/); await p.sees('A reward that outlives you'); await p.sees('Sahih Muslim 1631'); await p.tap1('button', 'Another amount'); assert(await p.getByRole('button', { name: 'Choose an amount' }).isDisabled());
-    await p.getByLabel('Another amount in pounds').fill('12.345'); await p.sees('Give £12.34'); await p.getByLabel('Another amount in pounds').fill('0'); await p.sees('Choose an amount');
-    await p.getByLabel('Another amount in pounds').fill('99999'); await p.sees(/speak to the masjid/); await p.pic('donate');
+    await amount.fill('12.345'); await p.sees(/^Give £12.34 with/); await amount.fill('0'); await p.sees('Choose an amount');
+    await amount.fill('99999'); await p.sees(/speak to the masjid/); await p.pic('other'); await p.tap1('button', '£10'); await p.tap1('button', /^Give £10 with/); await p.sees('£10 for The New Masjid-e-Salaam'); await p.waitForTimeout(1300); await p.pic('done');
     await p.tap1('tab', 'Prayer times'); await p.pic('times'); await p.tap1('button', 'Next day'); await p.sees('Tomorrow'); await p.sees(/23 December 2026\s(· )?14 Rajab 1448/); await p.tap1('button', 'Today'); await p.sees('NOW'); await p.tap1('button', 'Next Jumu'); await p.sees(/25 December 2026\s(· )?16 Rajab 1448/); await p.sees(/Jumu‘ah is prayed/); await p.pic('friday');
     await p.tap1('button', 'Full month'); await p.sees('December 2026'); await p.pic('month'); await p.tap1('button', 'Next month'); await p.sees(/Sample times/);
     await p.tap1('button', 'Hijri'); await p.sees('Rajab 1448 AH'); await p.sees(/rest of Rajab/); await p.sees(/^13 Tu/); assert(await p.getByRole('button', { name: 'Next month' }).isDisabled()); await p.pic('hijri');

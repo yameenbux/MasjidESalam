@@ -2,6 +2,7 @@ import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { ClipPath, Defs, Image as SvgImage, Path, SvgXml } from 'react-native-svg';
 import LOGO from './logo';
+import { arch, length, line } from './arch';
 import { Bell, Foot } from './Banner';
 import { ListenBar } from './Live';
 import { LINKS, GIFTS, MOTTO } from './content';
@@ -10,15 +11,6 @@ import { NAMES, ampm, clock, longDate, next, span } from './times';
 import { themed } from './theme';
 import { Brass, F, Icon, Key, Section, Stars, T, Tap, ios, web } from './ui';
 
-// The logo's outer arch: right half, x from the centre (1 = full), y in widths.
-const ARCH = [[0, 0], [0.0403, 0.0277], [0.0623, 0.0417], [0.0856, 0.0552], [0.1102, 0.0683], [0.1359, 0.0809], [0.1626, 0.0932], [0.1903, 0.1051], [0.2189, 0.1167], [0.2483, 0.128], [0.2784, 0.1391], [0.309, 0.1499], [0.3402, 0.1606], [0.3718, 0.1712], [0.4036, 0.1817], [0.4357, 0.1921], [0.4678, 0.2025], [0.4999, 0.2129], [0.532, 0.2234], [0.5639, 0.234], [0.5954, 0.2448], [0.6266, 0.2557], [0.6573, 0.2669], [0.6874, 0.2783], [0.7168, 0.2901], [0.7454, 0.3022], [0.7731, 0.3148], [0.7998, 0.3277], [0.8253, 0.3412], [0.8496, 0.3553], [0.8726, 0.3699], [0.894, 0.3852], [0.9138, 0.4012], [0.932, 0.4178], [0.9482, 0.4352], [0.9624, 0.4533], [0.9745, 0.4722], [0.9885, 0.5021], [0.9971, 0.5339], [1, 0.5676]];
-// Its outline from bottom left, over the point, to bottom right.
-const arch = (w, h) => {
-  const right = ARCH.map(([x, y]) => [w / 2 * (1 + x), y * w]);
-  return [[0, h], ...right.map(([x, y]) => [w - x, y]).reverse(), ...right.slice(1), [w, h]];
-};
-const line = pts => 'M' + pts.map(p => p.map(n => n.toFixed(2)).join(' ')).join('L');
-const length = pts => pts.slice(1).reduce((sum, [x, y], i) => sum + Math.hypot(x - pts[i][0], y - pts[i][1]), 0);
 const GATE = arch(326, 272), GATE_D = line(GATE), GATE_LEN = length(GATE);
 const SLOP = { top: 6, bottom: 9, left: 3, right: 3 }; // the donation buttons look slim but still take a full-size tap
 const FRAME_D = line(arch(110, 112.75)) + 'Z';

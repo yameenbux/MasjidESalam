@@ -17,7 +17,11 @@ export const LINKS = [
 // The new masjid's appeal. The motto rests on the hadith of ongoing charity, shown in full on its page.
 export const MOTTO = 'A reward that outlives you', GIFTS = [5, 10, 35];
 export const HADITH = ['When a man dies, his acts come to an end, but three, recurring charity, or knowledge (by which people) benefit, or a pious child, who prays for him.', 'Sahih Muslim 1631'];
-export const FUNDS = [['The New Masjid-e-Salaam', 'Phase 5 of the building work'], ['Masjid Lillah', 'The day-to-day running of the masjid']];
+// `line` is the headline on the Donate page.
+export const FUNDS = [
+  { name: 'The New Masjid-e-Salaam', short: 'The New Masjid', line: MOTTO, sub: 'Phase 5 of the building work' },
+  { name: 'Masjid Lillah', short: 'Masjid Lillah', line: 'Look after your masjid', sub: 'The day-to-day running of the masjid' },
+];
 
 // From masjidesalaam.com and the 2026 timetable.
 export const NOTICES = [

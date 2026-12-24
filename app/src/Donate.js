@@ -1,71 +1,135 @@
-import { useEffect, useState } from 'react';
-import { Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
-import { FUNDS, GIFTS } from './content';
-import { themed } from './theme';
-import { Banner } from './Banner';
-import { Button, Card, F, Header, Icon, Note, T, Tap, ios } from './ui';
+import * as Haptics from 'expo-haptics';
+import { useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, Animated, Easing, Platform, ScrollView, StyleSheet, TextInput, View, useWindowDimensions } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { ClipPath, Defs, Image as SvgImage, Path, RadialGradient, Rect, Stop, SvgXml } from 'react-native-svg';
+import { arch, length, line } from './arch';
+import { Banner, Foot } from './Banner';
+import { FUNDS, GIFTS, HADITH } from './content';
+import LOGO from './logo';
+import { B, themed } from './theme';
+import { Card, Choice, F, Key, T, ios, starRow } from './ui';
 
-const AMOUNTS = [...GIFTS, 100];
+const AMOUNTS = [...GIFTS, 100], MOST = 10000;
 
 // A walk-through only. There is no payment code in this app: nothing here can take money.
 export default function Donate({ start, open, news }) {
   const { C, s } = useS();
-  const [step, setStep] = useState('amount'), [fund, setFund] = useState(0), [amount, setAmount] = useState(10), [other, setOther] = useState('');
-  useEffect(() => { if (start) { setStep('amount'); setFund(0); setAmount(start.amount); setOther(''); } }, [start]);
-  const total = amount === 'other' ? Number(other) : amount, good = total >= 1 && total <= 10000;
-  const ways = [ios ? 'Apple Pay' : 'Google Pay', 'Card'];
+  const [fund, setFund] = useState(FUNDS[0]), [text, setText] = useState('10'), [given, setGiven] = useState(false);
+  const input = useRef(null), page = useRef(null), pop = useRef(new Animated.Value(1)).current;
+  const other = () => { setText(''); input.current?.focus(); };
+  useEffect(() => {
+    if (!start) return;
+    setGiven(false); setFund(FUNDS[0]);
+    start.amount === 'other' ? other() : setText(String(start.amount));
+  }, [start]);
+  const total = Number(text) || 0, good = total >= 1 && total <= MOST, listed = AMOUNTS.includes(total);
+  const pick = a => {
+    input.current?.blur(); setText(String(a)); pop.setValue(0.9);
+    Animated.spring(pop, { toValue: 1, speed: 20, bounciness: 12, useNativeDriver: Platform.OS !== 'web' }).start();
+  };
+  const give = () => {
+    input.current?.blur(); setGiven(true); page.current?.scrollTo({ y: 0, animated: true });
+    if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+  };
   return (
     <View style={{ flex: 1 }}>
-      {step === 'pay' ? <Header title="How to pay" onBack={() => setStep('amount')} /> : <Banner news={news} open={open} />}
-      <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets contentContainerStyle={{ padding: 16, paddingBottom: ios ? 120 : 24, gap: 12 }}>
-        {step !== 'done' && <Note>This is a prototype. No money will be taken.</Note>}
-        {step === 'amount' && <>
-          <T s="h2">Donate to</T>
-          <Card style={{ paddingVertical: 2 }}>
-            {FUNDS.map(([name, sub], i) => (
-              <Tap key={name} selected={fund === i} onPress={() => setFund(i)} style={[s.fund, i === 0 && s.line]}>
-                <View style={{ flex: 1 }}><T s="strong">{name}</T><T>{sub}</T></View>
-                <View key={String(fund === i)} style={[s.radio, fund === i && { backgroundColor: C.accent, borderColor: C.accent }]}>{fund === i && <Icon n="tick" size={18} color={C.onAccent} />}</View>
-              </Tap>
-            ))}
-          </Card>
-          <T s="h2">How much?</T>
-          <View style={s.grid}>
-            {AMOUNTS.map(a => <Tap key={a} selected={amount === a} onPress={() => setAmount(a)} style={[s.amount, amount === a && s.on]}><T s="bold" style={{ fontSize: 20, color: amount === a ? C.onAccent : C.text }}>£{a}</T></Tap>)}
+      <Banner news={news} open={open} />
+      <ScrollView ref={page} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets bounces={false} overScrollMode="never" contentContainerStyle={{ paddingBottom: ios ? 112 : 20 }}>
+        <View style={s.hero}>
+          <Lights building={fund === FUNDS[0]} level={given ? 1 : good ? 0.12 + 0.7 * Math.min(1.1, Math.log1p(total) / Math.log1p(100)) : 0.05} />
+          <View accessibilityLiveRegion="polite" style={{ alignItems: 'center' }}>
+            <T s="h1" accessibilityRole="header" style={s.line}>{given ? 'JazakAllahu khairan' : fund.line}</T>
+            <T style={s.sub}>{given ? `${money(total)} for ${fund.name}` : fund.sub}</T>
           </View>
-          <View style={[s.other, amount === 'other' && { borderColor: C.accent }]}>
-            <T s="bold" style={{ fontSize: 20 }}>£</T>
-            <TextInput accessibilityLabel="Another amount in pounds" placeholder="Another amount" placeholderTextColor={C.soft} inputMode="decimal" value={other} maxLength={8} style={s.input}
-              onFocus={() => setAmount('other')} onChangeText={v => { setAmount('other'); setOther(v.replace(/[^\d.]/g, '').replace(/^(\d*\.?\d{0,2}).*$/, '$1')); }} />
+          {!given && <View style={{ alignSelf: 'stretch', marginTop: 14 }}><Choice hero options={FUNDS.map(f => f.short)} value={fund.short} onChange={v => setFund(FUNDS.find(f => f.short === v))} /></View>}
+        </View>
+
+        {!given && <View style={s.form}>
+          <Animated.View style={{ transform: [{ scale: pop }] }}>
+            <TextInput ref={input} accessibilityLabel="Amount in pounds" value={text && `£${text}`} placeholder="£0" placeholderTextColor={C.soft} inputMode="decimal" maxLength={9} selectTextOnFocus maxFontSizeMultiplier={1.1} style={s.total}
+              onChangeText={v => setText(v.replace(/[^\d.]/g, '').replace(/^(\d*\.?\d{0,2}).*$/, '$1'))} />
+          </Animated.View>
+          <View style={s.amounts}>
+            {[...AMOUNTS, 'Other'].map(a => {
+              const on = a === 'Other' ? !listed : a === total;
+              return <Key key={`${a}${on}`} outer={{ flex: 1 }} selected={on} onPress={() => (a === 'Other' ? other() : pick(a))} style={[s.amount, on && s.on]}>
+                <T s="bold" maxFontSizeMultiplier={1.1} style={{ fontSize: a === 'Other' ? 15 : 17, color: on ? C.onAccent : C.text }}>{a === 'Other' ? a : `£${a}`}</T>
+              </Key>;
+            })}
           </View>
-          {amount === 'other' && total > 10000 && <T>For more than £10,000, please speak to the masjid.</T>}
-          <Button title={good ? `Give ${money(total)}` : 'Choose an amount'} disabled={!good} onPress={() => setStep('pay')} />
-          <T>In the finished app, donations go straight to the masjid’s own account.</T>
-        </>}
-        {step === 'pay' && <>
-          <Card><T>{FUNDS[fund][0]}</T><T s="h2" style={{ fontSize: 38, lineHeight: 42 }}>{money(total)}</T></Card>
-          {ways.map((w, i) => <Button key={w} title={i ? 'Pay by card' : `Pay with ${w}`} quiet={!!i} onPress={() => setStep('done')} />)}
-        </>}
-        {step === 'done' && <Card style={{ alignItems: 'center', gap: 10, paddingVertical: 28 }}>
-          <View style={s.tick}><Icon n="tick" size={34} color={C.ink} /></View>
-          <T s="h2" style={{ textAlign: 'center' }}>JazakAllahu khairan</T>
-          <T style={{ textAlign: 'center' }}>In the finished app, your {money(total)} would now be with the masjid. This is a prototype, so no money was taken.</T>
-          <Button title="Done" style={{ alignSelf: 'stretch', marginTop: 8 }} onPress={() => { setStep('amount'); open('home'); }} />
-        </Card>}
+          <T style={s.small}>{total > MOST ? 'For more than £10,000, please speak to the masjid.' : 'This is a prototype. No money will be taken.'}</T>
+          <Key disabled={!good} onPress={give} style={[s.pay, !good && s.wait]}><T s="bold" maxFontSizeMultiplier={1.2} style={{ fontSize: 17, color: good ? C.onAccent : C.soft }}>{good ? `Give ${money(total)} with ${ios ? 'Apple' : 'Google'} Pay` : 'Choose an amount'}</T></Key>
+          <Key disabled={!good} onPress={give} style={[s.card, !good && { opacity: 0.45 }]}><T s="bold" style={{ fontSize: 16 }}>Pay by card</T></Key>
+          <Foot>In the finished app, donations go straight to the masjid’s own account.</Foot>
+        </View>}
+
+        {given && <View style={[s.form, { paddingTop: 20, gap: 12 }]}>
+          {fund === FUNDS[0] && <Card style={{ gap: 6 }}><T style={{ color: C.text }}>“{HADITH[0]}”</T><T s="strong">{HADITH[1]}</T></Card>}
+          <T style={[s.small, { marginTop: 4, marginBottom: 4 }]}>In the finished app, your {money(total)} would now be with the masjid. This is a prototype, so no money was taken.</T>
+          <Key onPress={() => open('home')} style={s.pay}><T s="bold" style={{ fontSize: 17, color: C.onAccent }}>Done</T></Key>
+        </View>}
       </ScrollView>
     </View>
   );
 }
 const money = n => `£${n % 1 ? n.toFixed(2) : n.toLocaleString('en-GB')}`;
 
+const W = 216, H = 220, PAD = 6;
+const EDGE = arch(W, H), SHAPE = line(EDGE) + 'Z', TOP = (EDGE.length - 1) / 2;
+// The two sides of the arch, each from the ground up, so they meet at the point.
+const SIDES = [EDGE.slice(0, TOP + 1), EDGE.slice(TOP).reverse()], SIDE = length(SIDES[0]);
+const PATTERN = starRow(5, 230), GoldPath = Animated.createAnimatedComponent(Path);
+
+/* The new masjid at night, inside the logo's arch. A bigger gift lights it more and carries the gold further up both sides;
+   giving lights it fully and the sides meet. It shows this one gift, not how much has been raised. */
+function Lights({ level, building }) {
+  const { s } = useS(), { height } = useWindowDimensions(), { top, bottom } = useSafeAreaInsets();
+  const lit = useRef(new Animated.Value(0)).current, still = useRef(false);
+  useEffect(() => { AccessibilityInfo.isReduceMotionEnabled().then(v => { still.current = v; }, () => {}); }, []);
+  useEffect(() => {
+    // The line's length can't use the native driver, so neither does the shade that moves with it.
+    Animated.timing(lit, { toValue: level, duration: still.current ? 0 : level === 1 ? 1100 : 650, easing: Easing.out(Easing.cubic), useNativeDriver: false }).start();
+  }, [level]);
+  // Smaller on a shorter screen, so the button to give is in view without scrolling.
+  const k = Math.max(0.5, Math.min(1, 1 - (810 - height + top + bottom) / H)), box = `${-PAD} ${-PAD} ${W + 2 * PAD} ${H + PAD}`, size = { width: (W + 2 * PAD) * k, height: (H + PAD) * k };
+  const shade = lit.interpolate({ inputRange: [0, 1], outputRange: [0.82, 0] });
+  return (
+    <View style={size} accessible accessibilityRole="image" accessibilityLabel={building ? 'The New Masjid-e-Salaam at night. It gets brighter as you give more.' : 'The masjid’s logo. It gets brighter as you give more.'}>
+      <View pointerEvents="none" style={[s.pattern, { left: size.width / 2 - 480, bottom: 101 * k - 95, transform: [{ scale: k }] }]}>
+        <Svg width={960} height={190} viewBox="-480 -95 960 190"><Path d={PATTERN} fill="none" stroke={B.brass} strokeOpacity={0.28} strokeWidth={1.4} /></Svg>
+      </View>
+      <Svg {...size} viewBox={box} style={StyleSheet.absoluteFill}>
+        <Defs>
+          <ClipPath id="gate"><Path d={SHAPE} /></ClipPath>
+          <RadialGradient id="lamp" gradientUnits="userSpaceOnUse" cx={W / 2} cy={H * 0.62} r={W * 0.62}><Stop offset="0" stopColor={B.brass} stopOpacity="0.5" /><Stop offset="1" stopColor={B.brass} stopOpacity="0" /></RadialGradient>
+        </Defs>
+        <Path d={SHAPE} fill={B.navy} />
+        {building ? <SvgImage href={require('../assets/new-masjid.jpg')} width={W} height={H} preserveAspectRatio="xMidYMax slice" clipPath="url(#gate)" /> : <Rect width={W} height={H} fill="url(#lamp)" clipPath="url(#gate)" />}
+      </Svg>
+      {!building && <View style={s.logo}><SvgXml xml={LOGO} width={104 * k} height={120 * k} /></View>}
+      <Animated.View style={[StyleSheet.absoluteFill, { opacity: shade }]}><Svg {...size} viewBox={box}><Path d={SHAPE} fill={B.ink} /></Svg></Animated.View>
+      <Svg {...size} viewBox={box} style={StyleSheet.absoluteFill}>
+        <Path d={line(EDGE)} fill="none" stroke="#fff" strokeOpacity={0.22} strokeWidth={4} strokeLinejoin="round" />
+        {SIDES.map((side, i) => <GoldPath key={i} d={line(side)} fill="none" stroke={B.brass} strokeWidth={4} strokeLinejoin="round" strokeLinecap="round" strokeDasharray={[SIDE, SIDE * 2]} strokeDashoffset={lit.interpolate({ inputRange: [0, 1], outputRange: [SIDE, 0] })} />)}
+      </Svg>
+    </View>
+  );
+}
+
 const useS = themed(C => ({
-  fund: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 68, paddingVertical: 10 },
-  line: { borderBottomWidth: 1, borderBottomColor: C.line },
-  radio: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: C.soft, alignItems: 'center', justifyContent: 'center' },
-  grid: { flexDirection: 'row', gap: 8 },
-  amount: { flex: 1, height: 56, borderRadius: 16, backgroundColor: C.card, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
+  hero: { backgroundColor: C.hero, alignItems: 'center', paddingTop: 14, paddingHorizontal: 16, paddingBottom: 16, overflow: 'hidden' },
+  pattern: { position: 'absolute', width: 960, height: 190 },
+  logo: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 22 },
+  line: { fontSize: 27, lineHeight: 33, marginTop: 10, textAlign: 'center' },
+  sub: { color: C.heroSoft, textAlign: 'center' },
+  form: { paddingHorizontal: 16, paddingTop: 8 },
+  total: { height: 68, padding: 0, textAlign: 'center', fontFamily: F.head, fontSize: 54, color: C.text, ...(Platform.OS === 'web' && { outlineStyle: 'none' }) },
+  amounts: { flexDirection: 'row', gap: 8 },
+  amount: { height: 48, borderRadius: 24, backgroundColor: C.card, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
   on: { backgroundColor: C.accent, borderColor: C.accent },
-  other: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 56, borderRadius: 16, backgroundColor: C.card, paddingHorizontal: 16, borderWidth: 1, borderColor: C.line },
-  input: { flex: 1, height: 52, fontFamily: F.semi, fontSize: 18, color: C.text, ...(Platform.OS === 'web' && { outlineStyle: 'none' }) },
-  tick: { width: 68, height: 68, borderRadius: 34, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
+  small: { fontSize: 14, lineHeight: 20, textAlign: 'center', color: C.text, marginTop: 12, marginBottom: 10 },
+  pay: { height: 54, borderRadius: 27, backgroundColor: C.accent, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
+  wait: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
+  card: { height: 48, marginTop: 4, alignItems: 'center', justifyContent: 'center' },
 }));
