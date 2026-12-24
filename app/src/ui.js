@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { useRef } from 'react';
 import { Animated, Linking, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import { B, themed } from './theme';
+import { B, themed, useLook } from './theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, G as Group, LinearGradient, Path, Pattern, RadialGradient, Rect, Stop } from 'react-native-svg';
 
@@ -51,10 +51,12 @@ export function Icon({ n, size = 24, color, fill = 'none' }) {
   return <Svg width={size} height={size} viewBox="0 0 24 24" style={{ position: 'relative' }}><Path d={G[n]} stroke={color || C.text} fill={fill} strokeWidth={n === 'more' ? 3.2 : 1.8} strokeLinecap="round" strokeLinejoin="round" /></Svg>;
 }
 
-// Text grows with the phone's own text-size setting, up to a third bigger, so the layout holds.
-export function T({ s, style, ...p }) {
-  const { s: t } = useT();
-  return <Text maxFontSizeMultiplier={1.3} {...p} style={[t.body, t[s], style]} />;
+// Text grows with the phone's own text size and the one chosen in System preferences, up to a third bigger, so the layout holds.
+// The app does the sum itself, so both work the same way. `allowFontScaling={false}` is for words drawn to fit a shape.
+export function T({ s, style, maxFontSizeMultiplier: most = 1.3, allowFontScaling = true, ...p }) {
+  const { s: t } = useT(), { grow } = useLook(), k = allowFontScaling ? Math.min(most, grow) : 1, all = [t.body, t[s], style];
+  if (k !== 1) { const { fontSize, lineHeight } = StyleSheet.flatten(all); all.push({ fontSize: fontSize * k, lineHeight: lineHeight * k }); }
+  return <Text {...p} allowFontScaling={false} style={all} />;
 }
 const useT = themed(C => ({
   body: { fontFamily: F.body, fontSize: 16, lineHeight: 23, color: C.soft, includeFontPadding: false },
@@ -71,7 +73,7 @@ export const Tap = ({ label, selected, style, fade = 0.65, children, ...p }) => 
 );
 
 // The small tap a real button gives. Android uses its own key tap, so it follows the phone's touch feedback setting. Browsers on iPhone can't do this, only the installed app can.
-const buzz = () => (Platform.OS === 'android' ? Haptics.performAndroidHapticsAsync(Haptics.AndroidHaptics.Virtual_Key) : Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light))?.catch(() => {});
+export const buzz = () => (Platform.OS === 'android' ? Haptics.performAndroidHapticsAsync(Haptics.AndroidHaptics.Virtual_Key) : Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light))?.catch(() => {});
 
 // A button that sinks when held and taps back when pressed. It answers on the press, not the touch, so scrolling past it stays silent. `outer` places it, `style` draws it.
 export function Key({ outer, onPress, ...p }) {
@@ -135,13 +137,13 @@ export const Card = ({ style, ...p }) => <View {...p} style={[useU().s.card, sty
 export const Note = ({ children, style }) => <View style={[useU().s.note, style]}><T s="note">{children}</T></View>;
 
 export function Header({ title, onBack, children }) {
-  const { width } = useWindowDimensions(); // a long title shrinks to stay on one line beside the back button
+  const { width } = useWindowDimensions(), fits = (width - 130) / (title.length * 0.47), size = Math.min(25, fits); // a long title stays on one line beside the back button
   const { top } = useSafeAreaInsets(), { C, s: u } = useU();
   return (
     <View style={[u.header, { paddingTop: top + 12 }]}>
       <View style={u.headerRow}>
         {onBack && <Tap label="Back" onPress={onBack} hitSlop={8} style={u.back}><Icon n="back" color={C.white} /></Tap>}
-        <T s="h1" accessibilityRole="header" numberOfLines={1} style={[u.title, { fontSize: Math.min(25, (width - 130) / (title.length * 0.47)) }]}>{title}</T>
+        <T s="h1" accessibilityRole="header" numberOfLines={1} maxFontSizeMultiplier={Math.min(1.3, fits / size)} style={[u.title, { fontSize: size }]}>{title}</T>
       </View>
       {children}
     </View>
@@ -162,7 +164,7 @@ export function Choice({ options, value, onChange, hero, slim, size }) {
     {options.map(o => {
       const on = o === value;
       return <Tap key={o + on} selected={on} onPress={() => onChange(o)} hitSlop={slim && { top: 6, bottom: 6 }} style={[u.option, slim && { minHeight: 32 }, on && { backgroundColor: hero ? C.heroOn : C.accent }]}>
-        <T s="strong" maxFontSizeMultiplier={slim ? 1.1 : 1.3} style={{ ...(slim && { fontSize: 14, lineHeight: 19 }), ...(size && { fontSize: size }), color: on ? (hero ? C.heroOnText : C.onAccent) : hero ? C.white : C.text }}>{o}</T>
+        <T s="strong" maxFontSizeMultiplier={size ? 1.05 : slim ? 1.1 : 1.3} style={{ ...(slim && { fontSize: 14, lineHeight: 19 }), ...(size && { fontSize: size }), color: on ? (hero ? C.heroOnText : C.onAccent) : hero ? C.white : C.text }}>{o}</T>
       </Tap>;
     })}
   </View>;

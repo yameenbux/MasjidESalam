@@ -4,7 +4,7 @@ import table from './timetable.json';
 import { ARABIC, DAYS, MONTHS, NAMES, addDays, ampm, clock, current, day, hijriMonths, key, longDate } from './times';
 import { Banner, Foot } from './Banner';
 import { useSaved } from './store';
-import { themed } from './theme';
+import { themed, useLook } from './theme';
 import { Card, Choice, F, Icon, Note, Row, Section, T, Tap, ios } from './ui';
 
 const ISLAMIC = hijriMonths(table), CALENDARS = ['Gregorian', 'Hijri'], YEAR = Object.keys(table)[0].slice(0, 4);
@@ -16,6 +16,7 @@ const SAMPLE = 'Sample times. These are the 2026 times, shown until the app has 
 
 export default function Times({ now, open, news, start }) {
   const { C, s } = useS(), top = useRef(null), { width } = useWindowDimensions();
+  const { grow } = useLook(), cell = [s.cell, { width: 82 * Math.max(1, Math.min(1.15, grow)) }]; // wide enough for ‘12:45 pm’ on one line
   const [view, setView] = useState(start === 'Month' ? VIEWS[2] : VIEWS[0]), [show, setShow] = useState('Jama\u2018ah'), [offset, setOffset] = useState(0);
   const [calendar, setCalendar] = useSaved('calendar', 'Gregorian');
   const month = view === VIEWS[2], hijri = calendar === 'Hijri';
@@ -46,7 +47,7 @@ export default function Times({ now, open, news, start }) {
           <Tap label={month ? 'Previous month' : 'Previous day'} disabled={first} onPress={() => move(-1)} style={[s.arrow, first && s.off]}><Icon n="back" size={22} /></Tap>
           <View style={s.day}>
             <T s="h2" accessibilityRole="header" maxFontSizeMultiplier={1.15} style={s.lead}>{lead}</T>
-            {!!under && <T maxFontSizeMultiplier={1.15} style={s.under}>{under}</T>}
+            {!!under && <T maxFontSizeMultiplier={1.05} style={s.under}>{under}</T>}
           </View>
           <Tap label={month ? 'Next month' : 'Next day'} disabled={last} onPress={() => move(1)} style={[s.arrow, last && s.off]}><Icon n="on" size={22} /></Tap>
         </View>
@@ -64,7 +65,7 @@ export default function Times({ now, open, news, start }) {
           <View>
             <Section title={name} tag="Beginning & jama‘ah" />
             <Card style={s.table}>
-              <View style={[s.row, { minHeight: 34 }]}><T maxFontSizeMultiplier={1.05} style={[s.top, { flex: 1 }]}>PRAYER</T><T maxFontSizeMultiplier={1.05} style={[s.top, s.cell]}>BEGINNING</T><T maxFontSizeMultiplier={1.05} style={[s.top, s.cell]}>JAMA‘AH</T></View>
+              <View style={[s.row, { minHeight: 34 }]}><T maxFontSizeMultiplier={1.05} style={[s.top, { flex: 1 }]}>PRAYER</T><T maxFontSizeMultiplier={1.05} style={[s.top, cell]}>BEGINNING</T><T maxFontSizeMultiplier={1.05} style={[s.top, cell]}>JAMA‘AH</T></View>
               {ROWS.map(([name, arabic, i], k) => {
                 const sun = i < 0, on = !sun && at.on === i, soon = !sun && at.soon === i, begins = sun ? d.sunrise : d.begins[i];
                 const time = m => `${clock(m)} ${ampm(m)}`;
@@ -78,8 +79,8 @@ export default function Times({ now, open, news, start }) {
                       </View>
                       <T maxFontSizeMultiplier={1.05} style={s.arabic}>{arabic}</T>
                     </View>
-                    <T maxFontSizeMultiplier={1.05} style={[s.cell, s.time]}>{time(begins)}</T>
-                    {sun ? <T maxFontSizeMultiplier={1.05} style={[s.cell, { color: C.rule }]}>—</T> : <T s="bold" maxFontSizeMultiplier={1.05} style={[s.cell, s.time]}>{time(d.jamaah[i])}</T>}
+                    <T maxFontSizeMultiplier={1.15} style={[cell, s.time]}>{time(begins)}</T>
+                    {sun ? <T maxFontSizeMultiplier={1.05} style={[cell, { color: C.rule }]}>—</T> : <T s="bold" maxFontSizeMultiplier={1.15} style={[cell, s.time]}>{time(d.jamaah[i])}</T>}
                   </View>
                 );
               })}
@@ -103,13 +104,13 @@ function Month({ date, count, hijri, now, show, children }) {
   return <>
     <View style={s.choices}>{children}</View>
     <Card style={{ paddingHorizontal: 6, paddingVertical: 6 }}>
-      <View style={[s.mrow, { borderBottomWidth: 1, borderBottomColor: C.line }]}><T maxFontSizeMultiplier={1.05} style={s.mday} />{NAMES.map(x => <T key={x} maxFontSizeMultiplier={1.05} s="strong" style={s.mcell}>{x}</T>)}</View>
+      <View style={[s.mrow, { borderBottomWidth: 1, borderBottomColor: C.line }]}><T maxFontSizeMultiplier={1.05} style={s.mday} />{NAMES.map(x => <T key={x} maxFontSizeMultiplier={1.15} s="strong" style={s.mcell}>{x}</T>)}</View>
       {Array.from({ length: count }, (_, i) => {
         const d = day(table, addDays(date, i)), on = key(d.date) === key(now), friday = d.date.getDay() === 5;
         return (
           <View key={`${key(d.date)}${on}`} style={[s.mrow, hijri && { minHeight: 50 }, friday && { backgroundColor: C.note }, on && { backgroundColor: C.accent }]}>
             <T maxFontSizeMultiplier={1.05} s="strong" style={[s.mday, on && { color: C.onAccent }]}>{hijri ? parseInt(d.hijri, 10) : i + 1} {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'][d.date.getDay()]}{hijri && <T maxFontSizeMultiplier={1.05} style={[s.other, { color: on ? C.onAccent : C.soft }]}>{`\n${short(d.date)}`}</T>}</T>
-            {(show === 'Begins' ? d.begins : d.jamaah).map((t, j) => <T key={j} maxFontSizeMultiplier={1.05} style={[s.mcell, { color: on ? C.onAccent : C.text }]}>{clock(t)}</T>)}
+            {(show === 'Begins' ? d.begins : d.jamaah).map((t, j) => <T key={j} maxFontSizeMultiplier={1.15} style={[s.mcell, { color: on ? C.onAccent : C.text }]}>{clock(t)}</T>)}
           </View>
         );
       })}
@@ -137,7 +138,7 @@ const useS = themed(C => ({
   top: { fontSize: 12.5, letterSpacing: 0.8 },
   cell: { width: 82, textAlign: 'right' },
   time: { fontSize: 16.5 },
-  name: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  name: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8 },
   badge: { paddingHorizontal: 8, borderRadius: 10, minHeight: 19, justifyContent: 'center' },
   badgeText: { fontSize: 11, lineHeight: 15, letterSpacing: 0.6 },
   arabic: { fontFamily: F.arabic, fontSize: 15, lineHeight: 24, alignSelf: 'flex-start' },

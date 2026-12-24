@@ -2,8 +2,7 @@
 import { Linking, Platform, View } from 'react-native';
 import { ADDRESS, EMAIL, HISTORY, LINKS, MADRASAH_PHONE, MAP, PHONE, TRUST, WEBSITE, call, mail } from './content';
 import { Page, TryIt } from './More';
-import { useLook } from './theme';
-import { Button, Card, Choice, Note, Row, T } from './ui';
+import { Card, Note, Row, T } from './ui';
 
 const link = name => LINKS.find(l => l.name === name).href;
 const Part = ({ title, children }) => <Card style={{ gap: 6 }}><T s="h2" accessibilityRole="header" style={{ fontSize: 22.5 }}>{title}</T>{children}</Card>;
@@ -76,24 +75,9 @@ export const Notifications = ({ open, onBack }) => (
   </Page>
 );
 
-const LOOK = { Auto: 'auto', Light: 'light', Dark: 'dark' };
-export function Preferences({ onBack }) {
-  const { choice, setChoice } = useLook();
-  return (
-    <Page title="System preferences" onBack={onBack}>
-      <Part title="Display">
-        <T style={{ marginBottom: 6 }}>Auto follows your phone, so it turns dark when your phone does.</T>
-        <Choice options={Object.keys(LOOK)} value={Object.keys(LOOK).find(k => LOOK[k] === choice)} onChange={k => setChoice(LOOK[k])} />
-      </Part>
-      <Part title="Text size"><T>The app follows the text size you have set on your phone.</T></Part>
-      {Platform.OS !== 'web' && <Button quiet title="Open phone settings" onPress={phone} />}
-    </Page>
-  );
-}
-
 export const Privacy = ({ onBack }) => (
   <Page title="Privacy notice" onBack={onBack}>
-    <Part title="What stays on your phone"><T>Your display choice, your prayer reminders and which announcements you have read. They are not sent to anyone.</T></Part>
+    <Part title="What stays on your phone"><T>Your display and text size choices, your prayer reminders and which announcements you have read. They are not sent to anyone.</T></Part>
     <Part title="What we don’t collect"><T>You don’t need an account. The app does not ask for your location, contacts or microphone, and it does not track you.</T></Part>
     <Part title="Donations and Gift Aid"><T>In this prototype no money is taken, and anything you type is forgotten when you leave the page.</T></Part>
     <Part title="Other services"><T>Listen live connects to the masjid’s broadcast provider. Links to websites, maps and social media open outside the app and have their own privacy notices.</T></Part>

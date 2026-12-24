@@ -65,10 +65,10 @@ export default function Home({ now, open, news }) {
           const on = i === n.i && !n.tomorrow;
           return (
             <View key={name + on} style={[s.col, i === 3 && { flex: 1.2 }, on && s.colOn]}>
-              <T maxFontSizeMultiplier={1.05} s={on ? 'bold' : undefined} style={cell}>{name}</T>
+              <T maxFontSizeMultiplier={1.15} s={on ? 'bold' : undefined} style={cell}>{name}</T>
               <View style={s.sun}><Icon n={`p${i}`} size={24 * z} color={on ? C.next : C.soft} /></View>
-              <T maxFontSizeMultiplier={1.05} style={[cell, on && { color: C.text }]}>{clock(d.begins[i])}</T>
-              <T maxFontSizeMultiplier={1.05} s="bold" style={[cell, { fontSize: 16.5 * z }]}>{clock(d.jamaah[i])}</T>
+              <T maxFontSizeMultiplier={1.15} style={[cell, on && { color: C.text }]}>{clock(d.begins[i])}</T>
+              <T maxFontSizeMultiplier={1.15} s="bold" style={[cell, { fontSize: 16.5 * z }]}>{clock(d.jamaah[i])}</T>
             </View>
           );
         })}
@@ -92,7 +92,7 @@ export default function Home({ now, open, news }) {
           </Tap>
           <View style={{ flex: 1, paddingVertical: 9 }}>
             <T s="strong" style={{ fontSize: Math.min(13.5, (width - 160) / 14), lineHeight: 17, color: C.lit }} numberOfLines={1} adjustsFontSizeToFit>The New Masjid-e-Salaam</T>
-            <T s="h2" style={{ fontSize: Math.min(20, (width - 160) / 11), lineHeight: 24, color: C.white }} numberOfLines={1} adjustsFontSizeToFit>{MOTTO}</T>
+            <T s="h2" maxFontSizeMultiplier={1.05} style={{ fontSize: Math.min(20, (width - 160) / 11), lineHeight: 24, color: C.white }} numberOfLines={1} adjustsFontSizeToFit>{MOTTO}</T>
             <View style={s.amounts}>
               {GIFTS.map(a => <Tap key={a} label={`Donate £${a}`} onPress={() => open('donate', a)} hitSlop={SLOP} style={s.amount}><T maxFontSizeMultiplier={1.05} s="bold" style={{ fontSize: 15, lineHeight: 19, color: C.lit }}>£{a}</T></Tap>)}
               <Tap label="More about The New Masjid-e-Salaam, and other amounts" onPress={() => open('build')} hitSlop={SLOP} style={s.go}><Icon n="go" size={18} color={C.ink} /></Tap>

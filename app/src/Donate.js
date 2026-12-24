@@ -47,7 +47,7 @@ export default function Donate({ start, open, news }) {
         <View style={[s.hero, short && { paddingTop: 8, paddingBottom: 12 }]}>
           <Lights building={fund === FUNDS[0]} level={given ? 1 : good ? 0.12 + 0.7 * Math.min(1.1, Math.log1p(total) / Math.log1p(100)) : 0.05} />
           <View accessibilityLiveRegion="polite" style={{ alignItems: 'center' }}>
-            <T s="h1" accessibilityRole="header" style={s.line}>{given ? 'JazakAllahu khairan' : fund.line}</T>
+            <T s="h1" maxFontSizeMultiplier={1.1} accessibilityRole="header" style={s.line}>{given ? 'JazakAllahu khairan' : fund.line}</T>
             <T style={s.sub}>{given ? `${money(aided ? total + extra(total) : total)}${per}${aided ? ' with Gift Aid' : ''} for ${aided && fund === FUNDS[0] ? 'the New Masjid' : fund.name}` : fund.sub}</T>
           </View>
           {!given && <View style={{ alignSelf: 'stretch', marginTop: 14 }}><Choice hero size={size} options={FUNDS.map(f => f.short)} value={fund.short} onChange={v => setFund(FUNDS.find(f => f.short === v))} /></View>}

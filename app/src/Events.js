@@ -33,7 +33,7 @@ export default function Events({ now, open, news }) {
         <Card style={{ padding: 10 }}>
           <View style={s.head}>
             <Tap label="Previous month" onPress={() => move(-1)} style={s.arrow}><Icon n="back" /></Tap>
-            <View style={{ flex: 1, alignItems: 'center' }}><T s="h2" accessibilityRole="header">{name}</T>{!!islamic[0] && <T style={{ lineHeight: 20 }}>{[...new Set(islamic)].join(' and ')}</T>}</View>
+            <View style={{ flex: 1, alignItems: 'center' }}><T s="h2" accessibilityRole="header">{name}</T>{!!islamic[0] && <T maxFontSizeMultiplier={1.05} style={{ lineHeight: 20, textAlign: 'center' }}>{[...new Set(islamic)].join(' and ')}</T>}</View>
             <Tap label="Next month" onPress={() => move(1)} style={s.arrow}><Icon n="on" /></Tap>
           </View>
           <View style={s.week}>{['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => <T key={d} maxFontSizeMultiplier={1.1} style={s.dow}>{d}</T>)}</View>

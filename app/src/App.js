@@ -10,6 +10,7 @@ import Home from './Home';
 import Live, { PlayingBar } from './Live';
 import More, { About, Build, Event, Notices, Reminders } from './More';
 import * as Info from './Info';
+import { Preferences } from './Preferences';
 import Times from './Times';
 import { NOTICES } from './content';
 import * as notify from './notify';
@@ -69,13 +70,13 @@ function Shell() {
     live: <Live now={now} open={open} onBack={back} />, notices: <Notices onBack={back} />, build: <Build onBack={back} open={open} />, about: <About onBack={back} />,
     reminders: <Reminders prefs={prefs} setPrefs={setPrefs} onBack={back} />, event: <Event e={page.what} onBack={back} />,
   }[page.where];
-  const Screen = page && !p && Info[page.where];
+  const Screen = page && !p && { ...Info, Preferences }[page.where];
   const screen = { home: <Home now={now} open={open} news={news} />, times: <Times now={now} open={open} news={news} start={view} />, events: <Events now={now} open={open} news={news} />, donate: <Donate start={gift} open={open} news={news} />, more: <More open={open} news={news} /> };
   return (
     <View style={s.app}>
       <StatusBar style="light" />
       {look === 'dark' && <Glow id="screen" spots={[[0, 0, 340, 0.2], [430, 560, 320, 0.16]]} />}
-      <View style={{ flex: 1 }}>{p || (Screen ? <Screen open={open} onBack={back} /> : screen[tab])}</View>
+      <View style={{ flex: 1 }}>{p || (Screen ? <Screen now={now} open={open} onBack={back} /> : screen[tab])}</View>
       {(page ? page.where !== 'live' : tab !== 'home') && <PlayingBar open={open} style={ios && { position: 'absolute', left: 16, right: 16, bottom: Math.max(bottom - 8, 14) + 70, borderRadius: 24 }} />}
       <View accessibilityRole="tablist" style={ios ? [s.pill, { bottom: Math.max(bottom - 8, 14) }] : [s.bar, { paddingBottom: bottom + 8 }]}>
         {TABS.map(([id, name]) => {

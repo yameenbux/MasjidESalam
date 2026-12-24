@@ -44,7 +44,7 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
     await p.tap1('button', 'Back'); await p.tap1('button', /The New Masjid-e-Salaam/); await p.pic('build'); await p.tap1('button', 'Back'); await p.tap1('button', /About this/); await p.pic('about');
     // Every page the menu opens, and Back returns to the same place in the menu.
     await p.tap1('button', 'Back');
-    for (const [tile, words] of [['About us', /place of worship/], ['Contact us', '01204 598095'], ['Imams\u2019 advice', 'Ask an imam'], ['Education', /closed/], ['Notification settings', 'Prayer reminders'], ['System preferences', 'Display'], ['Privacy notice', /What stays on your phone/]]) {
+    for (const [tile, words] of [['About us', /place of worship/], ['Contact us', '01204 598095'], ['Imams\u2019 advice', 'Ask an imam'], ['Education', /closed/], ['Notification settings', 'Prayer reminders'], ['System preferences', 'Appearance'], ['Privacy notice', /What stays on your phone/]]) {
       await p.tap1('button', tile); await p.sees(words); await p.pic(`info-${tile.split(/[ ,]/)[0].toLowerCase()}`); await p.tap1('button', 'Back');
     }
     const settings = p.getByText('Settings', { exact: true }), privacy = p.getByRole('button', { name: 'Privacy notice' });
@@ -59,10 +59,28 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
     phone('look', 402, 874, IOS, '2026-12-22T15:15').then(async p => {
       const bg = () => p.waitForTimeout(200).then(() => p.evaluate(() => getComputedStyle(document.body).backgroundColor)), DARK = 'rgb(11, 20, 40)', LIGHT = 'rgb(234, 237, 243)';
       assert.equal(await bg(), LIGHT); await p.emulateMedia({ colorScheme: 'dark' }); assert.equal(await bg(), DARK);
-      await p.tap1('tab', 'More'); await p.tap1('button', 'System preferences'); await p.tap1('button', 'Light'); assert.equal(await bg(), LIGHT);
+      await p.tap1('tab', 'More'); await p.tap1('button', 'System preferences'); await p.tap1('radio', 'Light'); assert.equal(await bg(), LIGHT);
       await p.reload(); await p.getByText('Fajr ends').first().waitFor(); assert.equal(await bg(), LIGHT, 'the chosen look was not remembered');
-      await p.tap1('tab', 'More'); await p.tap1('button', 'System preferences'); await p.tap1('button', 'Auto'); assert.equal(await bg(), DARK);
+      await p.tap1('tab', 'More'); await p.tap1('button', 'System preferences'); await p.tap1('radio', 'Auto'); assert.equal(await bg(), DARK);
     }),
+    // Every screen in the biggest and smallest words, on a usual and a small phone. The choice is kept, changes the prayer times too, and the slider can be slid as well as tapped.
+    ...[['big', 402, 874, 'Extra large'], ['bigsmall', 360, 640, 'Extra large'], ['tiny', 402, 874, 'Small']].map(([name, w, h, size]) => phone(name, w, h, IOS, '2026-12-22T15:15', name === 'bigsmall' ? 'dark' : 'light').then(async p => {
+      const tall = () => p.getByText('Jama\u2018ah', { exact: true }).first().evaluate(e => parseFloat(getComputedStyle(e).fontSize)), shown = () => p.getByRole('radio', { name: `${size} text` }).getAttribute('aria-checked');
+      await p.tap1('tab', 'More'); await p.tap1('button', 'System preferences'); const before = await tall();
+      await p.getByRole('radio', { name: `${size} text` }).scrollIntoViewIfNeeded();
+      if (name === 'big') { // slide from Standard to the far end
+        const a = await p.getByRole('radio', { name: 'Standard text' }).boundingBox(), z = await p.getByRole('radio', { name: 'Extra large text' }).boundingBox(), y = a.y + a.height / 2;
+        await p.mouse.move(a.x + a.width / 2, y); await p.mouse.down(); for (let i = 1; i <= 10; i++) await p.mouse.move(a.x + a.width / 2 + (z.x - a.x) * i / 10, y); await p.mouse.up();
+      } else await p.tap1('radio', `${size} text`);
+      await p.waitForTimeout(300); assert.equal(await shown(), 'true', `${name}: the text size was not picked`); const after = await tall(); assert(name === 'tiny' ? after < before : after > before * 1.25, `${name}: words went from ${before} to ${after}`); await p.pic('prefs');
+      await p.reload(); await p.getByText('Fajr ends').first().waitFor(); await p.pic('home');
+      for (const t of ['Prayer times', 'Events', 'Donate', 'More']) { await p.tap1('tab', t); await p.waitForTimeout(400); await p.pic(t.split(' ')[0].toLowerCase()); }
+      await p.tap1('button', 'System preferences'); assert.equal(await shown(), 'true', `${name}: the text size was not remembered`); await p.tap1('button', 'Back');
+      for (const [tile, pic] of [['About us', 'about'], ['Notification settings', 'notif'], ['Reminders', 'remind']]) { await p.tap1('button', tile === 'Reminders' ? 'Prayer reminders' : tile); await p.waitForTimeout(200); await p.pic(pic); await p.tap1('button', 'Back'); }
+      await p.tap1('tab', 'Prayer times'); await p.tap1('button', 'Full month'); await p.waitForTimeout(300); await p.pic('month');
+      await p.tap1('tab', 'Donate'); await p.tap1('button', /^Give £10/); await p.waitForTimeout(400); await p.pic('thanks'); await p.tap1('button', 'Add Gift Aid'); await p.waitForTimeout(400); await p.pic('gift');
+      await p.tap1('tab', 'Home'); await p.tap1('button', /Listen live/); await p.waitForTimeout(400); await p.pic('live');
+    })),
     phone('late', 402, 874, IOS, '2026-12-22T20:30').then(async p => { await p.sees('Fajr tomorrow'); await p.sees('10 hr 15 min'); await p.pic('home'); }),
     // On a computer the app is a column narrower than the window. The menu is one full-width button to a line there too.
     phone('computer', 1280, 800, IOS, '2026-12-22T15:15', 'dark').then(async p => { await p.pic('home'); for (const t of ['Prayer times', 'Events', 'Donate', 'More']) { await p.tap1('tab', t); await p.waitForTimeout(500); await p.pic(t.split(' ')[0].toLowerCase()); }

@@ -2,7 +2,7 @@ import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import { Platform, TextInput, View } from 'react-native';
 import { TRUST, money } from './content';
-import { themed } from './theme';
+import { themed, useLook } from './theme';
 import { Card, F, Icon, Key, T, Tap } from './ui';
 
 // A charity can claim 25p for each £1, rounded down to the penny.
@@ -19,7 +19,7 @@ const FIELDS = [
    gift it covers, a clear yes, and the warning about tax. `onOpen` lets the page bring the form into view.
    Nothing typed here is saved or sent: it lives in this component and goes when the screen does. */
 export function GiftAid({ total, per, onOpen, onAdd }) {
-  const { C, s } = useS();
+  const { C, s } = useS(), { grow } = useLook();
   const [form, setForm] = useState(false), [v, setV] = useState({}), [yes, setYes] = useState(false), [missing, setMissing] = useState('');
   const boxes = useRef([]), more = money(extra(total));
   // Once the form is drawn, or the page is still too short to scroll to it.
@@ -35,7 +35,7 @@ export function GiftAid({ total, per, onOpen, onAdd }) {
     <View key={id} style={half && { flex: 1 }}>
       <T s="strong" style={s.label}>{label}</T>
       <TextInput ref={r => { boxes.current[i] = r; }} accessibilityLabel={label} autoCorrect={false} autoCapitalize="words" {...p} value={v[id] || ''} onChangeText={x => { setMissing(''); setV({ ...v, [id]: id === 'code' ? x.toUpperCase() : x }); }}
-        returnKeyType={i < FIELDS.length - 1 ? 'next' : 'done'} submitBehavior={i < FIELDS.length - 1 ? 'submit' : 'blurAndSubmit'} onSubmitEditing={() => boxes.current[i + 1]?.focus()} maxFontSizeMultiplier={1.2} style={s.input} />
+        returnKeyType={i < FIELDS.length - 1 ? 'next' : 'done'} submitBehavior={i < FIELDS.length - 1 ? 'submit' : 'blurAndSubmit'} onSubmitEditing={() => boxes.current[i + 1]?.focus()} allowFontScaling={false} style={[s.input, { fontSize: 17 * Math.min(1.2, grow) }]} />
     </View>
   );
   return (
