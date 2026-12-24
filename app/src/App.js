@@ -74,7 +74,7 @@ function Shell() {
       <StatusBar style="light" />
       {look === 'dark' && <Glow id="screen" spots={[[0, 0, 340, 0.2], [430, 560, 320, 0.16]]} />}
       <View style={{ flex: 1 }}>{p || screen[tab]}</View>
-      {page?.where !== 'live' && <PlayingBar open={open} style={ios && { position: 'absolute', left: 16, right: 16, bottom: Math.max(bottom - 8, 14) + 70, borderRadius: 24 }} />}
+      {(page ? page.where !== 'live' : tab !== 'home') && <PlayingBar open={open} style={ios && { position: 'absolute', left: 16, right: 16, bottom: Math.max(bottom - 8, 14) + 70, borderRadius: 24 }} />}
       <View accessibilityRole="tablist" style={ios ? [s.pill, { bottom: Math.max(bottom - 8, 14) }] : [s.bar, { paddingBottom: bottom + 8 }]}>
         {TABS.map(([id, name]) => {
           const on = tab === id;

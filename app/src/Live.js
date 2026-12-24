@@ -1,10 +1,11 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { RADIO } from './content';
 import { STREAM, supported, toggle, useLive } from './live';
 import table from './timetable.json';
 import { NAMES, clock, next } from './times';
 import { themed } from './theme';
-import { Card, Header, Icon, Row, T, Tap, ios, web } from './ui';
+import { Card, Header, Icon, Key, Row, T, Tap, ios, web } from './ui';
+import { Wave } from './Wave';
 
 const LABEL = { off: 'Live from the masjid', connecting: 'Connecting', on: 'You are connected', failed: 'Could not connect' };
 const HINT = {
@@ -38,20 +39,25 @@ export default function Live({ now, onBack, open }) {
   );
 }
 
-// The wide bar on the home screen.
+// The player on the home screen. The button plays and stops, the rest opens the Listen live page.
+const BAR = { off: ['Hear the masjid at home', 0.7], connecting: ['Connecting', 0.25], on: ['You are connected', 1], failed: ['Could not connect', 0.1] };
 export function ListenBar({ open }) {
   const { C, s } = useS();
-  const on = useLive() === 'on';
+  const state = useLive(), on = state === 'on' || state === 'connecting', [words, level] = BAR[state];
+  const room = Math.min(useWindowDimensions().width - 307, 120); // what the longest words leave, so the wave stays put when they change
+  const link = supported ? { onPress: toggle } : web(STREAM);
   return (
-    <Tap label="Listen live" onPress={() => open('live')} style={s.bar}>
-      <View style={s.chip}><Icon n="live" color={C.ink} /></View>
-      <View style={{ flex: 1 }}><T s="h2" style={{ color: C.white, fontSize: 22.5, lineHeight: 25 }}>Listen live</T><T style={{ color: C.heroSoft, lineHeight: 21 }}>{on ? 'You are connected' : 'Hear the masjid at home'}</T></View>
-      <Icon n="on" size={20} color={C.white} />
-    </Tap>
+    <View style={s.bar}>
+      <Key label={on ? 'Stop the live broadcast' : 'Play the live broadcast'} hitSlop={8} {...link} style={s.chip}><Icon n={on ? 'stop' : 'play'} size={27} color={C.ink} fill={C.ink} /></Key>
+      <Tap label={`Listen live. ${words}`} fade={0.9} onPress={() => open('live')} style={s.open}>
+        <View style={{ flex: 1 }}><T s="h2" style={{ color: C.white, fontSize: 22.5, lineHeight: 25 }}>Listen live</T><T accessibilityLiveRegion="polite" style={{ color: C.heroSoft, lineHeight: 21 }}>{words}</T></View>
+        {room > 40 && <Wave level={level} color={C.brass} style={{ width: room }} />}
+      </Tap>
+    </View>
   );
 }
 
-// While it plays, every other screen can still stop it.
+// While it plays, every screen without a player of its own can still stop it.
 export function PlayingBar({ open, style }) {
   const { C, s } = useS();
   if (useLive() !== 'on') return null;
@@ -69,8 +75,9 @@ const useS = themed(C => ({
   play: { flex: 1, borderRadius: 70, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
   hint: { color: C.heroSoft, textAlign: 'center', maxWidth: 300, minHeight: 46 },
   next: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  bar: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 11, padding: 12, borderRadius: 20, overflow: 'hidden', backgroundColor: C.ink, borderWidth: 1, borderColor: C.hero === 'transparent' ? C.heroLine : C.ink },
+  bar: { flexDirection: 'row', alignItems: 'center', marginTop: 11, paddingLeft: 12, borderRadius: 20, backgroundColor: C.ink, borderWidth: 1, borderColor: C.hero === 'transparent' ? C.heroLine : C.ink },
   chip: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
+  open: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 14, paddingLeft: 12, paddingRight: 16, paddingVertical: 12 },
   playing: { flexDirection: 'row', alignItems: 'center', height: 48, backgroundColor: C.tint, borderWidth: 1, borderColor: C.heroLine, paddingLeft: 16, paddingRight: 4 },
   playingText: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, height: 48 },
   stop: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },

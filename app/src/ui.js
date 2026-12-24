@@ -54,9 +54,9 @@ const useT = themed(C => ({
   bold: { fontFamily: F.bold, color: C.text },
 }));
 
-export const Tap = ({ label, selected, style, children, ...p }) => (
+export const Tap = ({ label, selected, style, fade = 0.65, children, ...p }) => (
   <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={selected === undefined ? undefined : { selected }} {...p}
-    style={({ pressed }) => [style, pressed && { opacity: 0.65 }]}>{children}</Pressable>
+    style={({ pressed }) => [style, pressed && { opacity: fade }]}>{children}</Pressable>
 );
 
 // The small tap a real button gives. Android uses its own key tap, so it follows the phone's touch feedback setting. Browsers on iPhone can't do this, only the installed app can.
