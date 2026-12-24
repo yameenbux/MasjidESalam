@@ -43,3 +43,4 @@ Options A and B are original drawings. E1 to E3 reuse the lettering of A. The le
 - `logo-revamp-first-try`: turned down as too close to the original
 - `logo-revamp-second-try`: salaam lettering in the doorway, turned down as childish
 `options/logo-revamp` sets the name in Jost, under the SIL Open Font License. The mark is original.
+- `logo-revamp-lines-only`: the arch of upright lines before the name was added; liked, then developed into `options/logo-revamp`
