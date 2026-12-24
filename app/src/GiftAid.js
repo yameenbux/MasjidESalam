@@ -1,5 +1,5 @@
 import * as Haptics from 'expo-haptics';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Platform, TextInput, View } from 'react-native';
 import { TRUST, money } from './content';
 import { themed } from './theme';
@@ -22,6 +22,8 @@ export function GiftAid({ total, onOpen, onAdd }) {
   const { C, s } = useS();
   const [form, setForm] = useState(false), [v, setV] = useState({}), [yes, setYes] = useState(false), [missing, setMissing] = useState('');
   const boxes = useRef([]), more = money(extra(total));
+  // Once the form is drawn, or the page is still too short to scroll to it.
+  useEffect(() => { if (form) { const t = setTimeout(onOpen, 80); return () => clearTimeout(t); } }, [form]);
   const add = () => {
     const at = FIELDS.findIndex(({ id, ok }) => { const x = (v[id] || '').trim(); return !x || (ok && !ok(x)); });
     if (at >= 0) { setMissing(`Please add ${FIELDS[at].need}.`); boxes.current[at]?.focus(); return; }
@@ -42,7 +44,7 @@ export function GiftAid({ total, onOpen, onAdd }) {
         <T s="h2" accessibilityRole="header">{money(total)} can become {money(total + extra(total))}</T>
         <T>{form ? `Gift Aid adds ${more}. HMRC needs these details to pay it.` : `If you pay UK tax, Gift Aid adds ${more} to your gift at no cost to you.`}</T>
       </View>
-      {!form && <Key onPress={() => { setForm(true); onOpen(); }} style={s.button}><T s="bold" style={s.buttonText}>Add Gift Aid</T></Key>}
+      {!form && <Key onPress={() => { setForm(true); }} style={s.button}><T s="bold" style={s.buttonText}>Add Gift Aid</T></Key>}
       {form && <>
         <View style={{ flexDirection: 'row', gap: 10 }}>{FIELDS.slice(0, 2).map(field)}</View>
         {FIELDS.slice(2).map((f, i) => field(f, i + 2))}
