@@ -4,7 +4,7 @@ import Svg, { Path, SvgXml } from 'react-native-svg';
 import { CHARITY } from './content';
 import { WIDE } from './logo';
 import { themed } from './theme';
-import { Icon, T, Tap } from './ui';
+import { Icon, T, Tap, starRow } from './ui';
 
 // The bell opens the announcements and counts the ones not read yet.
 export function Bell({ news, open, style }) {
@@ -28,13 +28,13 @@ export function Banner({ news, open }) {
   );
 }
 
-// The end of a page: the star and the charity's details. `children` go above them.
-const STAR = 'M12.00 0.50L13.76 7.75L20.13 3.87L16.25 10.24L23.50 12.00L16.25 13.76L20.13 20.13L13.76 16.25L12.00 23.50L10.24 16.25L3.87 20.13L7.75 13.76L0.50 12.00L7.75 10.24L3.87 3.87L10.24 7.75Z';
+// The end of a page: a short row of the pattern and the charity's details. `children` go above them.
+const ROW = starRow(3, 30);
 export function Foot({ children }) {
   const { C, s } = useS();
   return (
     <View style={s.foot}>
-      <Svg width={18} height={18} viewBox="0 0 24 24"><Path d={STAR} fill={C.brass} /></Svg>
+      <Svg width={86} height={26} viewBox="-43 -13 86 26"><Path d={ROW} fill="none" stroke={C.brass} strokeWidth={1.3} /></Svg>
       {children && <T style={[s.footText, { marginTop: 6, marginBottom: 6, color: C.text }]}>{children}</T>}
       {CHARITY.map(t => <T key={t} style={s.footText}>{t}</T>)}
     </View>

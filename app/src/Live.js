@@ -27,7 +27,7 @@ export default function Live({ now, onBack, open }) {
       <Header title="Listen live" onBack={onBack} />
       <ScrollView contentContainerStyle={{ paddingBottom: ios ? 120 : 24 }} bounces={false}>
         <View style={s.hero}>
-          <PlayStar on={on} playing={state === 'on'} label={on ? 'Stop the live broadcast' : 'Play the live broadcast'} {...link} />
+          <PlayStar on={on} label={on ? 'Stop the live broadcast' : 'Play the live broadcast'} {...link} />
           <Wave level={BAR[state][1]} color={C.brass} height={56} style={s.wave} />
           <T s="h1" accessibilityLiveRegion="polite" style={{ textAlign: 'center' }}>{LABEL[state]}</T>
           <T style={s.hint}>{supported ? HINT[state] : 'Tap to open the broadcast. It is quiet between prayers.'}</T>

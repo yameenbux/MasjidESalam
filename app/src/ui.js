@@ -88,6 +88,13 @@ export const Glow = ({ id, spots }) => (
   </View>
 );
 
+// A row of the pattern's eight-pointed stars, joined by a line, as one path. Each takes `tile` across, and the middle one sits at 0,0.
+export const starRow = (count, tile) => {
+  const k = tile / 72, p = (x, y) => `${(x * k).toFixed(2)} ${(y * k).toFixed(2)}`;
+  return Array.from({ length: count }, (_, i) => (i - (count - 1) / 2) * 72).map((x, i) => `M${p(x - 20, -20)}L${p(x + 20, -20)}L${p(x + 20, 20)}L${p(x - 20, 20)}ZM${p(x, -28.2)}L${p(x + 28.2, 0)}L${p(x, 28.2)}L${p(x - 28.2, 0)}Z`
+    + (i < count - 1 ? `M${p(x + 28.2, 0)}L${p(x + 43.8, 0)}` : '')).join('');
+};
+
 // The same pattern, larger and in brass lines, fading in from the right of a dark card. `over` is the card's own colour.
 export const Stars = ({ over }) => (
   <View pointerEvents="none" style={StyleSheet.absoluteFill}>

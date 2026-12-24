@@ -92,7 +92,7 @@ export default function Times({ now, open, news, start }) {
           </Card>
         </>}
         {im?.cut && <Note>The rest of {im.name.replace(/ \d+ AH$/, '')} will show once the app has the {end.getFullYear() + 1} timetable.</Note>}
-        <Foot>{`Times from the masjid\u2019s ${YEAR} timetable\nIslamic dates depend on the moon sighting`}</Foot>
+        <Foot>{`Times from the masjid\u2019s ${YEAR} timetable`}</Foot>
       </ScrollView>
     </View>
   );
