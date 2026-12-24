@@ -12,12 +12,12 @@ const LOOKS = {
   light: {
     ...B, bg: '#EAEDF3', hero: B.navy, heroButton: '#36476D', heroLine: '#36476D', heroChoice: '#36476D', heroOn: B.white, heroOnText: B.navy, heroSoft: '#DFE4EF',
     text: B.navy, soft: '#4A5570', icon: B.navy, card: B.white, line: '#DDE1EA', rule: '#C3CADB', edge: B.navy, accent: B.navy, onAccent: B.white, accentIcon: B.brass, tint: B.navy, next: B.navy, feature: B.navy,
-    note: '#F9F0DA', noteLine: '#EED496', chip: '#D9DFEC', bar: B.white, tabIcon: B.navy, off: '#B4BBCB',
+    note: '#F9F0DA', noteLine: '#EED496', chip: '#D9DFEC', quiet: '#EFF2F7', bar: B.white, tabIcon: B.navy, off: '#B4BBCB',
   },
   dark: {
     ...B, bg: B.ink, hero: 'transparent', heroButton: '#1D2C53', heroLine: '#3C4F7D', heroChoice: '#1D2C53', heroOn: B.brass, heroOnText: B.ink, heroSoft: '#BCC5D8',
     text: B.white, soft: '#BCC5D8', icon: B.brass, card: '#1D2C53', line: '#3C4F7D', rule: '#3F507E', edge: '#BCC5D8', accent: B.brass, onAccent: B.ink, accentIcon: B.ink, tint: '#2E4372', next: B.brass, feature: B.navy,
-    note: '#2D2C35', noteLine: '#826C38', chip: '#2E4372', bar: B.navy, tabIcon: B.brass, off: '#56648A',
+    note: '#2D2C35', noteLine: '#826C38', chip: '#2E4372', quiet: '#283A66', bar: B.navy, tabIcon: B.brass, off: '#56648A',
   },
 };
 

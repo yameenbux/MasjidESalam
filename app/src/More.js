@@ -8,7 +8,7 @@ import { Tag } from './Events';
 import * as notify from './notify';
 import { NAMES, longDate } from './times';
 import { B, themed, useLook } from './theme';
-import { Brass, Button, Card, Choice, Header, Icon, Key, Note, T, Tap, ios, starRow, web } from './ui';
+import { Button, Card, Choice, Header, Icon, Key, Note, T, Tap, ios, starRow, web } from './ui';
 
 const Page = ({ title, onBack, children }) => (
   <View style={{ flex: 1 }}>
@@ -34,25 +34,25 @@ const SMALL = [
 
 // `go` opens a screen here. `href` opens a page outside the app, and shows an arrow pointing out.
 const Press = ({ name, label = name, go, href, open, ...p }) => <Key label={label} accessibilityHint={href && 'Opens outside the app'} {...(href ? web(href) : { onPress: () => open(...go) })} {...p} />;
-const Out = ({ color }) => <View style={{ position: 'absolute', top: 7, right: 7 }}><Icon n="out" size={18} color={color} /></View>;
+const Out = ({ color }) => <View style={{ position: 'absolute', top: 8, right: 8, opacity: 0.6 }}><Icon n="out" size={16} color={color} /></View>;
 const Name = p => <T s="strong" maxFontSizeMultiplier={1.15} numberOfLines={1} {...p} />;
 
 function Door({ width, tall, icon, name, ...p }) {
   const { C, s } = useS(), d = line(arch(width, tall)) + 'Z';
   return (
     <Press name={name} {...p} style={{ width, height: tall, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 15, gap: 9 }}>
-      <Svg width={width} height={tall} viewBox={`-2 -2 ${width + 4} ${tall + 4}`} style={StyleSheet.absoluteFill}><Path d={d} fill={C.card} stroke={C.brass} strokeWidth={2.5} strokeLinejoin="round" /></Svg>
+      <Svg width={width} height={tall} viewBox={`-2 -2 ${width + 4} ${tall + 4}`} style={StyleSheet.absoluteFill}><Path d={d} fill={C.card} stroke={C.brass} strokeWidth={1.6} strokeLinejoin="round" /></Svg>
       <Icon n={icon} size={tall / 4.4} color={C.icon} />
       <Name style={s.door}>{name}</Name>
     </Press>
   );
 }
 
-// The pattern across the wall, brightest behind the doors.
+// The pattern across the wall, faint enough to sit behind the doors.
 const Wall = ({ width, height }) => (
   <View pointerEvents="none" style={StyleSheet.absoluteFill}>
     <Svg width={width} height={height} viewBox={`${-width / 2} 0 ${width} ${height}`}>
-      {[-1, 0, 1, 2].map(row => <Path key={row} transform={`translate(0 ${row * 62 + 31})`} d={starRow(9, 62)} fill="none" stroke={B.brass} strokeOpacity={0.34} strokeWidth={1.1} />)}
+      {[-1, 0, 1, 2].map(row => <Path key={row} transform={`translate(0 ${row * 62 + 31})`} d={starRow(9, 62)} fill="none" stroke={B.brass} strokeOpacity={0.15} strokeWidth={1} />)}
     </Svg>
   </View>
 );
@@ -79,16 +79,16 @@ export default function More({ open, news }) {
 
           <View style={s.row}>
             <View style={s.madrasah}>
-              <View style={s.school}><T s="h2" accessibilityRole="header" maxFontSizeMultiplier={1.1} style={{ color: C.white }}>Madrasah</T><Icon n="book" size={25} color={C.white} /></View>
+              <View style={s.school}><T s="h2" accessibilityRole="header" maxFontSizeMultiplier={1.1}>Madrasah</T><View style={s.clay}><Icon n="book" size={19} color={C.white} /></View></View>
               <View style={{ gap: 7 }}>
                 {[['Join', 'Join madrasah'], ['Parent portal', 'Parent portal']].map(([short, name]) => (
-                  <Press key={name} name={name} href={link(name)} style={s.pill}><Name style={{ color: B.clay, fontSize: 15 }}>{short}</Name><Icon n="out" size={18} color={B.clay} /></Press>
+                  <Press key={name} name={name} href={link(name)} style={s.pill}><Name style={{ fontSize: 15 }}>{short}</Name><View style={{ opacity: 0.6 }}><Icon n="out" size={16} color={C.soft} /></View></Press>
                 ))}
               </View>
             </View>
             <View style={{ flex: 1, gap: GAP }}>
-              <Press name="Fajr Challenge" href={link('Fajr Challenge')} outer={{ flex: 1 }} style={[s.side, { borderWidth: 0 }]}>
-                <Brass /><Icon n="p0" size={27} color={C.ink} /><Name style={{ color: C.ink }}>Fajr Challenge</Name><Out color={C.ink} />
+              <Press name="Fajr Challenge" href={link('Fajr Challenge')} outer={{ flex: 1 }} style={s.side}>
+                <Icon n="p0" size={26} color={C.icon} /><Name>Fajr Challenge</Name><Out color={C.soft} />
               </Press>
               <Press name="Membership" href={link('Membership')} outer={{ flex: 1 }} style={s.side}>
                 <Icon n="card" size={26} color={C.icon} /><Name>Membership</Name><Out color={C.soft} />
@@ -96,9 +96,9 @@ export default function More({ open, news }) {
             </View>
           </View>
 
-          <View style={s.row}>
-            {SMALL.map(i => (
-              <Press key={i.name} {...i} open={open} outer={{ flex: 1 }} style={s.small}>
+          <View style={s.strip}>
+            {SMALL.map((i, n) => (
+              <Press key={i.name} {...i} open={open} outer={[{ flex: 1 }, n > 0 && s.split]} style={s.small}>
                 <Icon n={i.icon} size={23} color={C.icon} /><Name style={{ fontSize: Math.min(14, width / 28.5), lineHeight: 18 }}>{i.name}</Name>{i.href && <Out color={C.soft} />}
               </Press>
             ))}
@@ -207,15 +207,18 @@ const useS = themed(C => ({
   door: { fontSize: 15, lineHeight: 20 },
   tiles: { paddingHorizontal: 16, paddingTop: 14, gap: GAP },
   row: { flexDirection: 'row', gap: GAP },
-  build: { height: 124, borderRadius: 20, overflow: 'hidden', backgroundColor: B.navy, borderWidth: 1, borderColor: C.brass, padding: 15, justifyContent: 'space-between' },
+  build: { height: 124, borderRadius: 20, overflow: 'hidden', backgroundColor: B.navy, padding: 16, justifyContent: 'space-between' },
   picture: { position: 'absolute', right: 0, bottom: 0, width: 200, height: 205.4 },
   buildName: { color: C.white, lineHeight: 26 },
   see: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  madrasah: { flex: 1.08, minHeight: 156, borderRadius: 20, overflow: 'hidden', backgroundColor: B.clay, padding: 12, paddingTop: 11, justifyContent: 'space-between' },
+  madrasah: { flex: 1.08, minHeight: 156, borderRadius: 20, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line, padding: 11, justifyContent: 'space-between' },
   school: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 3 },
-  pill: { minHeight: 44, borderRadius: 13, backgroundColor: C.white, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 13, paddingRight: 10 },
+  clay: { width: 32, height: 32, borderRadius: 10, backgroundColor: B.clay, alignItems: 'center', justifyContent: 'center' },
+  pill: { minHeight: 44, borderRadius: 13, backgroundColor: C.quiet, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 13, paddingRight: 10 },
   side: { flexGrow: 1, minHeight: 73, borderRadius: 20, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line, padding: 13, paddingLeft: 14, justifyContent: 'space-between' },
-  small: { minHeight: 72, borderRadius: 18, backgroundColor: C.card, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center', gap: 6 },
+  strip: { flexDirection: 'row', borderRadius: 20, backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
+  split: { borderLeftWidth: 1, borderLeftColor: C.line },
+  small: { minHeight: 72, alignItems: 'center', justifyContent: 'center', gap: 6 },
   look: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingLeft: 6, minHeight: 48 },
   about: { alignSelf: 'center', minHeight: 44, paddingHorizontal: 14, justifyContent: 'center' },
   list: { paddingVertical: 2 },
