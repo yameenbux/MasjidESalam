@@ -1,7 +1,7 @@
 /* Colours and fonts: brand/tokens.css. Rules: brand/masjid-e-salaam-brand-guidelines.pdf */
 @font-face{font-family:"El Messiri";src:url(assets/el-messiri-latin-wght-normal.woff2);font-weight:400 700}
 @font-face{font-family:"Hanken Grotesk";src:url(assets/hanken-grotesk-latin-wght-normal.woff2);font-weight:100 900}
-:root{--brand:#16264a;--accent:#ddaa2e;--surface:#eaedf3;--ink:#0b1428;--head:"El Messiri",sans-serif}
+:root{--brand:#20325c;--accent:#ddaa2e;--surface:#eaedf3;--ink:#0b1428;--head:"El Messiri",sans-serif}
 *{box-sizing:border-box;margin:0}
 body{font-family:"Hanken Grotesk",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 #stage{position:relative;display:flex;align-items:center;justify-content:center;gap:120px;overflow:hidden;
