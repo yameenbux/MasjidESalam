@@ -95,6 +95,11 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
       await back(); await p.sees('January 2027'); await p.pic('events'); await back(); await p.sees('January 2027'); assert(Math.abs(await top('5 Tu') - was) < 4, 'the timetable did not come back to the same place'); await p.pic('times');
       await back(); await p.sees('Fajr ends'); assert.equal(await p.getByRole('button', { name: 'Back' }).count(), 0);
     }),
+    // The two dates on Home never run into each other, however long the date or big the words.
+    ...['2026-12-24', '2026-09-30', '2026-05-06'].flatMap(d => [[360, 'Extra large'], [411, 'Extra large'], [411, 'Large'], [440, 'Extra large'], [402, 'Standard']].map(([w, size]) => phone('dates', w, 874, IOS, `${d}T10:00`).then(async p => {
+      await p.evaluate(s => localStorage.setItem('size', JSON.stringify(s)), size); await p.reload(); await p.getByText('Fajr ends').first().waitFor();
+      const [a, z] = await p.getByRole('button', { name: /Open prayer times/ }).first().evaluate(e => [...e.querySelectorAll('[dir]')].slice(-2).map(x => { const r = x.getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; }));
+      assert(z[0] - a[1] >= 12 || z[2] >= a[3] - 2, `dates too close on ${d} at ${w}, ${size}: ${JSON.stringify([a, z])}`); }))),
     // On a computer the app is a column narrower than the window. The menu is one full-width button to a line there too.
     phone('computer', 1280, 800, IOS, '2026-12-22T15:15', 'dark').then(async p => { await p.pic('home'); for (const t of ['Prayer times', 'Events', 'Donate', 'More']) { await p.tap1('tab', t); await p.waitForTimeout(500); await p.pic(t.split(' ')[0].toLowerCase()); }
       const [a, b2] = await Promise.all(['Full timetable', 'Listen live'].map(n => p.getByRole('button', { name: n, exact: true }).last().boundingBox())); assert(a.x === b2.x && a.width === b2.width && a.width > 400 && b2.y >= a.y + a.height, `computer: the menu is not one button to a line ${JSON.stringify([a, b2])}`); }),

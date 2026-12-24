@@ -9,7 +9,7 @@ import { Scroll } from './place';
 import { LINKS, GIFTS, MOTTO } from './content';
 import table from './timetable.json';
 import { NAMES, ampm, clock, longDate, next, span } from './times';
-import { themed } from './theme';
+import { themed, useLook } from './theme';
 import { Brass, F, Icon, Key, Section, Stars, T, Tap, ios, web } from './ui';
 
 const GATE = arch(326, 272), GATE_D = line(GATE), GATE_LEN = length(GATE);
@@ -24,7 +24,7 @@ export default function Home({ now, open, news }) {
   const gap = Math.max(0, 24 - top); // the status bar's own space is kept outside the scrolling page
   const n = next(table, now), d = n.today;
   const date = longDate(now), islamic = d.hijri ? d.hijri.replace(' AH', '') : 'Sample times';
-  const tall = date.length * 9.6 + islamic.length * 8.4 > width - 76; // too long for one line, so the Islamic date goes underneath
+  const tall = (date.length * 9.6 + islamic.length * 8.4) * Math.max(1, Math.min(1.15, useLook().grow)) > Math.min(width, 480) - 76; // too long for one line, so the Islamic date goes underneath
   const k = Math.min(1, (Math.min(width, 430) - 32) / 338); // shrink the arch on narrow phones
   const z = Math.max(0.94, Math.min(1.08, width / 402)), cell = { fontSize: 15 * z, lineHeight: 20 * z }; // prayer times grow and shrink with the screen
   const time = `${clock(n.time)} ${ampm(n.time)}`;
