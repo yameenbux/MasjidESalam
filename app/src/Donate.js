@@ -67,7 +67,7 @@ export default function Donate({ start, open, news }) {
               </Key>;
             })}
           </View>
-          <T style={s.small}>{total > MOST ? 'For more than £10,000, please speak to the masjid.' : !per ? 'This is a prototype. No money will be taken.' : `${often.amounts && good ? `${money(total * 7)} a week, until` : 'Until'} you stop it. Prototype: no money is taken.`}</T>
+          <T style={s.small}>{total > MOST ? 'For more than £10,000, please speak to the masjid.' : !per ? 'This is a prototype. No money will be taken.' : `${often.amounts && good ? `${money(total * 7)} a week until` : 'Until'} you stop. Prototype: no money taken.`}</T>
           <Key disabled={!good} onPress={give} style={[s.pay, !good && s.wait]}><T s="bold" maxFontSizeMultiplier={1.2} numberOfLines={1} style={{ fontSize: Math.min(17, (Math.min(width, 480) - 56) / (button.length * 0.53)), color: good ? C.onAccent : C.soft }}>{button}</T></Key>
           <Key disabled={!good} onPress={give} style={[s.card, !good && { opacity: 0.45 }]}><T s="bold" style={{ fontSize: 16 }}>Pay by card</T></Key>
           <Tap label={`Giving Zakat? Call the masjid first, ${PHONE}`} {...web(call(PHONE))} style={s.zakat}><T style={[s.small, { marginTop: 0, marginBottom: 0 }]}>Giving Zakat? Call the masjid first: <T s="bold" style={{ fontSize: 14 }}>{PHONE}</T></T></Tap>
