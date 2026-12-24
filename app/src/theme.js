@@ -3,8 +3,8 @@ import { createContext, useContext, useEffect } from 'react';
 import { Appearance, Platform, StyleSheet, useColorScheme } from 'react-native';
 import { useSaved } from './store';
 
-// The brand colours, the same in both looks. `brass` is the masjid's gold and the only gold in the app. It is never used for words on white.
-export const B = { navy: '#20325C', ink: '#0B1428', brass: '#DDAA2E', white: '#fff', lit: '#DDAA2E' };
+// The brand colours, the same in both looks. `brass` is the masjid's gold and the only gold in the app. It is never used for words on white. `clay` is only for the madrasah.
+export const B = { navy: '#20325C', ink: '#0B1428', brass: '#DDAA2E', white: '#fff', lit: '#DDAA2E', clay: '#A2452B' };
 
 /* hero: the top of each screen, always dark, so words on it are always white.
    accent: buttons and whatever is chosen. next: the icon of the prayer that is next. tint: the bar shown while listening. feature: the new masjid card, navy with a brass edge, so it reads apart from the ink Listen live card above it. note: sunrise, Fridays and short notices. */
