@@ -1,41 +1,72 @@
 import { useState } from 'react';
 import { Image, Platform, ScrollView, StyleSheet, Switch, View } from 'react-native';
-import { Banner } from './Banner';
-import { ADDRESS, GIFTS, HADITH, MAP, MOTTO, NOTICES, WEBSITE } from './content';
+import { Banner, Foot } from './Banner';
+import { ADDRESS, GIFTS, HADITH, LINKS, MAP, MOTTO, NOTICES, WEBSITE } from './content';
 import { Tag } from './Events';
 import * as notify from './notify';
 import { NAMES, longDate } from './times';
 import { themed, useLook } from './theme';
-import { Button, Card, Choice, Header, Note, Row, T, ios } from './ui';
+import { Button, Card, Choice, Header, Icon, Note, T, Tap, ios, web } from './ui';
 
-const Page = ({ title, onBack, banner, children }) => (
+const Page = ({ title, onBack, children }) => (
   <View style={{ flex: 1 }}>
-    {banner || <Header title={title} onBack={onBack} />}
+    <Header title={title} onBack={onBack} />
     <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ios ? 120 : 24, gap: 12 }}>{children}</ScrollView>
   </View>
 );
 
+const link = name => LINKS.find(l => l.name === name).href;
+// `go` opens a screen here. `href` opens a page outside the app, and shows an arrow pointing out.
+const MENU = [
+  ['Prayer & community', [
+    { icon: 'events', name: 'Full prayer timetable', go: ['times', 'Month'] },
+    { icon: 'bell', name: 'Prayer reminders', go: ['reminders'] },
+    { icon: 'live', name: 'Listen live', go: ['live'] },
+    { icon: 'news', name: 'Announcements', go: ['notices'] },
+    { icon: 'p0', name: 'Fajr Challenge', href: link('Fajr Challenge') },
+  ]],
+  ['Madrasah', [
+    { icon: 'book', name: 'Join madrasah', href: link('Join madrasah') },
+    { icon: 'people', name: 'Parent portal', href: link('Parent portal') },
+  ]],
+  ['The masjid', [
+    { icon: 'build', name: 'The New Masjid-e-Salaam', go: ['build'] },
+    { icon: 'card', name: 'Membership', href: link('Membership') },
+    { icon: 'pin', name: 'Find us', sub: ADDRESS, href: MAP },
+    { icon: 'web', name: 'Website', href: WEBSITE },
+  ]],
+];
 const LOOK = { Auto: 'auto', Light: 'light', Dark: 'dark' };
-export default function More({ open, news }) {
-  const { s } = useS(), { choice, setChoice } = useLook();
+
+function Item({ icon, name, sub, go, href, open, last }) {
+  const { C, s } = useS();
   return (
-    <Page banner={<Banner news={news} open={open} />}>
-      <Card style={s.list}>
-        <Row icon="live" title="Listen live" sub="Hear the masjid at home" onPress={() => open('live')} />
-        <Row icon="bell" title="Announcements" sub="News from the masjid" onPress={() => open('notices')} />
-        <Row icon="times" title="Prayer reminders" sub="Choose which prayers" onPress={() => open('reminders')} />
-        <Row icon="build" title="The New Masjid-e-Salaam" sub="How the building is going" onPress={() => open('build')} last />
-      </Card>
-      <Card style={s.list}>
-        <Row icon="pin" title="Find us" sub={ADDRESS} href={MAP} />
-        <Row icon="web" title="Website" sub="masjidesalaam.com" href={WEBSITE} last />
-      </Card>
-      <Card style={{ gap: 10 }}>
-        <View><T s="h2" style={{ fontSize: 22.5 }}>Light or dark</T><T>Auto matches your phone’s own setting.</T></View>
-        <Choice options={Object.keys(LOOK)} value={Object.keys(LOOK).find(k => LOOK[k] === choice)} onChange={k => setChoice(LOOK[k])} />
-      </Card>
-      <Card style={s.list}><Row icon="info" title="About this prototype" sub="What works and what is an example" onPress={() => open('about')} last /></Card>
-    </Page>
+    <Tap label={sub ? `${name}, ${sub}` : name} accessibilityHint={href && 'Opens outside the app'} {...(href ? web(href) : { onPress: () => open(...go) })} style={[s.item, !last && s.line]}>
+      <View style={s.tile}><Icon n={icon} size={20} color={C.icon} /></View>
+      <View style={{ flex: 1 }}><T s="strong" style={s.name}>{name}</T>{sub && <T style={s.sub}>{sub}</T>}</View>
+      <Icon n={href ? 'out' : 'on'} size={href ? 20 : 17} color={C.soft} />
+    </Tap>
+  );
+}
+
+export default function More({ open, news }) {
+  const { C, s } = useS(), { choice, setChoice } = useLook();
+  const heading = name => <T accessibilityRole="header" s="bold" style={s.heading}>{name}</T>;
+  return (
+    <View style={{ flex: 1 }}>
+      <Banner news={news} open={open} />
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 2, paddingBottom: ios ? 112 : 16 }}>
+        {MENU.map(([name, items]) => <View key={name}>{heading(name)}{items.map((item, i) => <Item key={item.name} {...item} open={open} last={i === items.length - 1} />)}</View>)}
+        {heading('This app')}
+        <View style={[s.item, s.line]}>
+          <View style={s.tile}><Icon n="look" size={20} color={C.icon} /></View>
+          <T s="strong" numberOfLines={1} style={[s.name, { flex: 1 }]}>Display</T>
+          <View style={{ width: 204, flexDirection: 'row' }}><Choice slim options={Object.keys(LOOK)} value={Object.keys(LOOK).find(k => LOOK[k] === choice)} onChange={k => setChoice(LOOK[k])} /></View>
+        </View>
+        <Item icon="info" name="About this prototype" go={['about']} open={open} last />
+        <Foot />
+      </ScrollView>
+    </View>
   );
 }
 
@@ -126,9 +157,14 @@ export const About = ({ onBack }) => (
 );
 
 const useS = themed(C => ({
+  heading: { fontSize: 13, lineHeight: 18, letterSpacing: 1.3, textTransform: 'uppercase', color: C.soft, marginTop: 20, marginBottom: 4 },
+  item: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 56, paddingVertical: 8 },
+  tile: { width: 38, height: 38, borderRadius: 11, backgroundColor: C.chip, alignItems: 'center', justifyContent: 'center' },
+  name: { fontSize: 17 },
+  sub: { fontSize: 14, lineHeight: 19 },
   list: { paddingVertical: 2 },
   switch: { flexDirection: 'row', alignItems: 'center', minHeight: 58 },
-  line: { borderBottomWidth: 1, borderBottomColor: C.line },
+  line: { borderBottomWidth: 1, borderBottomColor: C.rule },
   photo: { height: 300, borderRadius: 20, overflow: 'hidden', borderWidth: 1, borderColor: C.line },
   // Taller than its frame and pinned to the bottom, so the whole building shows and only sky is cut.
   fill: { position: 'absolute', bottom: 0, left: 0, width: '100%', height: 380 },
