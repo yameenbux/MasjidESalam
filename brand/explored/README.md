@@ -41,3 +41,5 @@ Options A and B are original drawings. E1 to E3 reuse the lettering of A. The le
 `options/salaam-in-nastaliq` is adapted from the typeface Noto Nastaliq Urdu, with the name set in Marcellus. Both are under the SIL Open Font License.
 `options/katibeh-and-mirza` is adapted from the typefaces Katibeh and Mirza, with the name set in Marcellus. All are under the SIL Open Font License.
 - `logo-revamp-first-try`: turned down as too close to the original
+- `logo-revamp-second-try`: salaam lettering in the doorway, turned down as childish
+`options/logo-revamp` sets the name in Jost, under the SIL Open Font License. The mark is original.
