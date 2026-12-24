@@ -42,5 +42,6 @@ Options A and B are original drawings. E1 to E3 reuse the lettering of A. The le
 `options/katibeh-and-mirza` is adapted from the typefaces Katibeh and Mirza, with the name set in Marcellus. All are under the SIL Open Font License.
 - `logo-revamp-first-try`: turned down as too close to the original
 - `logo-revamp-second-try`: salaam lettering in the doorway, turned down as childish
-`options/logo-revamp` sets the name in Jost, under the SIL Open Font License. The mark is original.
+`options/logo-revamp`: the arch is original. The Arabic is adapted from Noto Nastaliq Urdu, Mirza and Katibeh, and the name is set in Jost, all under the SIL Open Font License.
 - `logo-revamp-lines-only`: the arch of upright lines before the name was added; liked, then developed into `options/logo-revamp`
+- `logo-revamp-kufic`: the same arch with square Kufic lettering; lettering style turned down
