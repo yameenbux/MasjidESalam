@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Image, Platform, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import { Banner } from './Banner';
 import { ADDRESS, GIFTS, HADITH, MAP, MOTTO, NOTICES, WEBSITE } from './content';
 import { Tag } from './Events';
 import * as notify from './notify';
@@ -7,18 +8,18 @@ import { NAMES, longDate } from './times';
 import { themed, useLook } from './theme';
 import { Button, Card, Choice, Header, Note, Row, T, ios } from './ui';
 
-const Page = ({ title, onBack, children }) => (
+const Page = ({ title, onBack, banner, children }) => (
   <View style={{ flex: 1 }}>
-    <Header title={title} onBack={onBack} />
+    {banner || <Header title={title} onBack={onBack} />}
     <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ios ? 120 : 24, gap: 12 }}>{children}</ScrollView>
   </View>
 );
 
 const LOOK = { Auto: 'auto', Light: 'light', Dark: 'dark' };
-export default function More({ open }) {
+export default function More({ open, news }) {
   const { s } = useS(), { choice, setChoice } = useLook();
   return (
-    <Page title="More">
+    <Page banner={<Banner news={news} open={open} />}>
       <Card style={s.list}>
         <Row icon="live" title="Listen live" sub="Hear the masjid at home" onPress={() => open('live')} />
         <Row icon="bell" title="Announcements" sub="News from the masjid" onPress={() => open('notices')} />

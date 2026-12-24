@@ -28,14 +28,14 @@ export function Banner({ news, open }) {
   );
 }
 
-// The end of a page: a short row of the pattern and the charity's details. `children` go above them.
-const ROW = starRow(3, 30);
+// The end of a page: one star from the pattern and the charity's details. `children` go above them.
+const SHAPE = starRow(1, 36);
 export function Foot({ children }) {
   const { C, s } = useS();
   return (
     <View style={s.foot}>
-      <Svg width={86} height={26} viewBox="-43 -13 86 26"><Path d={ROW} fill="none" stroke={C.brass} strokeWidth={1.3} /></Svg>
-      {children && <T style={[s.footText, { marginTop: 6, marginBottom: 6, color: C.text }]}>{children}</T>}
+      <Svg width={30} height={30} viewBox="-15 -15 30 30" style={{ marginBottom: 8 }}><Path d={SHAPE} fill="none" stroke={C.brass} strokeWidth={1.4} /></Svg>
+      {children && <T style={[s.footText, { marginBottom: 6, color: C.text }]}>{children}</T>}
       {CHARITY.map(t => <T key={t} style={s.footText}>{t}</T>)}
     </View>
   );

@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { FUNDS, GIFTS } from './content';
 import { themed } from './theme';
+import { Banner } from './Banner';
 import { Button, Card, F, Header, Icon, Note, T, Tap, ios } from './ui';
 
 const AMOUNTS = [...GIFTS, 100];
 
 // A walk-through only. There is no payment code in this app: nothing here can take money.
-export default function Donate({ start, open }) {
+export default function Donate({ start, open, news }) {
   const { C, s } = useS();
   const [step, setStep] = useState('amount'), [fund, setFund] = useState(0), [amount, setAmount] = useState(10), [other, setOther] = useState('');
   useEffect(() => { if (start) { setStep('amount'); setFund(0); setAmount(start.amount); setOther(''); } }, [start]);
@@ -15,11 +16,11 @@ export default function Donate({ start, open }) {
   const ways = [ios ? 'Apple Pay' : 'Google Pay', 'Card'];
   return (
     <View style={{ flex: 1 }}>
-      <Header title={{ amount: 'Donate', pay: 'How to pay', done: 'Thank you' }[step]} onBack={step === 'pay' ? () => setStep('amount') : undefined} />
+      {step === 'pay' ? <Header title="How to pay" onBack={() => setStep('amount')} /> : <Banner news={news} open={open} />}
       <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets contentContainerStyle={{ padding: 16, paddingBottom: ios ? 120 : 24, gap: 12 }}>
         {step !== 'done' && <Note>This is a prototype. No money will be taken.</Note>}
         {step === 'amount' && <>
-          <T s="h2">What is it for?</T>
+          <T s="h2">Donate to</T>
           <Card style={{ paddingVertical: 2 }}>
             {FUNDS.map(([name, sub], i) => (
               <Tap key={name} selected={fund === i} onPress={() => setFund(i)} style={[s.fund, i === 0 && s.line]}>
@@ -58,7 +59,7 @@ export default function Donate({ start, open }) {
 const money = n => `£${n % 1 ? n.toFixed(2) : n.toLocaleString('en-GB')}`;
 
 const useS = themed(C => ({
-  fund: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 68 },
+  fund: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 68, paddingVertical: 10 },
   line: { borderBottomWidth: 1, borderBottomColor: C.line },
   radio: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: C.soft, alignItems: 'center', justifyContent: 'center' },
   grid: { flexDirection: 'row', gap: 8 },

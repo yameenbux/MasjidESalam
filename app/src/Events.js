@@ -4,11 +4,12 @@ import { events } from './content';
 import table from './timetable.json';
 import { MONTHS, day, key, longDate } from './times';
 import { themed } from './theme';
-import { Card, Header, Icon, T, Tap, ios } from './ui';
+import { Banner } from './Banner';
+import { Card, Icon, T, Tap, ios } from './ui';
 
 export const Tag = ({ many }) => <View style={useS().s.tag}><T s="strong" style={{ fontSize: 14, lineHeight: 20 }}>{many ? 'Examples' : 'Example'}</T></View>;
 
-export default function Events({ now, open }) {
+export default function Events({ now, open, news }) {
   const { C, s } = useS();
   const all = events(now), today = key(now);
   // Open on the month of the next event, so the first thing you see is never an empty calendar.
@@ -27,7 +28,7 @@ export default function Events({ now, open }) {
   while (cells.length % 7) cells.push(0);
   return (
     <View style={{ flex: 1 }}>
-      <Header title="Events" />
+      <Banner news={news} open={open} />
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ios ? 120 : 24, gap: 12 }}>
         <Card style={{ padding: 10 }}>
           <View style={s.head}>

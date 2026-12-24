@@ -68,7 +68,7 @@ function Shell() {
     live: <Live now={now} open={open} onBack={back} />, notices: <Notices onBack={back} />, build: <Build onBack={back} open={open} />, about: <About onBack={back} />,
     reminders: <Reminders prefs={prefs} setPrefs={setPrefs} onBack={back} />, event: <Event e={page.what} onBack={back} />,
   }[page.where];
-  const screen = { home: <Home now={now} open={open} news={news} />, times: <Times now={now} open={open} news={news} start={view} />, events: <Events now={now} open={open} />, donate: <Donate start={gift} open={open} />, more: <More open={open} /> };
+  const screen = { home: <Home now={now} open={open} news={news} />, times: <Times now={now} open={open} news={news} start={view} />, events: <Events now={now} open={open} news={news} />, donate: <Donate start={gift} open={open} news={news} />, more: <More open={open} news={news} /> };
   return (
     <View style={s.app}>
       <StatusBar style="light" />
