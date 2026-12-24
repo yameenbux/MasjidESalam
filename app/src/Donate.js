@@ -5,26 +5,33 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { ClipPath, Defs, Image as SvgImage, Path, RadialGradient, Rect, Stop, SvgXml } from 'react-native-svg';
 import { arch, length, line } from './arch';
 import { Banner, Foot } from './Banner';
-import { FUNDS, GIFTS, HADITH, money } from './content';
+import { FUNDS, GIFTS, HADITH, OFTEN, PHONE, call, money } from './content';
 import { GiftAid, extra } from './GiftAid';
 import LOGO from './logo';
 import { B, themed } from './theme';
-import { Card, Choice, F, Key, T, ios, starRow } from './ui';
+import { Card, Choice, F, Key, T, Tap, ios, starRow, web } from './ui';
 
-const AMOUNTS = [...GIFTS, 100], MOST = 10000;
+const USUAL = [...GIFTS, 100], MOST = 10000;
 
 // A walk-through only. There is no payment code in this app: nothing here can take money.
 export default function Donate({ start, open, news }) {
-  const { C, s } = useS();
-  const [fund, setFund] = useState(FUNDS[0]), [text, setText] = useState('10'), [given, setGiven] = useState(false), [aided, setAided] = useState(false);
-  const input = useRef(null), page = useRef(null), below = useRef(0), pop = useRef(new Animated.Value(1)).current;
+  const { C, s } = useS(), { width, height } = useWindowDimensions(), short = height < 700;
+  const [fund, setFund] = useState(FUNDS[0]), [often, setOften] = useState(OFTEN[0]), [text, setText] = useState('10'), [given, setGiven] = useState(false), [aided, setAided] = useState(false);
+  const input = useRef(null), page = useRef(null), below = useRef(0), before = useRef('10'), pop = useRef(new Animated.Value(1)).current;
   const other = () => { setText(''); input.current?.focus(); };
   useEffect(() => {
     if (!start) return;
-    setGiven(false); setAided(false); setFund(FUNDS[0]);
+    setGiven(false); setAided(false); setFund(FUNDS[0]); setOften(OFTEN[0]);
     start.amount === 'other' ? other() : setText(String(start.amount));
   }, [start]);
-  const total = Number(text) || 0, good = total >= 1 && total <= MOST, listed = AMOUNTS.includes(total);
+  const { per, amounts = USUAL } = often, total = Number(text) || 0, good = total >= 1 && total <= MOST, listed = amounts.includes(total), size = Math.min(15, (Math.min(width, 440) - 42) / 25);
+  // Daily starts at £1, so nobody turns a £35 gift into £245 a week by accident. Leaving Daily brings the old amount back.
+  const change = name => {
+    const next = OFTEN.find(o => o.name === name);
+    if (next.amounts && !often.amounts) { before.current = text; setText('1'); } else if (!next.amounts && often.amounts) setText(before.current);
+    input.current?.blur(); setOften(next);
+  };
+  const button = good ? `Give ${money(total)}${per} with ${ios ? 'Apple' : 'Google'} Pay` : 'Choose an amount';
   const pick = a => {
     input.current?.blur(); setText(String(a)); pop.setValue(0.9);
     Animated.spring(pop, { toValue: 1, speed: 20, bounciness: 12, useNativeDriver: Platform.OS !== 'web' }).start();
@@ -37,40 +44,42 @@ export default function Donate({ start, open, news }) {
     <View style={{ flex: 1 }}>
       <Banner news={news} open={open} />
       <ScrollView ref={page} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets bounces={false} overScrollMode="never" contentContainerStyle={{ paddingBottom: ios ? 112 : 20 }}>
-        <View style={s.hero}>
+        <View style={[s.hero, short && { paddingTop: 8, paddingBottom: 12 }]}>
           <Lights building={fund === FUNDS[0]} level={given ? 1 : good ? 0.12 + 0.7 * Math.min(1.1, Math.log1p(total) / Math.log1p(100)) : 0.05} />
           <View accessibilityLiveRegion="polite" style={{ alignItems: 'center' }}>
             <T s="h1" accessibilityRole="header" style={s.line}>{given ? 'JazakAllahu khairan' : fund.line}</T>
-            <T style={s.sub}>{given ? `${money(aided ? total + extra(total) : total)}${aided ? ' with Gift Aid' : ''} for ${aided ? fund.short : fund.name}` : fund.sub}</T>
+            <T style={s.sub}>{given ? `${money(aided ? total + extra(total) : total)}${per}${aided ? ' with Gift Aid' : ''} for ${aided && fund === FUNDS[0] ? 'the New Masjid' : fund.name}` : fund.sub}</T>
           </View>
-          {!given && <View style={{ alignSelf: 'stretch', marginTop: 14 }}><Choice hero options={FUNDS.map(f => f.short)} value={fund.short} onChange={v => setFund(FUNDS.find(f => f.short === v))} /></View>}
+          {!given && <View style={{ alignSelf: 'stretch', marginTop: 14 }}><Choice hero size={size} options={FUNDS.map(f => f.short)} value={fund.short} onChange={v => setFund(FUNDS.find(f => f.short === v))} /></View>}
         </View>
 
-        {!given && <View style={s.form}>
+        {!given && <View style={[s.form, short && { paddingTop: 8 }]}>
+          <Choice size={size} options={OFTEN.map(o => o.name)} value={often.name} onChange={change} />
           <Animated.View style={{ transform: [{ scale: pop }] }}>
-            <TextInput ref={input} accessibilityLabel="Amount in pounds" value={text && `£${text}`} placeholder="£0" placeholderTextColor={C.soft} inputMode="decimal" maxLength={9} selectTextOnFocus maxFontSizeMultiplier={1.1} style={s.total}
+            <TextInput ref={input} accessibilityLabel="Amount in pounds" value={text && `£${text}`} placeholder="£0" placeholderTextColor={C.soft} inputMode="decimal" maxLength={9} selectTextOnFocus maxFontSizeMultiplier={1.1} style={[s.total, short && { height: 52, fontSize: 44 }]}
               onChangeText={v => setText(v.replace(/[^\d.]/g, '').replace(/^(\d*\.?\d{0,2}).*$/, '$1'))} />
           </Animated.View>
           <View style={s.amounts}>
-            {[...AMOUNTS, 'Other'].map(a => {
+            {[...amounts, 'Other'].map(a => {
               const on = a === 'Other' ? !listed : a === total;
               return <Key key={`${a}${on}`} outer={{ flex: 1 }} selected={on} onPress={() => (a === 'Other' ? other() : pick(a))} style={[s.amount, on && s.on]}>
                 <T s="bold" maxFontSizeMultiplier={1.1} style={{ fontSize: a === 'Other' ? 15 : 17, color: on ? C.onAccent : C.text }}>{a === 'Other' ? a : `£${a}`}</T>
               </Key>;
             })}
           </View>
-          <T style={s.small}>{total > MOST ? 'For more than £10,000, please speak to the masjid.' : 'This is a prototype. No money will be taken.'}</T>
-          <Key disabled={!good} onPress={give} style={[s.pay, !good && s.wait]}><T s="bold" maxFontSizeMultiplier={1.2} style={{ fontSize: 17, color: good ? C.onAccent : C.soft }}>{good ? `Give ${money(total)} with ${ios ? 'Apple' : 'Google'} Pay` : 'Choose an amount'}</T></Key>
+          <T style={s.small}>{total > MOST ? 'For more than £10,000, please speak to the masjid.' : !per ? 'This is a prototype. No money will be taken.' : `${often.amounts && good ? `${money(total * 7)} a week, until` : 'Until'} you stop it. Prototype: no money is taken.`}</T>
+          <Key disabled={!good} onPress={give} style={[s.pay, !good && s.wait]}><T s="bold" maxFontSizeMultiplier={1.2} numberOfLines={1} style={{ fontSize: Math.min(17, (Math.min(width, 480) - 56) / (button.length * 0.53)), color: good ? C.onAccent : C.soft }}>{button}</T></Key>
           <Key disabled={!good} onPress={give} style={[s.card, !good && { opacity: 0.45 }]}><T s="bold" style={{ fontSize: 16 }}>Pay by card</T></Key>
+          <Tap label={`Giving Zakat? Call the masjid first, ${PHONE}`} {...web(call(PHONE))} style={s.zakat}><T style={[s.small, { marginTop: 0, marginBottom: 0 }]}>Giving Zakat? Call the masjid first: <T s="bold" style={{ fontSize: 14 }}>{PHONE}</T></T></Tap>
           <Foot>In the finished app, donations go straight to the masjid’s own account.</Foot>
         </View>}
 
         {given && <View onLayout={e => { below.current = e.nativeEvent.layout.y; }} style={[s.form, { paddingTop: 16, gap: 12 }]}>
-          {!aided && <GiftAid total={total} onOpen={() => page.current?.scrollTo({ y: below.current, animated: true })} onAdd={() => { input.current?.blur(); setAided(true); page.current?.scrollTo({ y: 0, animated: true }); }} />}
+          {!aided && <GiftAid total={total} per={per} onOpen={() => page.current?.scrollTo({ y: below.current, animated: true })} onAdd={() => { input.current?.blur(); setAided(true); page.current?.scrollTo({ y: 0, animated: true }); }} />}
           {aided && fund === FUNDS[0] && <Card style={{ gap: 6 }}><T style={{ color: C.text }}>“{HADITH[0]}”</T><T s="strong">{HADITH[1]}</T></Card>}
-          <T style={[s.small, { marginTop: 4, marginBottom: 4 }]}>In the finished app, your {money(total)} would now be with the masjid{aided ? `, and it could claim the extra ${money(extra(total))}` : ''}. This is a prototype, so no money was taken.</T>
+          <T style={[s.small, { marginTop: 4, marginBottom: 4 }]}>In the finished app, {per ? `your ${money(total)}${per} would now be set up, and you could stop it here at any time` : `your ${money(total)} would now be with the masjid`}{aided ? `${per ? '. The masjid' : ', and it'} could claim the extra ${money(extra(total))}${per ? ' each time' : ''}` : ''}. This is a prototype, so no money was taken.</T>
           <Key onPress={() => open('home')} style={[s.pay, !aided && s.quiet]}><T s="bold" style={{ fontSize: 17, color: aided ? C.onAccent : C.text }}>Done</T></Key>
-          {aided && <T style={[s.small, { color: C.soft }]}>If you pay tax at the higher or additional rate, you can claim some back too. Include this gift in your Self Assessment.</T>}
+          {aided && <T style={[s.small, { color: C.soft }]}>If you pay tax at the higher or additional rate, you can claim some back too. Include {per ? 'these gifts' : 'this gift'} in your Self Assessment.</T>}
         </View>}
       </ScrollView>
     </View>
@@ -94,7 +103,7 @@ function Lights({ level, building }) {
     Animated.timing(lit, { toValue: level, duration: still.current ? 0 : level === 1 ? 1100 : 650, easing: Easing.out(Easing.cubic), useNativeDriver: false }).start();
   }, [level]);
   // Smaller on a shorter screen, so the button to give is in view without scrolling.
-  const k = Math.max(0.5, Math.min(1, 1 - (810 - height + top + bottom) / H)), box = `${-PAD} ${-PAD} ${W + 2 * PAD} ${H + PAD}`, size = { width: (W + 2 * PAD) * k, height: (H + PAD) * k };
+  const k = Math.max(0.3, Math.min(1, 1 - (830 - height + top + bottom) / H)), box = `${-PAD} ${-PAD} ${W + 2 * PAD} ${H + PAD}`, size = { width: (W + 2 * PAD) * k, height: (H + PAD) * k };
   const shade = lit.interpolate({ inputRange: [0, 1], outputRange: [0.82, 0] });
   return (
     <View style={size} accessible accessibilityRole="image" accessibilityLabel={building ? 'The New Masjid-e-Salaam at night. It gets brighter as you give more.' : 'The masjid’s logo. It gets brighter as you give more.'}>
@@ -125,8 +134,8 @@ const useS = themed(C => ({
   logo: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 22 },
   line: { fontSize: 27, lineHeight: 33, marginTop: 10, textAlign: 'center' },
   sub: { color: C.heroSoft, textAlign: 'center' },
-  form: { paddingHorizontal: 16, paddingTop: 8 },
-  total: { height: 68, padding: 0, textAlign: 'center', fontFamily: F.head, fontSize: 54, color: C.text, ...(Platform.OS === 'web' && { outlineStyle: 'none' }) },
+  form: { paddingHorizontal: 16, paddingTop: 12 },
+  total: { height: 64, marginTop: 4, padding: 0, textAlign: 'center', fontFamily: F.head, fontSize: 54, color: C.text, ...(Platform.OS === 'web' && { outlineStyle: 'none' }) },
   amounts: { flexDirection: 'row', gap: 8 },
   amount: { height: 48, borderRadius: 24, backgroundColor: C.card, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
   on: { backgroundColor: C.accent, borderColor: C.accent },
@@ -134,5 +143,6 @@ const useS = themed(C => ({
   pay: { height: 54, borderRadius: 27, backgroundColor: C.accent, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   wait: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
   quiet: { backgroundColor: 'transparent', borderWidth: 1, borderColor: C.edge },
+  zakat: { minHeight: 44, justifyContent: 'center' },
   card: { height: 48, marginTop: 4, alignItems: 'center', justifyContent: 'center' },
 }));

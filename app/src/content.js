@@ -30,8 +30,14 @@ export const MOTTO = 'A reward that outlives you', GIFTS = [5, 10, 35];
 export const HADITH = ['When a man dies, his acts come to an end, but three, recurring charity, or knowledge (by which people) benefit, or a pious child, who prays for him.', 'Sahih Muslim 1631'];
 // `line` is the headline on the Donate page.
 export const FUNDS = [
-  { name: 'The New Masjid-e-Salaam', short: 'The New Masjid', line: MOTTO, sub: 'Phase 5 of the building work' },
-  { name: 'Masjid Lillah', short: 'Masjid Lillah', line: 'Look after your masjid', sub: 'The day-to-day running of the masjid' },
+  { name: 'The New Masjid-e-Salaam', short: 'New Masjid', line: MOTTO, sub: 'Phase 5 of the building work' },
+  { name: 'the General fund', short: 'General', line: 'Look after your masjid', sub: 'Bills, upkeep and the day-to-day running' },
+  { name: 'Sadaqah', short: 'Sadaqah', line: 'Every gift counts', sub: 'Voluntary charity, in any amount' },
+  { name: 'Masjid Lillah', short: 'Lillah', line: 'For the sake of Allah', sub: 'A gift to support the masjid and its work' },
+];
+// How often a gift is taken. `per` finishes "£10 …". Daily gifts have their own, smaller amounts.
+export const OFTEN = [
+  { name: 'One-off', per: '' }, { name: 'Daily', per: ' a day', amounts: [1, 2, 5, 10] }, { name: 'Fridays', per: ' every Friday' }, { name: 'Monthly', per: ' a month' },
 ];
 
 // From masjidesalaam.com and the 2026 timetable.

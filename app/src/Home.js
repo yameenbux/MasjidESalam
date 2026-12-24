@@ -1,7 +1,7 @@
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { ClipPath, Defs, Image as SvgImage, Path, SvgXml } from 'react-native-svg';
-import LOGO from './logo';
+import { MARK } from './logo';
 import { arch, length, line } from './arch';
 import { Bell, Foot } from './Banner';
 import { ListenBar } from './Live';
@@ -32,7 +32,7 @@ export default function Home({ now, open, news }) {
     <ScrollView style={C.hero !== 'transparent' && { backgroundColor: C.bg }} contentContainerStyle={{ paddingBottom: ios ? 112 : 20 }} bounces={false} overScrollMode="never">
       <View style={[s.hero, { paddingTop: gap + 66 }]}>
         <View style={[s.logo, { top: gap + (ios ? 0 : 4) }]} accessible accessibilityRole="image" accessibilityLabel="Masjid-e-Salaam, Bolton">
-          <SvgXml xml={LOGO} width={77.8} height={90} />
+          <SvgXml xml={MARK} width={60} height={72} />
         </View>
         <Bell news={news} open={open} style={{ position: 'absolute', right: 16, top: gap + 14 }} />
         <View style={{ width: 338 * k, height: 280 * k }}>

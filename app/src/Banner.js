@@ -2,7 +2,7 @@ import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path, SvgXml } from 'react-native-svg';
 import { CHARITY } from './content';
-import { WIDE } from './logo';
+import { MARK } from './logo';
 import { themed } from './theme';
 import { Icon, T, Tap, starRow } from './ui';
 
@@ -22,7 +22,7 @@ export function Banner({ news, open }) {
   const { s } = useS(), { top } = useSafeAreaInsets();
   return (
     <View style={[s.banner, { paddingTop: top + 10 }]}>
-      <View accessible accessibilityRole="image" accessibilityLabel="Masjid-e-Salaam, Bolton"><SvgXml xml={WIDE} width={226} height={52.9} /></View>
+      <View accessible accessibilityRole="image" accessibilityLabel="Masjid-e-Salaam, Bolton"><SvgXml xml={MARK} width={45} height={54} /></View>
       <Bell news={news} open={open} />
     </View>
   );

@@ -155,14 +155,14 @@ export function Section({ title, tag }) {
 }
 
 // Two or three choices side by side.
-// `hero` is for one that sits on the dark top of a screen, `slim` for two on one line.
-export function Choice({ options, value, onChange, hero, slim }) {
+// `hero` is for one that sits on the dark top of a screen, `slim` for two on one line, and `size` sets smaller words when there are four.
+export function Choice({ options, value, onChange, hero, slim, size }) {
   const { C, s: u } = useU();
   return <View style={[u.choice, slim && u.slim, hero && { backgroundColor: C.heroChoice, borderColor: C.heroLine }]}>
     {options.map(o => {
       const on = o === value;
       return <Tap key={o + on} selected={on} onPress={() => onChange(o)} hitSlop={slim && { top: 6, bottom: 6 }} style={[u.option, slim && { minHeight: 32 }, on && { backgroundColor: hero ? C.heroOn : C.accent }]}>
-        <T s="strong" maxFontSizeMultiplier={slim ? 1.1 : 1.3} style={{ ...(slim && { fontSize: 14, lineHeight: 19 }), color: on ? (hero ? C.heroOnText : C.onAccent) : hero ? C.white : C.text }}>{o}</T>
+        <T s="strong" maxFontSizeMultiplier={slim ? 1.1 : 1.3} style={{ ...(slim && { fontSize: 14, lineHeight: 19 }), ...(size && { fontSize: size }), color: on ? (hero ? C.heroOnText : C.onAccent) : hero ? C.white : C.text }}>{o}</T>
       </Tap>;
     })}
   </View>;
