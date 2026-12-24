@@ -42,21 +42,6 @@ export const Contact = ({ onBack }) => (
   </Page>
 );
 
-export const Life = ({ open, onBack }) => (
-  <Page title="Birth, marriage & death" onBack={onBack}>
-    <Part title="When someone dies"><T>Once the medical examiner’s office confirms you can, register the death within 5 days. The register office then gives you the certificate needed for the burial.</T></Part>
-    <Part title="Marriage"><T>A nikah on its own is not usually a legal marriage in England. Most couples also need a civil marriage at a register office.</T></Part>
-    <Part title="A new baby"><T>Register the birth within 42 days, at a register office or sometimes at the hospital.</T></Part>
-    <Rows items={reach(open, 'Birth, marriage or death')} />
-    <Rows items={[
-      { icon: 'web', title: 'What to do after a death', sub: 'GOV.UK', href: 'https://www.gov.uk/after-a-death' },
-      { icon: 'web', title: 'Getting married', sub: 'GOV.UK', href: 'https://www.gov.uk/marriages-civil-partnerships' },
-      { icon: 'web', title: 'Register a birth', sub: 'GOV.UK', href: 'https://www.gov.uk/register-birth' },
-    ]} />
-    <Wait>which of these services it offers, and a number that families can ring at any hour after a death.</Wait>
-  </Page>
-);
-
 export const Imams = ({ open, onBack }) => (
   <Page title="Imams’ advice" onBack={onBack}>
     <Part title="Ask an imam"><T>For questions about your faith, family or daily life. Please leave out private details until you are speaking to someone.</T></Part>
@@ -75,14 +60,6 @@ export const Education = ({ onBack }) => (
       { icon: 'book', title: 'Application page', href: link('Join madrasah') },
     ]} />
     <Wait>class times, ages and fees, and any classes for adults.</Wait>
-  </Page>
-);
-
-export const Vacancies = ({ open, onBack }) => (
-  <Page title="Vacancies" onBack={onBack}>
-    <Part title="Work with us"><T>There are no vacancies in the app yet. When the masjid adds one, it will show here.</T></Part>
-    <Rows items={reach(open, 'Vacancies')} />
-    <Wait>any jobs or volunteer roles it would like to show.</Wait>
   </Page>
 );
 

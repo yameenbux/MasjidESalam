@@ -3,7 +3,7 @@ import { Image, Platform, ScrollView, StyleSheet, Switch, View, useWindowDimensi
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 import { arch, line } from './arch';
 import { Banner, Foot } from './Banner';
-import { ADDRESS, GIFTS, HADITH, LINKS, MAP, MOTTO, NOTICES, SOCIAL, WEBSITE } from './content';
+import { ADDRESS, GIFTS, HADITH, LINKS, MAP, MOTTO, NOTICES, SOCIAL } from './content';
 import { Tag } from './Events';
 import * as notify from './notify';
 import { NAMES, longDate } from './times';
@@ -36,14 +36,10 @@ const MENU = [
     { icon: 'phone', name: 'Contact us', go: ['Contact'] },
     { icon: 'card', name: 'Membership', href: link('Membership') },
     { icon: 'pin', name: 'Find us', label: `Find us, ${ADDRESS}`, href: MAP },
-    { icon: 'news', name: 'Announcements', go: ['notices'] },
-    { icon: 'web', name: 'Website', href: WEBSITE },
   ]],
   ['Our services', [
-    { icon: 'donate', name: 'Birth, marriage & death', go: ['Life'] },
     { icon: 'chat', name: 'Imams\u2019 advice', go: ['Imams'] },
     { icon: 'cap', name: 'Education', go: ['Education'] },
-    { icon: 'work', name: 'Vacancies', go: ['Vacancies'] },
   ]],
   ['Settings', [
     { icon: 'bell', name: 'Notification settings', go: ['Notifications'] },
