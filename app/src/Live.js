@@ -1,4 +1,5 @@
-import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Scroll } from './place';
 import { RADIO } from './content';
 import { PlayStar } from './PlayStar';
 import { STREAM, supported, toggle, useLive } from './live';
@@ -25,7 +26,7 @@ export default function Live({ now, onBack, open }) {
   return (
     <View style={{ flex: 1 }}>
       <Header title="Listen live" onBack={onBack} />
-      <ScrollView contentContainerStyle={{ paddingBottom: ios ? 120 : 24 }} bounces={false}>
+      <Scroll contentContainerStyle={{ paddingBottom: ios ? 120 : 24 }} bounces={false}>
         <View style={s.hero}>
           <PlayStar on={on} label={on ? 'Stop the live broadcast' : 'Play the live broadcast'} {...link} />
           <Wave level={BAR[state][1]} color={C.brass} height={56} style={s.wave} />
@@ -37,7 +38,7 @@ export default function Live({ now, onBack, open }) {
           <Card style={{ paddingVertical: 2 }}><Row icon="bell" title="Remind me before jama‘ah" sub="So you do not miss the start" onPress={() => open('reminders')} last /></Card>
           <T style={{ textAlign: 'center' }}>Radio receiver: <T s="strong">{RADIO}</T></T>
         </View>
-      </ScrollView>
+      </Scroll>
     </View>
   );
 }

@@ -1,7 +1,7 @@
 import { useFonts } from 'expo-font';
 import * as Splash from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, BackHandler, Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import Donate from './Donate';
@@ -13,6 +13,7 @@ import * as Info from './Info';
 import { Preferences } from './Preferences';
 import Times from './Times';
 import { NOTICES } from './content';
+import { Place, go, tabOf } from './place';
 import * as notify from './notify';
 import { useSaved } from './store';
 import table from './timetable.json';
@@ -41,43 +42,37 @@ function useNow() {
 function Shell() {
   const { C, s } = useS();
   const { look } = useLook(), now = useNow(), { bottom } = useSafeAreaInsets();
-  const [tab, setTab] = useState('home'), [page, setPage] = useState(null), [gift, setGift] = useState(null), [view, setView] = useState(null);
+  const [trail, setTrail] = useState([{ id: 0, where: 'home', keep: {} }]), steps = useRef(1), here = trail.at(-1), tab = tabOf(trail);
   const [prefs, setPrefs, ready] = useSaved('reminders', { on: [false, false, false, false, false], before: 10 });
   const [read, setRead, readReady] = useSaved('read', []);
   const today = now.toDateString();
   useEffect(() => { if (ready) notify.schedule(table, prefs).catch(() => {}); }, [ready, prefs, today]);
 
   const open = useCallback((where, what) => {
-    if (TABS.some(([id]) => id === where)) {
-      setPage(null); setTab(where);
-      setView(where === 'times' ? what : null);
-      if (where === 'donate' && what) setGift({ amount: what });
-    } else setPage(from => ({ where, what, from })); // `from` is where Back returns to
+    const step = { id: steps.current++, where, what, keep: {} };
+    setTrail(t => go(t, step));
     if (where === 'notices') setRead(NOTICES.map(n => n.id));
   }, []);
-  const back = useCallback(() => setPage(p => p?.from ?? null), []);
+  // The Back button on every page, and an Android phone's own back.
+  const back = useCallback(() => { if (here.keep.undo) here.keep.undo(); else setTrail(t => (t.length > 1 ? t.slice(0, -1) : t)); }, [here]);
   useEffect(() => {
-    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (page) return back(), true;
-      if (tab !== 'home') return setTab('home'), true;
-      return false;
-    });
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => (trail.length > 1 || here.keep.undo ? (back(), true) : false));
     return () => sub.remove();
-  }, [page, tab]);
+  }, [trail, back]);
 
   const news = readReady ? NOTICES.filter(n => !read.includes(n.id)) : [];
-  const p = page && {
+  const screen = {
+    home: <Home now={now} open={open} news={news} />, times: <Times now={now} open={open} news={news} start={here.what} />, events: <Events now={now} open={open} news={news} />, donate: <Donate start={here.what} open={open} news={news} />, more: <More open={open} news={news} />,
     live: <Live now={now} open={open} onBack={back} />, notices: <Notices onBack={back} />, build: <Build onBack={back} open={open} />, about: <About onBack={back} />,
-    reminders: <Reminders prefs={prefs} setPrefs={setPrefs} onBack={back} />, event: <Event e={page.what} onBack={back} />,
-  }[page.where];
-  const Screen = page && !p && { ...Info, Preferences }[page.where];
-  const screen = { home: <Home now={now} open={open} news={news} />, times: <Times now={now} open={open} news={news} start={view} />, events: <Events now={now} open={open} news={news} />, donate: <Donate start={gift} open={open} news={news} />, more: <More open={open} news={news} /> };
+    reminders: <Reminders prefs={prefs} setPrefs={setPrefs} onBack={back} />, event: <Event e={here.what} onBack={back} />,
+  }[here.where];
+  const Screen = { ...Info, Preferences }[here.where];
   return (
     <View style={s.app}>
       <StatusBar style="light" />
       {look === 'dark' && <Glow id="screen" spots={[[0, 0, 340, 0.2], [430, 560, 320, 0.16]]} />}
-      <View style={{ flex: 1 }}>{p || (Screen ? <Screen now={now} open={open} onBack={back} /> : screen[tab])}</View>
-      {(page ? page.where !== 'live' : tab !== 'home') && <PlayingBar open={open} style={ios && { position: 'absolute', left: 16, right: 16, bottom: Math.max(bottom - 8, 14) + 70, borderRadius: 24 }} />}
+      <View style={{ flex: 1 }}><Place.Provider key={here.id} value={{ keep: here.keep, back }}>{screen || <Screen now={now} open={open} onBack={back} />}</Place.Provider></View>
+      {here.where !== 'live' && here.where !== 'home' && <PlayingBar open={open} style={ios && { position: 'absolute', left: 16, right: 16, bottom: Math.max(bottom - 8, 14) + 70, borderRadius: 24 }} />}
       <View accessibilityRole="tablist" style={ios ? [s.pill, { bottom: Math.max(bottom - 8, 14) }] : [s.bar, { paddingBottom: bottom + 8 }]}>
         {TABS.map(([id, name]) => {
           const on = tab === id;

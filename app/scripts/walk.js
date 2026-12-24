@@ -82,6 +82,19 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
       await p.tap1('tab', 'Home'); await p.tap1('button', /Listen live/); await p.waitForTimeout(400); await p.pic('live');
     })),
     phone('late', 402, 874, IOS, '2026-12-22T20:30').then(async p => { await p.sees('Fajr tomorrow'); await p.sees('10 hr 15 min'); await p.pic('home'); }),
+    // Back goes the way they came, to each page as it was left, and through the steps inside Donate. Home is the start, so it has none.
+    phone('back', 402, 874, IOS, '2026-12-22T15:15').then(async p => {
+      const back = () => p.tap1('button', 'Back').then(() => p.waitForTimeout(250)), top = n => p.getByText(n, { exact: true }).first().evaluate(e => e.getBoundingClientRect().y);
+      assert.equal(await p.getByRole('button', { name: 'Back' }).count(), 0, 'Home should have no Back');
+      await p.tap1('button', 'Full timetable'); await p.tap1('button', 'Next month'); await p.sees('January 2027'); await p.mouse.move(200, 500); await p.mouse.wheel(0, 300); await p.waitForTimeout(300); const was = await top('5 Tu');
+      await p.tap1('tab', 'Events'); await p.tap1('button', 'Next month'); await p.sees('January 2027'); await p.tap1('tab', 'Donate'); await p.tap1('button', 'Sadaqah'); await p.tap1('button', '£35');
+      await p.tap1('tab', 'More'); await p.tap1('button', 'About us'); await p.tap1('button', /The New Masjid-e-Salaam/); await p.tap1('button', '£5'); await p.sees('A reward that outlives you');
+      await back(); await p.sees('Phase 5', { exact: false }).catch(() => {}); await back(); await p.sees(/place of worship/); await back(); await p.sees('Madrasah'); await back();
+      await p.sees('Every gift counts'); await p.tap1('button', /^Give £35/); await p.sees('JazakAllahu khairan'); await p.tap1('button', 'Add Gift Aid'); await p.sees('Postcode');
+      await back(); assert.equal(await p.getByText('Postcode').count(), 0); await p.sees('JazakAllahu khairan'); await back(); await p.sees('Every gift counts'); await p.pic('donate');
+      await back(); await p.sees('January 2027'); await p.pic('events'); await back(); await p.sees('January 2027'); assert(Math.abs(await top('5 Tu') - was) < 4, 'the timetable did not come back to the same place'); await p.pic('times');
+      await back(); await p.sees('Fajr ends'); assert.equal(await p.getByRole('button', { name: 'Back' }).count(), 0);
+    }),
     // On a computer the app is a column narrower than the window. The menu is one full-width button to a line there too.
     phone('computer', 1280, 800, IOS, '2026-12-22T15:15', 'dark').then(async p => { await p.pic('home'); for (const t of ['Prayer times', 'Events', 'Donate', 'More']) { await p.tap1('tab', t); await p.waitForTimeout(500); await p.pic(t.split(' ')[0].toLowerCase()); }
       const [a, b2] = await Promise.all(['Full timetable', 'Listen live'].map(n => p.getByRole('button', { name: n, exact: true }).last().boundingBox())); assert(a.x === b2.x && a.width === b2.width && a.width > 400 && b2.y >= a.y + a.height, `computer: the menu is not one button to a line ${JSON.stringify([a, b2])}`); }),

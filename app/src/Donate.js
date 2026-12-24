@@ -1,8 +1,9 @@
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Platform, ScrollView, StyleSheet, TextInput, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Platform, StyleSheet, TextInput, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { ClipPath, Defs, Image as SvgImage, Path, RadialGradient, Rect, Stop, SvgXml } from 'react-native-svg';
+import { Scroll, useKept, useStep } from './place';
 import { arch, length, line } from './arch';
 import { Banner, Foot } from './Banner';
 import { FUNDS, GIFTS, HADITH, OFTEN, PHONE, call, money } from './content';
@@ -16,14 +17,12 @@ const USUAL = [...GIFTS, 100], MOST = 10000;
 // A walk-through only. There is no payment code in this app: nothing here can take money.
 export default function Donate({ start, open, news }) {
   const { C, s } = useS(), { width, height } = useWindowDimensions(), short = height < 700;
-  const [fund, setFund] = useState(FUNDS[0]), [often, setOften] = useState(OFTEN[0]), [text, setText] = useState('10'), [given, setGiven] = useState(false), [aided, setAided] = useState(false);
+  const [fund, setFund] = useKept('fund', FUNDS[0]), [often, setOften] = useKept('often', OFTEN[0]), [text, setText] = useKept('text', start === 'other' ? '' : String(start ?? 10)), [given, setGiven] = useKept('given', false), [aided, setAided] = useKept('aided', false), [form, setForm] = useState(false);
   const input = useRef(null), page = useRef(null), below = useRef(0), before = useRef('10'), pop = useRef(new Animated.Value(1)).current;
   const other = () => { setText(''); input.current?.focus(); };
-  useEffect(() => {
-    if (!start) return;
-    setGiven(false); setAided(false); setFund(FUNDS[0]); setOften(OFTEN[0]);
-    start.amount === 'other' ? other() : setText(String(start.amount));
-  }, [start]);
+  useEffect(() => { if (start === 'other' && !text) input.current?.focus(); }, []);
+  // Back goes from the Gift Aid form to the thank you, and from there to choosing an amount, before it leaves the page.
+  useStep(form ? () => setForm(false) : given ? () => { setGiven(false); setAided(false); page.current?.scrollTo({ y: 0, animated: false }); } : null);
   const { per, amounts = USUAL } = often, total = Number(text) || 0, good = total >= 1 && total <= MOST, listed = amounts.includes(total), size = Math.min(15, (Math.min(width, 440) - 42) / 25);
   // Daily starts at £1, so nobody turns a £35 gift into £245 a week by accident. Leaving Daily brings the old amount back.
   const change = name => {
@@ -43,7 +42,7 @@ export default function Donate({ start, open, news }) {
   return (
     <View style={{ flex: 1 }}>
       <Banner news={news} open={open} />
-      <ScrollView ref={page} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets bounces={false} overScrollMode="never" contentContainerStyle={{ paddingBottom: ios ? 112 : 20 }}>
+      <Scroll ref={page} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets bounces={false} overScrollMode="never" contentContainerStyle={{ paddingBottom: ios ? 112 : 20 }}>
         <View style={[s.hero, short && { paddingTop: 8, paddingBottom: 12 }]}>
           <Lights building={fund === FUNDS[0]} level={given ? 1 : good ? 0.12 + 0.7 * Math.min(1.1, Math.log1p(total) / Math.log1p(100)) : 0.05} />
           <View accessibilityLiveRegion="polite" style={{ alignItems: 'center' }}>
@@ -75,13 +74,13 @@ export default function Donate({ start, open, news }) {
         </View>}
 
         {given && <View onLayout={e => { below.current = e.nativeEvent.layout.y; }} style={[s.form, { paddingTop: 16, gap: 12 }]}>
-          {!aided && <GiftAid total={total} per={per} onOpen={() => page.current?.scrollTo({ y: below.current, animated: true })} onAdd={() => { input.current?.blur(); setAided(true); page.current?.scrollTo({ y: 0, animated: true }); }} />}
+          {!aided && <GiftAid form={form} setForm={setForm} total={total} per={per} onOpen={() => page.current?.scrollTo({ y: below.current, animated: true })} onAdd={() => { input.current?.blur(); setForm(false); setAided(true); page.current?.scrollTo({ y: 0, animated: true }); }} />}
           {aided && fund === FUNDS[0] && <Card style={{ gap: 6 }}><T style={{ color: C.text }}>“{HADITH[0]}”</T><T s="strong">{HADITH[1]}</T></Card>}
           <T style={[s.small, { marginTop: 4, marginBottom: 4 }]}>In the finished app, {per ? `your ${money(total)}${per} would now be set up, and you could stop it here at any time` : `your ${money(total)} would now be with the masjid`}{aided ? `${per ? '. The masjid' : ', and it'} could claim the extra ${money(extra(total))}${per ? ' each time' : ''}` : ''}. This is a prototype, so no money was taken.</T>
           <Key onPress={() => open('home')} style={[s.pay, !aided && s.quiet]}><T s="bold" style={{ fontSize: 17, color: aided ? C.onAccent : C.text }}>Done</T></Key>
           {aided && <T style={[s.small, { color: C.soft }]}>If you pay tax at the higher or additional rate, you can claim some back too. Include {per ? 'these gifts' : 'this gift'} in your Self Assessment.</T>}
         </View>}
-      </ScrollView>
+      </Scroll>
     </View>
   );
 }

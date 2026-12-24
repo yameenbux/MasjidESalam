@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Scroll, useKept } from './place';
 import { events } from './content';
 import table from './timetable.json';
 import { MONTHS, day, key, longDate } from './times';
@@ -13,8 +13,8 @@ export default function Events({ now, open, news }) {
   const { C, s } = useS();
   const all = events(now), today = key(now);
   // Open on the month of the next event, so the first thing you see is never an empty calendar.
-  const [month, setMonth] = useState(() => { const d = (all.find(e => key(e.date) >= today) || { date: now }).date; return new Date(d.getFullYear(), d.getMonth(), 1); });
-  const [picked, setPicked] = useState(null);
+  const [month, setMonth] = useKept('month', () => { const d = (all.find(e => key(e.date) >= today) || { date: now }).date; return new Date(d.getFullYear(), d.getMonth(), 1); });
+  const [picked, setPicked] = useKept('picked', null);
   const inMonth = all.filter(e => key(e.date).slice(0, 7) === key(month).slice(0, 7));
   const days = new Set(inMonth.map(e => e.date.getDate()));
   const coming = inMonth.filter(e => key(e.date) >= today);
@@ -29,7 +29,7 @@ export default function Events({ now, open, news }) {
   return (
     <View style={{ flex: 1 }}>
       <Banner news={news} open={open} />
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ios ? 120 : 24, gap: 12 }}>
+      <Scroll contentContainerStyle={{ padding: 16, paddingBottom: ios ? 120 : 24, gap: 12 }}>
         <Card style={{ padding: 10 }}>
           <View style={s.head}>
             <Tap label="Previous month" onPress={() => move(-1)} style={s.arrow}><Icon n="back" /></Tap>
@@ -67,7 +67,7 @@ export default function Events({ now, open, news }) {
           </Tap>
         ))}
         <T>These events are examples. The masjid adds its own here.</T>
-      </ScrollView>
+      </Scroll>
     </View>
   );
 }

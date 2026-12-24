@@ -1,10 +1,11 @@
-import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { ClipPath, Defs, Image as SvgImage, Path, SvgXml } from 'react-native-svg';
 import { MARK } from './logo';
 import { arch, length, line } from './arch';
 import { Bell, Foot } from './Banner';
 import { ListenBar } from './Live';
+import { Scroll } from './place';
 import { LINKS, GIFTS, MOTTO } from './content';
 import table from './timetable.json';
 import { NAMES, ampm, clock, longDate, next, span } from './times';
@@ -29,7 +30,7 @@ export default function Home({ now, open, news }) {
   const time = `${clock(n.time)} ${ampm(n.time)}`;
   return (
     <View style={{ flex: 1, paddingTop: top, backgroundColor: C.hero }}>
-    <ScrollView style={C.hero !== 'transparent' && { backgroundColor: C.bg }} contentContainerStyle={{ paddingBottom: ios ? 112 : 20 }} bounces={false} overScrollMode="never">
+    <Scroll style={C.hero !== 'transparent' && { backgroundColor: C.bg }} contentContainerStyle={{ paddingBottom: ios ? 112 : 20 }} bounces={false} overScrollMode="never">
       <View style={[s.hero, { paddingTop: gap + 66 }]}>
         <View style={[s.logo, { top: gap + (ios ? 0 : 4) }]} accessible accessibilityRole="image" accessibilityLabel="Masjid-e-Salaam, Bolton">
           <SvgXml xml={MARK} width={60} height={72} />
@@ -112,7 +113,7 @@ export default function Home({ now, open, news }) {
 
         <Foot />
       </View>
-    </ScrollView>
+    </Scroll>
     </View>
   );
 }

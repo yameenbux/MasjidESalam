@@ -1,8 +1,9 @@
-import { useRef, useState } from 'react';
-import { Image, Platform, ScrollView, StyleSheet, Switch, View, useWindowDimensions } from 'react-native';
+import { useState } from 'react';
+import { Image, Platform, StyleSheet, Switch, View, useWindowDimensions } from 'react-native';
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 import { arch, line } from './arch';
 import { Banner, Foot } from './Banner';
+import { Scroll } from './place';
 import { ADDRESS, GIFTS, HADITH, LINKS, MAP, MOTTO, NOTICES, SOCIAL } from './content';
 import { Tag } from './Events';
 import * as notify from './notify';
@@ -13,7 +14,7 @@ import { Button, Card, Choice, Header, Icon, Key, Note, T, Tap, ios, web } from 
 export const Page = ({ title, onBack, children }) => (
   <View style={{ flex: 1 }}>
     <Header title={title} onBack={onBack} />
-    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ios ? 120 : 24, gap: 12 }}>{children}</ScrollView>
+    <Scroll contentContainerStyle={{ padding: 16, paddingBottom: ios ? 120 : 24, gap: 12 }}>{children}</Scroll>
   </View>
 );
 
@@ -63,14 +64,13 @@ function Tile({ icon, name, label = name, go, href, open }) {
   );
 }
 
-let left = 0; // how far down the menu was, so Back returns to the same place
 export default function More({ open, news }) {
-  const { C, s } = useS(), list = useRef(null), placed = useRef(false), { width } = useWindowDimensions();
+  const { C, s } = useS(), { width } = useWindowDimensions();
   const heading = name => <T s="h2" accessibilityRole="header" maxFontSizeMultiplier={1.2} style={s.heading}>{name}</T>;
   return (
     <View style={{ flex: 1 }}>
       <Banner news={news} open={open} />
-      <ScrollView ref={list} scrollEventThrottle={32} onScroll={e => { if (placed.current) left = e.nativeEvent.contentOffset.y; }} onContentSizeChange={() => { if (!placed.current) { list.current?.scrollTo({ y: left, animated: false }); placed.current = true; } }} contentContainerStyle={{ padding: 16, paddingBottom: ios ? 112 : 16 }}>
+      <Scroll contentContainerStyle={{ padding: 16, paddingBottom: ios ? 112 : 16 }}>
         <Key label="The New Masjid-e-Salaam" onPress={() => open('build')} style={s.build}>
           <Image source={require('../assets/new-masjid.jpg')} style={s.picture} />
           <Svg style={s.picture}><Defs><LinearGradient id="intophoto" x1="0" y1="0" x2="1" y2="0"><Stop offset="0" stopColor={B.navy} stopOpacity="1" /><Stop offset="0.42" stopColor={B.navy} stopOpacity="0" /></LinearGradient></Defs><Rect width="100%" height="100%" fill="url(#intophoto)" /></Svg>
@@ -87,7 +87,7 @@ export default function More({ open, news }) {
           {SOCIAL.map(i => <Key key={i.name} label={i.name} accessibilityHint="Opens outside the app" {...web(i.href)} outer={{ flex: 1 }} style={s.account}><Icon n={i.icon} size={23} color={C.icon} /></Key>)}
         </View>
         <Foot end={<Tap label="Powered by MasjidOne" {...web('https://masjidone.co.uk')} style={s.maker}><T style={s.makerText}>Powered by <T s="strong" style={s.makerText}>MasjidOne</T></T></Tap>} />
-      </ScrollView>
+      </Scroll>
     </View>
   );
 }

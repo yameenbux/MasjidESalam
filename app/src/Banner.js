@@ -3,6 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path, SvgXml } from 'react-native-svg';
 import { CHARITY } from './content';
 import { MARK } from './logo';
+import { useBack } from './place';
 import { themed } from './theme';
 import { Icon, T, Tap, starRow } from './ui';
 
@@ -17,11 +18,12 @@ export function Bell({ news, open, style }) {
   );
 }
 
-// The logo and bell across the top of a screen. It sits outside the scrolling part, so it never moves.
+// Back, the logo and the bell across the top of a screen. It sits outside the scrolling part, so it never moves.
 export function Banner({ news, open }) {
-  const { s } = useS(), { top } = useSafeAreaInsets();
+  const { C, s } = useS(), { top } = useSafeAreaInsets(), back = useBack();
   return (
     <View style={[s.banner, { paddingTop: top + 10 }]}>
+      <Tap label="Back" onPress={back} hitSlop={8} style={s.bell}><Icon n="back" color={C.white} /></Tap>
       <View accessible accessibilityRole="image" accessibilityLabel="Masjid-e-Salaam, Bolton"><SvgXml xml={MARK} width={45} height={54} /></View>
       <Bell news={news} open={open} />
     </View>

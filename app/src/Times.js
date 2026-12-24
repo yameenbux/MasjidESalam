@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react';
-import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useRef } from 'react';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Scroll, useKept } from './place';
 import table from './timetable.json';
 import { ARABIC, DAYS, MONTHS, NAMES, addDays, ampm, clock, current, day, hijriMonths, key, longDate } from './times';
 import { Banner, Foot } from './Banner';
@@ -17,7 +18,7 @@ const SAMPLE = 'Sample times. These are the 2026 times, shown until the app has 
 export default function Times({ now, open, news, start }) {
   const { C, s } = useS(), top = useRef(null), { width } = useWindowDimensions();
   const { grow } = useLook(), cell = [s.cell, { width: 82 * Math.max(1, Math.min(1.15, grow)) }]; // wide enough for ‘12:45 pm’ on one line
-  const [view, setView] = useState(start === 'Month' ? VIEWS[2] : VIEWS[0]), [show, setShow] = useState('Jama\u2018ah'), [offset, setOffset] = useState(0);
+  const [view, setView] = useKept('view', start === 'Month' ? VIEWS[2] : VIEWS[0]), [show, setShow] = useKept('show', 'Jama\u2018ah'), [offset, setOffset] = useKept('offset', 0);
   const [calendar, setCalendar] = useSaved('calendar', 'Gregorian');
   const month = view === VIEWS[2], hijri = calendar === 'Hijri';
   // Which Islamic month today is in. -1 once we are past the timetable; then the Gregorian month shows, with a note.
@@ -42,7 +43,7 @@ export default function Times({ now, open, news, start }) {
   return (
     <View style={{ flex: 1 }}>
       <Banner news={news} open={open} />
-      <ScrollView ref={top} contentContainerStyle={{ padding: 16, paddingBottom: ios ? 120 : 24, gap: 12 }}>
+      <Scroll ref={top} contentContainerStyle={{ padding: 16, paddingBottom: ios ? 120 : 24, gap: 12 }}>
         <View style={s.date}>
           <Tap label={month ? 'Previous month' : 'Previous day'} disabled={first} onPress={() => move(-1)} style={[s.arrow, first && s.off]}><Icon n="back" size={22} /></Tap>
           <View style={s.day}>
@@ -94,7 +95,7 @@ export default function Times({ now, open, news, start }) {
         </>}
         {im?.cut && <Note>The rest of {im.name.replace(/ \d+ AH$/, '')} will show once the app has the {end.getFullYear() + 1} timetable.</Note>}
         <Foot>{`Times from the masjid\u2019s ${YEAR} timetable`}</Foot>
-      </ScrollView>
+      </Scroll>
     </View>
   );
 }

@@ -18,9 +18,9 @@ const FIELDS = [
 /* Offered after the gift, so it never slows the giving down. HMRC needs a name, a home address, the charity's name, which
    gift it covers, a clear yes, and the warning about tax. `onOpen` lets the page bring the form into view.
    Nothing typed here is saved or sent: it lives in this component and goes when the screen does. */
-export function GiftAid({ total, per, onOpen, onAdd }) {
+export function GiftAid({ form, setForm, total, per, onOpen, onAdd }) {
   const { C, s } = useS(), { grow } = useLook();
-  const [form, setForm] = useState(false), [v, setV] = useState({}), [yes, setYes] = useState(false), [missing, setMissing] = useState('');
+  const [v, setV] = useState({}), [yes, setYes] = useState(false), [missing, setMissing] = useState('');
   const boxes = useRef([]), more = money(extra(total));
   // Once the form is drawn, or the page is still too short to scroll to it.
   useEffect(() => { if (form) { const t = setTimeout(onOpen, 80); return () => clearTimeout(t); } }, [form]);
