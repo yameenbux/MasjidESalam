@@ -1,20 +1,21 @@
-import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import table from './timetable.json';
 import { ARABIC, DAYS, MONTHS, NAMES, addDays, ampm, clock, current, day, hijriMonths, key, longDate } from './times';
+import { Banner, Foot } from './Banner';
 import { useSaved } from './store';
 import { themed } from './theme';
-import { Card, Choice, F, Header, Icon, Note, Row, Section, T, Tap, ios } from './ui';
+import { Card, Choice, F, Icon, Note, Row, Section, T, Tap, ios } from './ui';
 
-const ISLAMIC = hijriMonths(table), CALENDARS = ['Gregorian', 'Hijri'];
+const ISLAMIC = hijriMonths(table), CALENDARS = ['Gregorian', 'Hijri'], YEAR = Object.keys(table)[0].slice(0, 4);
 // The table's rows, with sunrise in its place after Fajr: [name, Arabic, which prayer].
 const ROWS = NAMES.flatMap((n, i) => [[n, ARABIC[i], i], ...(i ? [] : [['Sunrise', 'الشروق', -1]])]);
 const VIEWS = ['Today', 'Next Jumu\u2018ah', 'Full month'];
 const short = d => `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`;
 const SAMPLE = 'Sample times. These are the 2026 times, shown until the app has the timetable for this year.';
 
-export default function Times({ now, open, start }) {
-  const { C, s } = useS();
+export default function Times({ now, open, news, start }) {
+  const { C, s } = useS(), top = useRef(null), { width } = useWindowDimensions();
   const [view, setView] = useState(start === 'Month' ? VIEWS[2] : VIEWS[0]), [show, setShow] = useState('Jama\u2018ah'), [offset, setOffset] = useState(0);
   const [calendar, setCalendar] = useSaved('calendar', 'Gregorian');
   const month = view === VIEWS[2], hijri = calendar === 'Hijri';
@@ -30,15 +31,17 @@ export default function Times({ now, open, start }) {
   const swap = v => { setCalendar(v); if (month) setOffset(0); };
   const first = !!im && !ISLAMIC[thisMonth + offset - 1], last = !!im && !ISLAMIC[thisMonth + offset + 1];
   const count = im ? im.days : new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(), end = addDays(date, count - 1);
-  // The chosen calendar leads and the other sits under it.
-  const lead = im ? im.name : month ? `${MONTHS[date.getMonth()]} ${date.getFullYear()}` : hijri && d.hijri ? d.hijri : longDate(date);
+  // A day is named first, with both dates under it. For a month, the chosen calendar leads and the other sits under it.
+  const name = ['Yesterday', 'Today', 'Tomorrow'][offset + 1] || DAYS[date.getDay()];
+  const dates = [`${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`, d.hijri?.replace(' AH', '')].filter(Boolean);
+  const lead = im ? im.name : month ? `${MONTHS[date.getMonth()]} ${date.getFullYear()}` : name;
   const under = im ? `${short(date)} to ${short(end)} ${end.getFullYear()}`
     : month ? [...new Set([d, day(table, end)].map(x => x.hijri?.replace(/^\d+ | \d+ AH$/g, '')).filter(Boolean))].join(' and ')
-    : hijri && d.hijri ? longDate(date) : d.hijri;
+    : dates.join(dates.join().length * 7.4 > width - 150 ? '\n' : ' · ');
   return (
     <View style={{ flex: 1 }}>
-      <Header title="Prayer times"><View style={{ marginTop: 8 }}><Choice hero options={CALENDARS} value={calendar} onChange={swap} /></View></Header>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ios ? 120 : 24, gap: 12 }}>
+      <Banner news={news} open={open} />
+      <ScrollView ref={top} contentContainerStyle={{ padding: 16, paddingBottom: ios ? 120 : 24, gap: 12 }}>
         <View style={s.date}>
           <Tap label={month ? 'Previous month' : 'Previous day'} disabled={first} onPress={() => move(-1)} style={[s.arrow, first && s.off]}><Icon n="back" size={22} /></Tap>
           <View style={s.day}>
@@ -52,11 +55,14 @@ export default function Times({ now, open, start }) {
         </View>
         {d.sample && <Note>{SAMPLE}{hijri && ' Islamic dates will show then too.'}</Note>}
 
-        {month ? <Month date={date} count={count} hijri={!!im} now={now} show={show} setShow={setShow} /> : <>
+        {month ? <Month date={date} count={count} hijri={!!im} now={now} show={show}>
+          <Choice slim options={CALENDARS} value={calendar} onChange={swap} />
+          <Choice slim options={['Jama\u2018ah', 'Begins']} value={show} onChange={setShow} />
+        </Month> : <>
           {d.ramadan && <Note><T s="bold">Sehri ends {clock(d.ramadan.sehri)} am</T>{'     '}<T s="bold">Iftar {clock(d.ramadan.iftar)} pm</T></Note>}
           {date.getDay() === 5 && <Note>On Fridays, Jumu‘ah is prayed in place of Zuhr. Its time will show here once confirmed.</Note>}
           <View>
-            <Section title={offset === 0 ? 'Today' : offset === 1 ? 'Tomorrow' : offset === -1 ? 'Yesterday' : DAYS[date.getDay()]} tag="Beginning & jama‘ah" />
+            <Section title={name} tag="Beginning & jama‘ah" />
             <Card style={s.table}>
               <View style={[s.row, { minHeight: 34 }]}><T maxFontSizeMultiplier={1.05} style={[s.top, { flex: 1 }]}>PRAYER</T><T maxFontSizeMultiplier={1.05} style={[s.top, s.cell]}>BEGINNING</T><T maxFontSizeMultiplier={1.05} style={[s.top, s.cell]}>JAMA‘AH</T></View>
               {ROWS.map(([name, arabic, i], k) => {
@@ -79,19 +85,23 @@ export default function Times({ now, open, start }) {
               })}
             </Card>
           </View>
-          <Card style={{ paddingVertical: 2 }}><Row icon="bell" title="Remind me before jama‘ah" sub="Choose which prayers" onPress={() => open('reminders')} last /></Card>
-          <T>Jama‘ah times may change if the masjid needs to. Islamic dates depend on the moon sighting.</T>
+          <T style={{ paddingHorizontal: 4 }}>Maghrib jama‘ah is prayed as soon as its time begins. Jama‘ah times may change if the masjid needs to.</T>
+          <Card style={{ paddingVertical: 2 }}>
+            <Row tile icon="events" title="Full prayer timetable" sub={`All of ${YEAR}, month by month`} onPress={() => { change(VIEWS[2]); top.current?.scrollTo({ y: 0, animated: false }); }} />
+            <Row tile icon="bell" title="Prayer reminders" sub="Be reminded before each jama‘ah" onPress={() => open('reminders')} last />
+          </Card>
         </>}
         {im?.cut && <Note>The rest of {im.name.replace(/ \d+ AH$/, '')} will show once the app has the {end.getFullYear() + 1} timetable.</Note>}
+        <Foot>{`Times from the masjid\u2019s ${YEAR} timetable\nIslamic dates depend on the moon sighting`}</Foot>
       </ScrollView>
     </View>
   );
 }
 
-function Month({ date, count, hijri, now, show, setShow }) {
+function Month({ date, count, hijri, now, show, children }) {
   const { C, s } = useS();
   return <>
-    <Choice options={['Jama\u2018ah', 'Begins']} value={show} onChange={setShow} />
+    <View style={s.choices}>{children}</View>
     <Card style={{ paddingHorizontal: 6, paddingVertical: 6 }}>
       <View style={[s.mrow, { borderBottomWidth: 1, borderBottomColor: C.line }]}><T maxFontSizeMultiplier={1.05} style={s.mday} />{NAMES.map(x => <T key={x} maxFontSizeMultiplier={1.05} s="strong" style={s.mcell}>{x}</T>)}</View>
       {Array.from({ length: count }, (_, i) => {
@@ -115,6 +125,7 @@ const useS = themed(C => ({
   under: { fontSize: 14.5, lineHeight: 20, textAlign: 'center' },
   off: { opacity: 0.35 },
   other: { fontSize: 13, lineHeight: 17 },
+  choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   pill: { minHeight: 36, justifyContent: 'center', paddingHorizontal: 15, borderRadius: 18, backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
   lit: { backgroundColor: C.accent, borderColor: C.accent },

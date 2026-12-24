@@ -137,14 +137,14 @@ export function Section({ title, tag }) {
 }
 
 // Two or three choices side by side.
-// `hero` is for one that sits on the dark top of a screen.
-export function Choice({ options, value, onChange, hero }) {
+// `hero` is for one that sits on the dark top of a screen, `slim` for two on one line.
+export function Choice({ options, value, onChange, hero, slim }) {
   const { C, s: u } = useU();
-  return <View style={[u.choice, hero && { backgroundColor: C.heroChoice, borderColor: C.heroLine }]}>
+  return <View style={[u.choice, slim && u.slim, hero && { backgroundColor: C.heroChoice, borderColor: C.heroLine }]}>
     {options.map(o => {
       const on = o === value;
-      return <Tap key={o + on} selected={on} onPress={() => onChange(o)} style={[u.option, on && { backgroundColor: hero ? C.heroOn : C.accent }]}>
-        <T s="strong" style={{ color: on ? (hero ? C.heroOnText : C.onAccent) : hero ? C.white : C.text }}>{o}</T>
+      return <Tap key={o + on} selected={on} onPress={() => onChange(o)} hitSlop={slim && { top: 6, bottom: 6 }} style={[u.option, slim && { minHeight: 32 }, on && { backgroundColor: hero ? C.heroOn : C.accent }]}>
+        <T s="strong" maxFontSizeMultiplier={slim ? 1.1 : 1.3} style={{ ...(slim && { fontSize: 14, lineHeight: 19 }), color: on ? (hero ? C.heroOnText : C.onAccent) : hero ? C.white : C.text }}>{o}</T>
       </Tap>;
     })}
   </View>;
@@ -153,10 +153,11 @@ export function Choice({ options, value, onChange, hero }) {
 // Opens a web page. In a browser it has to be a real link, or the page it sits in may block it.
 export const web = href => ({ accessibilityRole: 'link', ...(Platform.OS === 'web' ? { href, hrefAttrs: { target: '_blank', rel: 'noopener' } } : { onPress: () => Linking.openURL(href).catch(() => {}) }) });
 
-export function Row({ icon, title, sub, onPress, href, last }) {
+// `tile` puts the icon on a small square of colour.
+export function Row({ icon, title, sub, onPress, href, last, tile }) {
   const { C, s: u } = useU();
   return <Tap {...(href ? web(href) : { onPress })} style={[u.row, !last && u.rowLine]}>
-    <Icon n={icon} color={C.icon} />
+    <View style={tile && u.tile}><Icon n={icon} size={tile ? 22 : 24} color={C.icon} /></View>
     <View style={{ flex: 1 }}><T s="strong">{title}</T>{sub && <T>{sub}</T>}</View>
     <Icon n="on" size={18} color={C.soft} />
   </Tap>;
@@ -175,7 +176,9 @@ const useU = themed(C => ({
   headerRow: { flexDirection: 'row', alignItems: 'center', minHeight: 44 },
   back: { position: 'absolute', left: 0, zIndex: 1, width: 44, height: 44, borderRadius: 22, backgroundColor: C.heroButton, borderWidth: 1, borderColor: C.heroLine, alignItems: 'center', justifyContent: 'center' },
   choice: { flexDirection: 'row', backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 27, padding: 4 },
+  slim: { flexGrow: 1, flexBasis: 150, padding: 3 },
   option: { flex: 1, minHeight: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, minHeight: 60 },
+  tile: { width: 40, height: 40, borderRadius: 11, backgroundColor: C.chip, alignItems: 'center', justifyContent: 'center' },
   rowLine: { borderBottomWidth: 1, borderBottomColor: C.line },
 }));

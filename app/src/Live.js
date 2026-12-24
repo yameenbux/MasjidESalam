@@ -1,5 +1,6 @@
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { RADIO } from './content';
+import { PlayStar } from './PlayStar';
 import { STREAM, supported, toggle, useLive } from './live';
 import table from './timetable.json';
 import { NAMES, clock, next } from './times';
@@ -26,9 +27,7 @@ export default function Live({ now, onBack, open }) {
       <Header title="Listen live" onBack={onBack} />
       <ScrollView contentContainerStyle={{ paddingBottom: ios ? 120 : 24 }} bounces={false}>
         <View style={s.hero}>
-          <Key label={on ? 'Stop the live broadcast' : 'Play the live broadcast'} {...link} style={s.ring}>
-            <View key={state} style={s.play}><Icon n={on ? 'stop' : 'play'} size={42} color={C.ink} fill={C.ink} /></View>
-          </Key>
+          <PlayStar on={on} playing={state === 'on'} label={on ? 'Stop the live broadcast' : 'Play the live broadcast'} {...link} />
           <Wave level={BAR[state][1]} color={C.brass} height={56} style={s.wave} />
           <T s="h1" accessibilityLiveRegion="polite" style={{ textAlign: 'center' }}>{LABEL[state]}</T>
           <T style={s.hint}>{supported ? HINT[state] : 'Tap to open the broadcast. It is quiet between prayers.'}</T>
@@ -73,10 +72,8 @@ export function PlayingBar({ open, style }) {
 }
 
 const useS = themed(C => ({
-  hero: { backgroundColor: C.hero, alignItems: 'center', paddingTop: 18, paddingBottom: 28, paddingHorizontal: 24, gap: 6 },
-  ring: { width: 124, height: 124, borderRadius: 62, borderWidth: 2, borderColor: 'rgba(221,170,46,.55)', padding: 8 },
-  play: { flex: 1, borderRadius: 70, backgroundColor: C.brass, alignItems: 'center', justifyContent: 'center' },
-  wave: { alignSelf: 'stretch', marginTop: 18, marginBottom: 10 },
+  hero: { overflow: 'hidden', backgroundColor: C.hero, alignItems: 'center', paddingTop: 18, paddingBottom: 28, paddingHorizontal: 24, gap: 6 },
+  wave: { alignSelf: 'stretch', marginTop: 12, marginBottom: 10 },
   hint: { color: C.heroSoft, textAlign: 'center', maxWidth: 300, minHeight: 46 },
   next: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   bar: { flexDirection: 'row', alignItems: 'center', marginTop: 11, paddingLeft: 12, borderRadius: 20, backgroundColor: C.ink, borderWidth: 1, borderColor: C.hero === 'transparent' ? C.heroLine : C.ink },
