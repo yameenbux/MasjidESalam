@@ -19,7 +19,7 @@ export const Page = ({ title, onBack, children }) => (
 
 const link = name => LINKS.find(l => l.name === name).href;
 const GAP = 10;
-// Every tile is the same size and shape, two to a line. `go` opens a screen here, `href` opens a page outside the app.
+// Every button is the same size and shape, one to a line. `go` opens a screen here, `href` opens a page outside the app.
 const MENU = [
   ['Prayer', [
     { icon: 'events', name: 'Full timetable', go: ['times', 'Month'] },
@@ -50,15 +50,15 @@ const MENU = [
 ];
 const NICHE = line(arch(38, 42)) + 'Z';
 
-function Tile({ icon, name, label = name, go, href, open, width }) {
+function Tile({ icon, name, label = name, go, href, open }) {
   const { C, s } = useS();
   return (
-    <Key label={label} accessibilityHint={href && 'Opens outside the app'} {...(href ? web(href) : { onPress: () => open(...go) })} outer={{ flex: 1 }} style={s.tile}>
+    <Key label={label} accessibilityHint={href && 'Opens outside the app'} {...(href ? web(href) : { onPress: () => open(...go) })} style={s.tile}>
       <View style={s.niche}>
         <Svg width={38} height={42} style={StyleSheet.absoluteFill}><Path d={NICHE} fill={C.chip} /></Svg>
         <Icon n={icon} size={20} color={C.icon} />
       </View>
-      <T s="strong" maxFontSizeMultiplier={1.2} numberOfLines={2} style={[s.name, { fontSize: Math.min(15.5, ((width - 32 - GAP) / 2 - 66) / 7.4) }]}>{name}</T>
+      <T s="strong" maxFontSizeMultiplier={1.2} numberOfLines={2} style={s.name}>{name}</T>
     </Key>
   );
 }
@@ -80,8 +80,7 @@ export default function More({ open, news }) {
         {MENU.map(([name, items]) => (
           <View key={name}>
             {heading(name)}
-            {/* Pairs that share the line, not a measured width: on a computer the app is narrower than the window, and may have a scroll bar. */}
-            <View style={{ gap: GAP }}>{items.map((_, n) => n % 2 === 0 && <View key={n} style={s.pair}>{items.slice(n, n + 2).map(i => <Tile key={i.name} {...i} open={open} width={width} />)}</View>)}</View>
+            <View style={{ gap: GAP }}>{items.map(i => <Tile key={i.name} {...i} open={open} />)}</View>
           </View>
         ))}
         <View style={s.social}>
@@ -181,10 +180,9 @@ export const About = ({ onBack }) => (
 
 const useS = themed(C => ({
   heading: { fontSize: 21, lineHeight: 26, marginTop: 15, marginBottom: 7 },
-  pair: { flexDirection: 'row', gap: GAP },
   tile: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 60, paddingHorizontal: 9, paddingVertical: 8, borderRadius: 16, backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
   niche: { width: 38, height: 42, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 6 },
-  name: { flex: 1, lineHeight: 20 },
+  name: { flex: 1, fontSize: 15.5, lineHeight: 20 },
   build: { height: 116, borderRadius: 20, overflow: 'hidden', backgroundColor: B.navy, padding: 15, justifyContent: 'space-between' },
   picture: { position: 'absolute', right: 0, bottom: 0, width: 190, height: 195.1 },
   buildName: { color: C.white, lineHeight: 26 },

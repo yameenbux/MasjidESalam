@@ -43,11 +43,13 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
     await p.reload(); await p.getByText('Fajr ends').first().waitFor(); await p.tap1('tab', 'More'); await p.tap1('button', /Prayer reminders/); assert(await p.getByRole('switch', { name: 'Remind me for Fajr' }).isChecked(), 'reminder choice was not remembered');
     await p.tap1('button', 'Back'); await p.tap1('button', /The New Masjid-e-Salaam/); await p.pic('build'); await p.tap1('button', 'Back'); await p.tap1('button', /About this/); await p.pic('about');
     // Every page the menu opens, and Back returns to the same place in the menu.
-    await p.tap1('button', 'Back'); const spot = await p.getByText('Settings', { exact: true }).boundingBox();
+    await p.tap1('button', 'Back');
     for (const [tile, words] of [['About us', /place of worship/], ['Contact us', '01204 598095'], ['Imams\u2019 advice', 'Ask an imam'], ['Education', /closed/], ['Notification settings', 'Prayer reminders'], ['System preferences', 'Display'], ['Privacy notice', /What stays on your phone/]]) {
       await p.tap1('button', tile); await p.sees(words); await p.pic(`info-${tile.split(/[ ,]/)[0].toLowerCase()}`); await p.tap1('button', 'Back');
     }
-    await p.tap1('button', 'Privacy notice'); await p.tap1('button', 'Back'); await p.waitForTimeout(150); assert(Math.abs((await p.getByText('Settings', { exact: true }).boundingBox()).y - spot.y) < 400, 'the menu went back to the top');
+    const settings = p.getByText('Settings', { exact: true }), privacy = p.getByRole('button', { name: 'Privacy notice' });
+    await settings.evaluate(e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(400); const spot = (await settings.boundingBox()).y; assert(spot < 700, `${name}: the menu did not scroll`);
+    await privacy.click(); await p.tap1('button', 'Back'); await p.waitForTimeout(300); const now = (await settings.boundingBox()).y; assert(Math.abs(now - spot) < 60, `${name}: Back went to another place in the menu, ${spot} to ${now}`);
     await p.tap1('button', 'Imams\u2019 advice'); await p.tap1('button', /All contact details/); await p.sees('01204 598095'); await p.tap1('button', 'Back'); await p.sees('Ask an imam');
     const wide = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth); assert(!wide, `${name} scrolls sideways`);
   };
@@ -62,9 +64,9 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
       await p.tap1('tab', 'More'); await p.tap1('button', 'System preferences'); await p.tap1('button', 'Auto'); assert.equal(await bg(), DARK);
     }),
     phone('late', 402, 874, IOS, '2026-12-22T20:30').then(async p => { await p.sees('Fajr tomorrow'); await p.sees('10 hr 15 min'); await p.pic('home'); }),
-    // On a computer the app is a column narrower than the window. The menu must still be two even tiles to a line.
+    // On a computer the app is a column narrower than the window. The menu is one full-width button to a line there too.
     phone('computer', 1280, 800, IOS, '2026-12-22T15:15', 'dark').then(async p => { await p.pic('home'); for (const t of ['Prayer times', 'Events', 'Donate', 'More']) { await p.tap1('tab', t); await p.waitForTimeout(500); await p.pic(t.split(' ')[0].toLowerCase()); }
-      const [a, b2] = await Promise.all(['Full timetable', 'Listen live'].map(n => p.getByRole('button', { name: n, exact: true }).last().boundingBox())); assert(a.y === b2.y && Math.abs(a.width - b2.width) < 1 && b2.x > a.x + a.width, `computer: the menu is not two even columns ${JSON.stringify([a, b2])}`); }),
+      const [a, b2] = await Promise.all(['Full timetable', 'Listen live'].map(n => p.getByRole('button', { name: n, exact: true }).last().boundingBox())); assert(a.x === b2.x && a.width === b2.width && a.width > 400 && b2.y >= a.y + a.height, `computer: the menu is not one button to a line ${JSON.stringify([a, b2])}`); }),
     phone('newyear', 402, 874, IOS, '2027-01-03T11:00').then(async p => { await p.sees(/shown as a sample/); await p.pic('home'); await p.tap1('tab', 'Prayer times'); await p.tap1('button', 'Full month'); await p.tap1('button', 'Hijri'); await p.sees(/Islamic dates will show/); await p.sees('January 2027'); await p.pic('hijri'); }),
     phone('ramadan', 402, 874, IOS, '2026-02-20T14:00').then(async p => { await p.tap1('tab', 'Prayer times'); await p.sees(/Sehri ends 5:26/); await p.pic('times'); }),
   ]);
