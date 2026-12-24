@@ -5,6 +5,15 @@ export const ADDRESS = '4 Ramsey Street, Bolton';
 export const WEBSITE = 'https://www.masjidesalaam.com';
 export const RADIO = '462.275 MHz';
 export const MAP = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Masjid-e-Salaam, ${ADDRESS}`)}`;
+// Phone: the charity register. Email and the madrasah's number: the masjid's own registration page.
+export const PHONE = '01204 598095', EMAIL = 'info@masjidesalaam.com', MADRASAH_PHONE = '07877 393789';
+export const call = n => `tel:${n.replace(/ /g, '')}`, mail = subject => `mailto:${EMAIL}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
+export const HISTORY = 'https://www.youtube.com/watch?v=KSiOdKI2EjA';
+export const SOCIAL = [
+  { icon: 'youtube', name: 'YouTube', href: 'https://www.youtube.com/@masjidesalaam' },
+  { icon: 'facebook', name: 'Facebook', href: 'https://www.facebook.com/283231108686357' },
+  { icon: 'x', name: 'X', href: 'https://x.com/masjidesalaam_1' },
+];
 // Home-screen shortcuts: `go` opens a screen here, `href` opens the masjid's own page.
 export const LINKS = [
   { icon: 'bell', name: 'Prayer reminders', go: 'reminders' },

@@ -1,16 +1,16 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Image, Platform, ScrollView, StyleSheet, Switch, View, useWindowDimensions } from 'react-native';
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 import { arch, line } from './arch';
 import { Banner, Foot } from './Banner';
-import { ADDRESS, GIFTS, HADITH, LINKS, MAP, MOTTO, NOTICES, WEBSITE } from './content';
+import { ADDRESS, GIFTS, HADITH, LINKS, MAP, MOTTO, NOTICES, SOCIAL, WEBSITE } from './content';
 import { Tag } from './Events';
 import * as notify from './notify';
 import { NAMES, longDate } from './times';
-import { B, themed, useLook } from './theme';
+import { B, themed } from './theme';
 import { Button, Card, Choice, Header, Icon, Key, Note, T, Tap, ios, web } from './ui';
 
-const Page = ({ title, onBack, children }) => (
+export const Page = ({ title, onBack, children }) => (
   <View style={{ flex: 1 }}>
     <Header title={title} onBack={onBack} />
     <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ios ? 120 : 24, gap: 12 }}>{children}</ScrollView>
@@ -18,14 +18,13 @@ const Page = ({ title, onBack, children }) => (
 );
 
 const link = name => LINKS.find(l => l.name === name).href;
-const LOOK = { Auto: 'auto', Light: 'light', Dark: 'dark' };
 const GAP = 10;
 // Every tile is the same size and shape, two to a line. `go` opens a screen here, `href` opens a page outside the app.
 const MENU = [
   ['Prayer', [
     { icon: 'events', name: 'Full timetable', go: ['times', 'Month'] },
-    { icon: 'bell', name: 'Reminders', label: 'Prayer reminders', go: ['reminders'] },
     { icon: 'live', name: 'Listen live', go: ['live'] },
+    { icon: 'bell', name: 'Reminders', label: 'Prayer reminders', go: ['reminders'] },
     { icon: 'p0', name: 'Fajr Challenge', href: link('Fajr Challenge') },
   ]],
   ['Madrasah', [
@@ -33,10 +32,24 @@ const MENU = [
     { icon: 'people', name: 'Parent portal', href: link('Parent portal') },
   ]],
   ['The masjid', [
-    { icon: 'news', name: 'Announcements', go: ['notices'] },
+    { icon: 'info', name: 'About us', go: ['AboutUs'] },
+    { icon: 'phone', name: 'Contact us', go: ['Contact'] },
     { icon: 'card', name: 'Membership', href: link('Membership') },
     { icon: 'pin', name: 'Find us', label: `Find us, ${ADDRESS}`, href: MAP },
+    { icon: 'news', name: 'Announcements', go: ['notices'] },
     { icon: 'web', name: 'Website', href: WEBSITE },
+  ]],
+  ['Our services', [
+    { icon: 'donate', name: 'Birth, marriage & death', go: ['Life'] },
+    { icon: 'chat', name: 'Imams\u2019 advice', go: ['Imams'] },
+    { icon: 'cap', name: 'Education', go: ['Education'] },
+    { icon: 'work', name: 'Vacancies', go: ['Vacancies'] },
+  ]],
+  ['Settings', [
+    { icon: 'bell', name: 'Notification settings', go: ['Notifications'] },
+    { icon: 'prefs', name: 'System preferences', go: ['Preferences'] },
+    { icon: 'shield', name: 'Privacy notice', go: ['Privacy'] },
+    { icon: 'build', name: 'About this prototype', go: ['about'] },
   ]],
 ];
 const NICHE = line(arch(38, 42)) + 'Z';
@@ -54,13 +67,14 @@ function Tile({ icon, name, label = name, go, href, open, width }) {
   );
 }
 
+let left = 0; // how far down the menu was, so Back returns to the same place
 export default function More({ open, news }) {
-  const { C, s } = useS(), { choice, setChoice } = useLook(), { width } = useWindowDimensions();
+  const { C, s } = useS(), list = useRef(null), placed = useRef(false), { width } = useWindowDimensions();
   const heading = name => <T s="h2" accessibilityRole="header" maxFontSizeMultiplier={1.2} style={s.heading}>{name}</T>;
   return (
     <View style={{ flex: 1 }}>
       <Banner news={news} open={open} />
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ios ? 112 : 16 }}>
+      <ScrollView ref={list} scrollEventThrottle={32} onScroll={e => { if (placed.current) left = e.nativeEvent.contentOffset.y; }} onContentSizeChange={() => { if (!placed.current) { list.current?.scrollTo({ y: left, animated: false }); placed.current = true; } }} contentContainerStyle={{ padding: 16, paddingBottom: ios ? 112 : 16 }}>
         <Key label="The New Masjid-e-Salaam" onPress={() => open('build')} style={s.build}>
           <Image source={require('../assets/new-masjid.jpg')} style={s.picture} />
           <Svg style={s.picture}><Defs><LinearGradient id="intophoto" x1="0" y1="0" x2="1" y2="0"><Stop offset="0" stopColor={B.navy} stopOpacity="1" /><Stop offset="0.42" stopColor={B.navy} stopOpacity="0" /></LinearGradient></Defs><Rect width="100%" height="100%" fill="url(#intophoto)" /></Svg>
@@ -73,12 +87,10 @@ export default function More({ open, news }) {
             <View style={s.grid}>{items.map(i => <Tile key={i.name} {...i} open={open} width={(width - 32 - GAP) / 2} />)}</View>
           </View>
         ))}
-        <View style={s.look}>
-          <T s="h2" maxFontSizeMultiplier={1.2} style={{ flex: 1, fontSize: 21 }}>Display</T>
-          <View style={{ width: 204, flexDirection: 'row' }}><Choice slim options={Object.keys(LOOK)} value={Object.keys(LOOK).find(k => LOOK[k] === choice)} onChange={k => setChoice(LOOK[k])} /></View>
+        <View style={s.social}>
+          {SOCIAL.map(i => <Key key={i.name} label={i.name} accessibilityHint="Opens outside the app" {...web(i.href)} outer={{ flex: 1 }} style={s.account}><Icon n={i.icon} size={23} color={C.icon} /></Key>)}
         </View>
-        <Foot />
-        <Tap label="About this prototype" onPress={() => open('about')} style={s.about}><T s="strong" style={{ fontSize: 14 }}>About this prototype</T></Tap>
+        <Foot end={<Tap label="Powered by MasjidOne" {...web('https://masjidone.co.uk')} style={s.maker}><T style={s.makerText}>Powered by <T s="strong" style={s.makerText}>MasjidOne</T></T></Tap>} />
       </ScrollView>
     </View>
   );
@@ -91,7 +103,7 @@ export const Notices = ({ onBack }) => (
   </Page>
 );
 
-function TryIt() {
+export function TryIt() {
   const [said, say] = useState('');
   if (!notify.supported) return null;
   const go = async () => say(await notify.sample().catch(() => false) ? 'Lock your phone now. It will arrive in about 5 seconds.' : 'Notifications are turned off for this app. You can turn them on in your phone\u2019s settings.');
@@ -180,8 +192,10 @@ const useS = themed(C => ({
   picture: { position: 'absolute', right: 0, bottom: 0, width: 190, height: 195.1 },
   buildName: { color: C.white, lineHeight: 26 },
   see: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  look: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14, minHeight: 44 },
-  about: { alignSelf: 'center', minHeight: 44, paddingHorizontal: 14, justifyContent: 'center' },
+  social: { flexDirection: 'row', gap: GAP, marginTop: 20 },
+  account: { minHeight: 50, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
+  maker: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 14 },
+  makerText: { fontSize: 13, lineHeight: 19 },
   list: { paddingVertical: 2 },
   switch: { flexDirection: 'row', alignItems: 'center', minHeight: 58 },
   line: { borderBottomWidth: 1, borderBottomColor: C.rule },

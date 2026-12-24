@@ -28,6 +28,16 @@ const G = {
   people: 'M12.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM2.5 19.500c.5-4 3-6 6.5-6s6 2 6.5 6M15.5 4.800a3.5 3.5 0 0 1 0 6.400M18 14.200c2 .9 3.2 2.7 3.5 5.3',
   card: 'M5.5 5h13A2.5 2.5 0 0 1 21 7.500v9a2.5 2.5 0 0 1-2.5 2.500h-13A2.5 2.5 0 0 1 3 16.500v-9A2.5 2.5 0 0 1 5.5 5ZM3 9.500h18M7 15h4',
   look: 'M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0ZM12 3.5v17M12 8l6.5-2.500M12 12h8.500M12 16l6.5 2.5',
+  phone: 'M8.200 4H5.500A1.500 1.500 0 0 0 4 5.600C4.500 13.500 10.500 19.500 18.400 20a1.500 1.500 0 0 0 1.600-1.500v-2.700l-4-1.500-1.700 1.900a12 12 0 0 1-6-6L10.200 8.500Z',
+  mail: 'M5.500 5.500h13A2 2 0 0 1 20.500 7.500v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM4 7l8 6 8-6',
+  chat: 'M12 4.500c4.700 0 8.500 3.200 8.500 7.200s-3.800 7.200-8.500 7.200c-1 0-2-.1-2.900-.4L4.500 20l1.200-3.700A6.600 6.600 0 0 1 3.500 11.700c0-4 3.800-7.200 8.500-7.200Z',
+  cap: 'M12 5 2.500 9.500 12 14l9.500-4.500ZM6.500 11.500V16c1.500 1.700 3.500 2.500 5.500 2.500s4-.8 5.500-2.500v-4.500M21.500 9.500V15',
+  work: 'M5.500 8h13a2 2 0 0 1 2 2v7.500a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2ZM9 8V6a1.500 1.500 0 0 1 1.500-1.500h3A1.500 1.500 0 0 1 15 6v2M3.500 13h17',
+  shield: 'M12 3.500 19 6v5.500c0 4.500-3 7.700-7 9-4-1.300-7-4.500-7-9V6ZM9 12l2.200 2.200L15.200 10',
+  prefs: 'M4 8h8M17 8h3M4 16h3M12 16h8M17 8a2.500 2.500 0 1 1-5 0 2.500 2.500 0 1 1 5 0ZM12 16a2.500 2.500 0 1 1-5 0 2.500 2.500 0 1 1 5 0Z',
+  youtube: 'M6.500 5.500h11a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4ZM10.300 9.300v5.400l4.500-2.700Z',
+  facebook: 'M16.500 3.500H14A4 4 0 0 0 10 7.500V10H7.500v3.500H10v7h3.500v-7h2.600l.6-3.500h-3.200V8a1 1 0 0 1 1-1h2Z',
+  x: 'M4.500 4.500h3.800l11.200 15h-3.800ZM18.800 4.500l-6 6.500M10.800 13.200 5 19.500',
   info: 'M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0ZM12 11v5M12 8h.01',
   // Fajr: light before the sun is up. Zuhr: high sun. Asr: low sun. Maghrib: going down. Isha: moon and star.
   p0: 'M2.5 16.5h19M6.5 20.3h11M6.5 16.5a5.5 5.5 0 0 1 11 0M12 5v2.6M4.4 8.8 6 10.4M19.6 8.8 18 10.4',
@@ -160,7 +170,7 @@ export function Choice({ options, value, onChange, hero, slim }) {
 }
 
 // Opens a web page. In a browser it has to be a real link, or the page it sits in may block it.
-export const web = href => ({ accessibilityRole: 'link', ...(Platform.OS === 'web' ? { href, hrefAttrs: { target: '_blank', rel: 'noopener' } } : { onPress: () => Linking.openURL(href).catch(() => {}) }) });
+export const web = href => ({ accessibilityRole: 'link', ...(Platform.OS === 'web' ? { href, ...(href.startsWith('http') && { hrefAttrs: { target: '_blank', rel: 'noopener' } }) } : { onPress: () => Linking.openURL(href).catch(() => {}) }) });
 
 // `tile` puts the icon on a small square of colour.
 export function Row({ icon, title, sub, onPress, href, last, tile }) {

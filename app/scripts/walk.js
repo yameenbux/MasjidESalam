@@ -35,9 +35,16 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
     await p.tap1('button', 'Next month'); await p.sees('January 2027'); await p.pic('events-next'); await p.tap1('button', 'Previous month'); await p.tap1('button', /Weekly talk/); await p.pic('event'); await p.tap1('button', 'Back');
     await p.tap1('tab', 'Home'); await p.tap1('button', 'Listen live'); await p.pic('live'); assert.match(await p.getByRole('link', { name: /Play the live/ }).getAttribute('href'), /radioca\.st/); await p.tap1('button', 'Back');
     await p.getByText('Membership').scrollIntoViewIfNeeded(); await p.pic('links'); assert.equal(await p.getByRole('link').count(), 6); await p.tap1('button', 'Prayer reminders'); await p.sees('How long before?');
-    await p.tap1('tab', 'More'); await p.pic('more'); assert.equal(await p.getByRole('link').count(), 6); assert.match(await p.getByRole('link', { name: 'Join madrasah' }).getAttribute('href'), /ibeuk/); await p.getByText('Registered charity').last().scrollIntoViewIfNeeded(); await p.pic('more-end'); await p.tap1('button', 'Full timetable'); await p.sees('December 2026'); await p.tap1('tab', 'More'); await p.tap1('button', /Prayer reminders/); await p.getByRole('switch', { name: 'Remind me for Fajr' }).click(); await p.pic('reminders');
+    await p.tap1('tab', 'More'); await p.pic('more'); assert.equal(await p.getByRole('link').count(), 10); assert.match(await p.getByRole('link', { name: 'Join madrasah' }).getAttribute('href'), /ibeuk/); await p.getByText('Registered charity').last().scrollIntoViewIfNeeded(); await p.pic('more-end'); await p.tap1('button', 'Full timetable'); await p.sees('December 2026'); await p.tap1('tab', 'More'); await p.tap1('button', /Prayer reminders/); await p.getByRole('switch', { name: 'Remind me for Fajr' }).click(); await p.pic('reminders');
     await p.reload(); await p.getByText('Fajr ends').first().waitFor(); await p.tap1('tab', 'More'); await p.tap1('button', /Prayer reminders/); assert(await p.getByRole('switch', { name: 'Remind me for Fajr' }).isChecked(), 'reminder choice was not remembered');
     await p.tap1('button', 'Back'); await p.tap1('button', /The New Masjid-e-Salaam/); await p.pic('build'); await p.tap1('button', 'Back'); await p.tap1('button', /About this/); await p.pic('about');
+    // Every page the menu opens, and Back returns to the same place in the menu.
+    await p.tap1('button', 'Back'); const spot = await p.getByText('Settings', { exact: true }).boundingBox();
+    for (const [tile, words] of [['About us', /place of worship/], ['Contact us', '01204 598095'], ['Birth, marriage & death', /42 days/], ['Imams\u2019 advice', 'Ask an imam'], ['Education', /closed/], ['Vacancies', /no vacancies/], ['Notification settings', 'Prayer reminders'], ['System preferences', 'Display'], ['Privacy notice', /What stays on your phone/]]) {
+      await p.tap1('button', tile); await p.sees(words); await p.pic(`info-${tile.split(/[ ,]/)[0].toLowerCase()}`); await p.tap1('button', 'Back');
+    }
+    await p.tap1('button', 'Privacy notice'); await p.tap1('button', 'Back'); await p.waitForTimeout(150); assert(Math.abs((await p.getByText('Settings', { exact: true }).boundingBox()).y - spot.y) < 400, 'the menu went back to the top');
+    await p.tap1('button', 'Imams\u2019 advice'); await p.tap1('button', /All contact details/); await p.sees('01204 598095'); await p.tap1('button', 'Back'); await p.sees('Ask an imam');
     const wide = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth); assert(!wide, `${name} scrolls sideways`);
   };
   await Promise.all([
@@ -46,9 +53,9 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
     phone('look', 402, 874, IOS, '2026-12-22T15:15').then(async p => {
       const bg = () => p.waitForTimeout(200).then(() => p.evaluate(() => getComputedStyle(document.body).backgroundColor)), DARK = 'rgb(11, 20, 40)', LIGHT = 'rgb(234, 237, 243)';
       assert.equal(await bg(), LIGHT); await p.emulateMedia({ colorScheme: 'dark' }); assert.equal(await bg(), DARK);
-      await p.tap1('tab', 'More'); await p.tap1('button', 'Light'); assert.equal(await bg(), LIGHT);
+      await p.tap1('tab', 'More'); await p.tap1('button', 'System preferences'); await p.tap1('button', 'Light'); assert.equal(await bg(), LIGHT);
       await p.reload(); await p.getByText('Fajr ends').first().waitFor(); assert.equal(await bg(), LIGHT, 'the chosen look was not remembered');
-      await p.tap1('tab', 'More'); await p.tap1('button', 'Auto'); assert.equal(await bg(), DARK);
+      await p.tap1('tab', 'More'); await p.tap1('button', 'System preferences'); await p.tap1('button', 'Auto'); assert.equal(await bg(), DARK);
     }),
     phone('late', 402, 874, IOS, '2026-12-22T20:30').then(async p => { await p.sees('Fajr tomorrow'); await p.sees('10 hr 15 min'); await p.pic('home'); }),
     phone('newyear', 402, 874, IOS, '2027-01-03T11:00').then(async p => { await p.sees(/shown as a sample/); await p.pic('home'); await p.tap1('tab', 'Prayer times'); await p.tap1('button', 'Full month'); await p.tap1('button', 'Hijri'); await p.sees(/Islamic dates will show/); await p.sees('January 2027'); await p.pic('hijri'); }),

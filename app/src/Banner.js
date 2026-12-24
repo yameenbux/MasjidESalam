@@ -30,13 +30,14 @@ export function Banner({ news, open }) {
 
 // The end of a page: one star from the pattern and the charity's details. `children` go above them.
 const SHAPE = starRow(1, 36);
-export function Foot({ children }) {
+export function Foot({ children, end }) {
   const { C, s } = useS();
   return (
     <View style={s.foot}>
       <Svg width={30} height={30} viewBox="-15 -15 30 30" style={{ marginBottom: 8 }}><Path d={SHAPE} fill="none" stroke={C.brass} strokeWidth={1.4} /></Svg>
       {children && <T style={[s.footText, { marginBottom: 6, color: C.text }]}>{children}</T>}
       {CHARITY.map(t => <T key={t} style={s.footText}>{t}</T>)}
+      {end}
     </View>
   );
 }
