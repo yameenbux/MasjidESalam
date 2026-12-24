@@ -8,7 +8,7 @@ import { Tag } from './Events';
 import * as notify from './notify';
 import { NAMES, longDate } from './times';
 import { B, themed, useLook } from './theme';
-import { Button, Card, Choice, Header, Icon, Key, Note, T, Tap, ios, starRow, web } from './ui';
+import { Button, Card, Choice, Header, Icon, Key, Note, T, Tap, ios, web } from './ui';
 
 const Page = ({ title, onBack, children }) => (
   <View style={{ flex: 1 }}>
@@ -20,97 +20,65 @@ const Page = ({ title, onBack, children }) => (
 const link = name => LINKS.find(l => l.name === name).href;
 const LOOK = { Auto: 'auto', Light: 'light', Dark: 'dark' };
 const GAP = 10;
-// The three things people come here for most, as doorways in the masjid's wall. The middle one stands taller.
-const DOORS = [
-  { icon: 'events', name: 'Timetable', label: 'Full prayer timetable', go: ['times', 'Month'], tall: 138 },
-  { icon: 'live', name: 'Listen live', go: ['live'], tall: 160, wide: 1.16 },
-  { icon: 'bell', name: 'Reminders', label: 'Prayer reminders', go: ['reminders'], tall: 138 },
+// Every tile is the same size and shape, two to a line. `go` opens a screen here, `href` opens a page outside the app.
+const MENU = [
+  ['Prayer', [
+    { icon: 'events', name: 'Full timetable', go: ['times', 'Month'] },
+    { icon: 'bell', name: 'Reminders', label: 'Prayer reminders', go: ['reminders'] },
+    { icon: 'live', name: 'Listen live', go: ['live'] },
+    { icon: 'p0', name: 'Fajr Challenge', href: link('Fajr Challenge') },
+  ]],
+  ['Madrasah', [
+    { icon: 'book', name: 'Join madrasah', href: link('Join madrasah') },
+    { icon: 'people', name: 'Parent portal', href: link('Parent portal') },
+  ]],
+  ['The masjid', [
+    { icon: 'news', name: 'Announcements', go: ['notices'] },
+    { icon: 'card', name: 'Membership', href: link('Membership') },
+    { icon: 'pin', name: 'Find us', label: `Find us, ${ADDRESS}`, href: MAP },
+    { icon: 'web', name: 'Website', href: WEBSITE },
+  ]],
 ];
-const SMALL = [
-  { icon: 'news', name: 'Announcements', go: ['notices'] },
-  { icon: 'pin', name: 'Find us', label: `Find us, ${ADDRESS}`, href: MAP },
-  { icon: 'web', name: 'Website', href: WEBSITE },
-];
+const NICHE = line(arch(38, 42)) + 'Z';
 
-// `go` opens a screen here. `href` opens a page outside the app, and shows an arrow pointing out.
-const Press = ({ name, label = name, go, href, open, ...p }) => <Key label={label} accessibilityHint={href && 'Opens outside the app'} {...(href ? web(href) : { onPress: () => open(...go) })} {...p} />;
-const Out = ({ color }) => <View style={{ position: 'absolute', top: 8, right: 8, opacity: 0.6 }}><Icon n="out" size={16} color={color} /></View>;
-const Name = p => <T s="strong" maxFontSizeMultiplier={1.15} numberOfLines={1} {...p} />;
-
-function Door({ width, tall, icon, name, ...p }) {
-  const { C, s } = useS(), d = line(arch(width, tall)) + 'Z';
+function Tile({ icon, name, label = name, go, href, open, width }) {
+  const { C, s } = useS();
   return (
-    <Press name={name} {...p} style={{ width, height: tall, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 15, gap: 9 }}>
-      <Svg width={width} height={tall} viewBox={`-2 -2 ${width + 4} ${tall + 4}`} style={StyleSheet.absoluteFill}><Path d={d} fill={C.card} stroke={C.brass} strokeWidth={1.6} strokeLinejoin="round" /></Svg>
-      <Icon n={icon} size={tall / 4.4} color={C.icon} />
-      <Name style={s.door}>{name}</Name>
-    </Press>
+    <Key label={label} accessibilityHint={href && 'Opens outside the app'} {...(href ? web(href) : { onPress: () => open(...go) })} outer={{ width }} style={s.tile}>
+      <View style={s.niche}>
+        <Svg width={38} height={42} style={StyleSheet.absoluteFill}><Path d={NICHE} fill={C.chip} /></Svg>
+        <Icon n={icon} size={20} color={C.icon} />
+      </View>
+      <T s="strong" maxFontSizeMultiplier={1.2} numberOfLines={2} style={[s.name, { fontSize: Math.min(15.5, (width - 66) / 7.4) }]}>{name}</T>
+    </Key>
   );
 }
 
-// The pattern across the wall, faint enough to sit behind the doors.
-const Wall = ({ width, height }) => (
-  <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-    <Svg width={width} height={height} viewBox={`${-width / 2} 0 ${width} ${height}`}>
-      {[-1, 0, 1, 2].map(row => <Path key={row} transform={`translate(0 ${row * 62 + 31})`} d={starRow(9, 62)} fill="none" stroke={B.brass} strokeOpacity={0.15} strokeWidth={1} />)}
-    </Svg>
-  </View>
-);
-
 export default function More({ open, news }) {
   const { C, s } = useS(), { choice, setChoice } = useLook(), { width } = useWindowDimensions();
-  const door = (width - 32 - GAP * 2) / DOORS.reduce((sum, d) => sum + (d.wide || 1), 0);
+  const heading = name => <T s="h2" accessibilityRole="header" maxFontSizeMultiplier={1.2} style={s.heading}>{name}</T>;
   return (
     <View style={{ flex: 1 }}>
       <Banner news={news} open={open} />
-      <ScrollView bounces={false} overScrollMode="never" contentContainerStyle={{ paddingBottom: ios ? 112 : 16 }}>
-        <View style={s.wall}>
-          <Wall width={width} height={190} />
-          {DOORS.map(d => <Door key={d.name} {...d} width={door * (d.wide || 1)} open={open} />)}
-        </View>
-
-        <View style={s.tiles}>
-          <Press name="The New Masjid-e-Salaam" go={['build']} open={open} style={s.build}>
-            <Image source={require('../assets/new-masjid.jpg')} style={s.picture} />
-            <Svg style={s.picture}><Defs><LinearGradient id="intophoto" x1="0" y1="0" x2="1" y2="0"><Stop offset="0" stopColor={B.navy} stopOpacity="1" /><Stop offset="0.42" stopColor={B.navy} stopOpacity="0" /></LinearGradient></Defs><Rect width="100%" height="100%" fill="url(#intophoto)" /></Svg>
-            <T s="h2" maxFontSizeMultiplier={1.1} style={[s.buildName, { fontSize: Math.min(22, width / 18.3) }]}>The New{'\n'}Masjid-e-Salaam</T>
-            <View style={s.see}><Name style={{ color: C.lit, fontSize: 15 }}>See the build</Name><Icon n="go" size={17} color={C.lit} /></View>
-          </Press>
-
-          <View style={s.row}>
-            <View style={s.madrasah}>
-              <View style={s.school}><T s="h2" accessibilityRole="header" maxFontSizeMultiplier={1.1}>Madrasah</T><View style={s.clay}><Icon n="book" size={19} color={C.white} /></View></View>
-              <View style={{ gap: 7 }}>
-                {[['Join', 'Join madrasah'], ['Parent portal', 'Parent portal']].map(([short, name]) => (
-                  <Press key={name} name={name} href={link(name)} style={s.pill}><Name style={{ fontSize: 15 }}>{short}</Name><View style={{ opacity: 0.6 }}><Icon n="out" size={16} color={C.soft} /></View></Press>
-                ))}
-              </View>
-            </View>
-            <View style={{ flex: 1, gap: GAP }}>
-              <Press name="Fajr Challenge" href={link('Fajr Challenge')} outer={{ flex: 1 }} style={s.side}>
-                <Icon n="p0" size={26} color={C.icon} /><Name>Fajr Challenge</Name><Out color={C.soft} />
-              </Press>
-              <Press name="Membership" href={link('Membership')} outer={{ flex: 1 }} style={s.side}>
-                <Icon n="card" size={26} color={C.icon} /><Name>Membership</Name><Out color={C.soft} />
-              </Press>
-            </View>
+      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: ios ? 112 : 16 }}>
+        <Key label="The New Masjid-e-Salaam" onPress={() => open('build')} style={s.build}>
+          <Image source={require('../assets/new-masjid.jpg')} style={s.picture} />
+          <Svg style={s.picture}><Defs><LinearGradient id="intophoto" x1="0" y1="0" x2="1" y2="0"><Stop offset="0" stopColor={B.navy} stopOpacity="1" /><Stop offset="0.42" stopColor={B.navy} stopOpacity="0" /></LinearGradient></Defs><Rect width="100%" height="100%" fill="url(#intophoto)" /></Svg>
+          <T s="h2" maxFontSizeMultiplier={1.1} style={[s.buildName, { fontSize: Math.min(22, width / 18.3) }]}>The New{'\n'}Masjid-e-Salaam</T>
+          <View style={s.see}><T s="strong" maxFontSizeMultiplier={1.1} style={{ color: C.lit, fontSize: 15 }}>See the build</T><Icon n="go" size={17} color={C.lit} /></View>
+        </Key>
+        {MENU.map(([name, items]) => (
+          <View key={name}>
+            {heading(name)}
+            <View style={s.grid}>{items.map(i => <Tile key={i.name} {...i} open={open} width={(width - 32 - GAP) / 2} />)}</View>
           </View>
-
-          <View style={s.strip}>
-            {SMALL.map((i, n) => (
-              <Press key={i.name} {...i} open={open} outer={[{ flex: 1 }, n > 0 && s.split]} style={s.small}>
-                <Icon n={i.icon} size={23} color={C.icon} /><Name style={{ fontSize: Math.min(14, width / 28.5), lineHeight: 18 }}>{i.name}</Name>{i.href && <Out color={C.soft} />}
-              </Press>
-            ))}
-          </View>
-
-          <View style={s.look}>
-            <Icon n="look" size={21} color={C.icon} /><Name style={{ flex: 1 }}>Display</Name>
-            <View style={{ width: 204, flexDirection: 'row' }}><Choice slim options={Object.keys(LOOK)} value={Object.keys(LOOK).find(k => LOOK[k] === choice)} onChange={k => setChoice(LOOK[k])} /></View>
-          </View>
+        ))}
+        <View style={s.look}>
+          <T s="h2" maxFontSizeMultiplier={1.2} style={{ flex: 1, fontSize: 21 }}>Display</T>
+          <View style={{ width: 204, flexDirection: 'row' }}><Choice slim options={Object.keys(LOOK)} value={Object.keys(LOOK).find(k => LOOK[k] === choice)} onChange={k => setChoice(LOOK[k])} /></View>
         </View>
         <Foot />
-        <Tap label="About this prototype" onPress={() => open('about')} style={s.about}><Name style={{ fontSize: 14 }}>About this prototype</Name></Tap>
+        <Tap label="About this prototype" onPress={() => open('about')} style={s.about}><T s="strong" style={{ fontSize: 14 }}>About this prototype</T></Tap>
       </ScrollView>
     </View>
   );
@@ -203,23 +171,16 @@ export const About = ({ onBack }) => (
 );
 
 const useS = themed(C => ({
-  wall: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: GAP, paddingTop: 14, paddingBottom: 16, backgroundColor: C.hero, overflow: 'hidden', borderBottomWidth: 1, borderBottomColor: C.heroLine },
-  door: { fontSize: 15, lineHeight: 20 },
-  tiles: { paddingHorizontal: 16, paddingTop: 14, gap: GAP },
-  row: { flexDirection: 'row', gap: GAP },
-  build: { height: 124, borderRadius: 20, overflow: 'hidden', backgroundColor: B.navy, padding: 16, justifyContent: 'space-between' },
-  picture: { position: 'absolute', right: 0, bottom: 0, width: 200, height: 205.4 },
+  heading: { fontSize: 21, lineHeight: 26, marginTop: 15, marginBottom: 7 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP },
+  tile: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 60, paddingHorizontal: 9, paddingVertical: 8, borderRadius: 16, backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
+  niche: { width: 38, height: 42, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 6 },
+  name: { flex: 1, lineHeight: 20 },
+  build: { height: 116, borderRadius: 20, overflow: 'hidden', backgroundColor: B.navy, padding: 15, justifyContent: 'space-between' },
+  picture: { position: 'absolute', right: 0, bottom: 0, width: 190, height: 195.1 },
   buildName: { color: C.white, lineHeight: 26 },
   see: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  madrasah: { flex: 1.08, minHeight: 156, borderRadius: 20, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line, padding: 11, justifyContent: 'space-between' },
-  school: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 3 },
-  clay: { width: 32, height: 32, borderRadius: 10, backgroundColor: B.clay, alignItems: 'center', justifyContent: 'center' },
-  pill: { minHeight: 44, borderRadius: 13, backgroundColor: C.quiet, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 13, paddingRight: 10 },
-  side: { flexGrow: 1, minHeight: 73, borderRadius: 20, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line, padding: 13, paddingLeft: 14, justifyContent: 'space-between' },
-  strip: { flexDirection: 'row', borderRadius: 20, backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
-  split: { borderLeftWidth: 1, borderLeftColor: C.line },
-  small: { minHeight: 72, alignItems: 'center', justifyContent: 'center', gap: 6 },
-  look: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingLeft: 6, minHeight: 48 },
+  look: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14, minHeight: 44 },
   about: { alignSelf: 'center', minHeight: 44, paddingHorizontal: 14, justifyContent: 'center' },
   list: { paddingVertical: 2 },
   switch: { flexDirection: 'row', alignItems: 'center', minHeight: 58 },
