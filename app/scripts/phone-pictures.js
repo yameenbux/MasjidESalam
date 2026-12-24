@@ -8,7 +8,9 @@ const AT = '2026-12-22T15:15', shots = JSON.parse(process.argv[2]), out = proces
     const cdp = await c.newCDPSession(p); await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 62, bottom: 34, left: 0, right: 0 } });
     await p.goto(`http://localhost:8102/?at=${AT}`); await p.getByText('Fajr ends').first().waitFor();
     for (const [role, name] of presses) { await p.getByRole(role, { name }).first().click(); await p.waitForTimeout(250); }
-    if (y) { await p.mouse.move(200, 500); await p.mouse.wheel(0, y); } await p.waitForTimeout(700);
+    if (y) { await p.mouse.move(200, 500); await p.mouse.wheel(0, y); } await p.waitForTimeout(1300);
+    // These pictures stand for the installed app, which never shows the notes about web browsers.
+    await p.evaluate(() => { for (const e of [...document.querySelectorAll('div')].filter(e => !e.children.length && /\bin a browser\b/i.test(e.textContent))) (e.parentElement.children.length === 1 ? e.parentElement : e).style.display = 'none'; });
     return (await p.screenshot()).toString('base64'); }));
   const W = '#fff', bar = `<div class=t>3:15</div><svg class=i width="78" height="14" viewBox="0 0 78 14" fill="${W}"><rect y="8" width="3.2" height="5" rx="1"/><rect x="5" y="5.500" width="3.2" height="7.500" rx="1"/><rect x="10" y="3" width="3.2" height="10" rx="1"/><rect x="15" width="3.2" height="13" rx="1"/><path d="M34 2.200c3 0 5.700 1.200 7.700 3.100l1.200-1.300A12.800 12.800 0 0 0 34 .400 12.800 12.800 0 0 0 25.100 4l1.200 1.300A11 11 0 0 1 34 2.200Zm0 4.100c1.900 0 3.600.700 4.900 1.900l1.200-1.300A8.900 8.900 0 0 0 34 4.500a8.900 8.900 0 0 0-6.100 2.400l1.200 1.300A7 7 0 0 1 34 6.300Zm0 4a3 3 0 0 0-2.200 1L34 13.500l2.200-2.200a3 3 0 0 0-2.200-1Z"/><rect x="50.500" y=".500" width="23" height="12" rx="3.800" fill="none" stroke="${W}" stroke-opacity=".45"/><rect x="52" y="2" width="20" height="9" rx="2.500"/><path d="M75 4.500v4c.800-.300 1.400-1.100 1.400-2s-.600-1.700-1.400-2Z" opacity=".5"/></svg>`;
   const p = await b.newPage({ viewport: { width: 34 + shots.length * 470, height: 954 }, deviceScaleFactor: 3 });

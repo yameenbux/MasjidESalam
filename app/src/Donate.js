@@ -103,7 +103,7 @@ function Lights({ level, building }) {
     Animated.timing(lit, { toValue: level, duration: still.current ? 0 : level === 1 ? 1100 : 650, easing: Easing.out(Easing.cubic), useNativeDriver: false }).start();
   }, [level]);
   // Smaller on a shorter screen, so the button to give is in view without scrolling.
-  const k = Math.max(0.3, Math.min(1, 1 - (830 - height + top + bottom) / H)), box = `${-PAD} ${-PAD} ${W + 2 * PAD} ${H + PAD}`, size = { width: (W + 2 * PAD) * k, height: (H + PAD) * k };
+  const k = Math.max(0.3, Math.min(1, 1 - (830 - height + 1.3 * (top + bottom)) / H)), box = `${-PAD} ${-PAD} ${W + 2 * PAD} ${H + PAD}`, size = { width: (W + 2 * PAD) * k, height: (H + PAD) * k };
   const shade = lit.interpolate({ inputRange: [0, 1], outputRange: [0.82, 0] });
   return (
     <View style={size} accessible accessibilityRole="image" accessibilityLabel={building ? 'The New Masjid-e-Salaam at night. It gets brighter as you give more.' : 'The masjid’s logo. It gets brighter as you give more.'}>

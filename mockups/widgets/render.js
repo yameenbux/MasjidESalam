@@ -4,7 +4,7 @@
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const APP = path.join(__dirname, '../../app'), read = f => fs.readFileSync(f, 'utf8'), b64 = f => fs.readFileSync(f).toString('base64');
 const icons = eval('({' + read(APP + '/src/ui.js').match(/const G = \{([\s\S]*?)\n\};/)[1] + '})');
-const ARCH = eval(read(APP + '/src/Home.js').match(/const ARCH = (\[\[.*\]\]);/)[1]);
+const ARCH = eval(read(APP + '/src/arch.js').match(/const ARCH = (\[\[.*\]\]);/)[1]);
 const mark = { light: read(__dirname + '/masjid-mark-only-colour.svg'), dark: read(__dirname + '/masjid-mark-only-reversed.svg') };
 // The brand's heavier mark, for 32 to 60 pixels high.
 const tiny = { light: read(__dirname + '/masjid-mark-small-colour.svg'), dark: read(__dirname + '/masjid-mark-small-reversed.svg') };
