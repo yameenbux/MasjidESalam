@@ -100,6 +100,20 @@ const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/
       await p.evaluate(s => localStorage.setItem('size', JSON.stringify(s)), size); await p.reload(); await p.getByText('Fajr ends').first().waitFor();
       const [a, z] = await p.getByRole('button', { name: /Open prayer times/ }).first().evaluate(e => [...e.querySelectorAll('[dir]')].slice(-2).map(x => { const r = x.getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; }));
       assert(z[0] - a[1] >= 12 || z[2] >= a[3] - 2, `dates too close on ${d} at ${w}, ${size}: ${JSON.stringify([a, z])}`); }))),
+    // The bank account belongs to the new building, so it must never show for another fund. Each Copy gives only that line.
+    phone('bank', 402, 874, AND, '2026-12-22T15:15').then(async p => {
+      await p.context().grantPermissions(['clipboard-read', 'clipboard-write']); await p.tap1('tab', 'Donate');
+      for (const [what, text] of [['account name', 'Masjid-e-Salaam and Madrasah Trust'], ['sort code', '089299'], ['account number', '67301085']]) {
+        await p.tap1('button', `Copy ${what}`); await p.sees('Copied'); assert.equal(await p.evaluate(() => navigator.clipboard.readText()), text); }
+      await p.sees('08-92-99'); await p.sees('67301085'); await p.sees(/real account/); await p.waitForTimeout(400); await p.pic('light');
+      for (const f of ['General', 'Sadaqah', 'Lillah']) { await p.tap1('button', f); await p.waitForTimeout(150); assert.equal(await p.getByText(/67301085|08-92-99|Bank transfer/).count(), 0, `the new masjid's bank account shows for ${f}`); }
+      await p.tap1('button', 'New Masjid'); await p.sees('67301085');
+      await p.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error('blocked')); }); await p.tap1('button', 'Copy sort code'); await p.sees('Copied');
+    }),
+    phone('bankbig', 360, 740, AND, '2026-12-22T15:15', 'dark').then(async p => {
+      await p.evaluate(() => localStorage.setItem('size', '"Extra large"')); await p.reload(); await p.getByText('Fajr ends').first().waitFor();
+      await p.tap1('tab', 'Donate'); await p.getByText(/real account/).scrollIntoViewIfNeeded(); await p.waitForTimeout(500); await p.pic('dark');
+    }),
     // On a computer the app is a column narrower than the window. The menu is one full-width button to a line there too.
     phone('computer', 1280, 800, IOS, '2026-12-22T15:15', 'dark').then(async p => { await p.pic('home'); for (const t of ['Prayer times', 'Events', 'Donate', 'More']) { await p.tap1('tab', t); await p.waitForTimeout(500); await p.pic(t.split(' ')[0].toLowerCase()); }
       const [a, b2] = await Promise.all(['Full timetable', 'Listen live'].map(n => p.getByRole('button', { name: n, exact: true }).last().boundingBox())); assert(a.x === b2.x && a.width === b2.width && a.width > 400 && b2.y >= a.y + a.height, `computer: the menu is not one button to a line ${JSON.stringify([a, b2])}`); }),

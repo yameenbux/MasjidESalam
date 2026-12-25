@@ -63,4 +63,6 @@ export function events(now) {
 
 // The trust's name and number on the Charity Commission register.
 export const TRUST = 'Masjid-e-Salaam and Madrasah Trust';
+// From the masjid's own banner, sent by the committee for the new building only. Never show it for another fund.
+export const BANK = [['Account name', TRUST], ['Sort code', '08-92-99'], ['Account number', '67301085']];
 export const CHARITY = [`${TRUST}, Bolton`, 'Registered charity 1081944'];

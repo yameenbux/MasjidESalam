@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { ClipPath, Defs, Image as SvgImage, Path, RadialGradient, Rect, Stop, SvgXml } from 'react-native-svg';
 import { Scroll, useKept, useStep } from './place';
 import { arch, length, line } from './arch';
+import { Bank } from './Bank';
 import { Banner, Foot } from './Banner';
 import { FUNDS, GIFTS, HADITH, OFTEN, PHONE, call, money } from './content';
 import { GiftAid, extra } from './GiftAid';
@@ -70,6 +71,7 @@ export default function Donate({ start, open, news }) {
           <Key disabled={!good} onPress={give} style={[s.pay, !good && s.wait]}><T s="bold" maxFontSizeMultiplier={1.2} numberOfLines={1} style={{ fontSize: Math.min(17, (Math.min(width, 480) - 56) / (button.length * 0.53)), color: good ? C.onAccent : C.soft }}>{button}</T></Key>
           <Key disabled={!good} onPress={give} style={[s.card, !good && { opacity: 0.45 }]}><T s="bold" style={{ fontSize: 16 }}>Pay by card</T></Key>
           <Tap label={`Giving Zakat? Call the masjid first, ${PHONE}`} {...web(call(PHONE))} style={s.zakat}><T style={[s.small, { marginTop: 0, marginBottom: 0 }]}>Giving Zakat? Call the masjid first: <T s="bold" style={{ fontSize: 14 }}>{PHONE}</T></T></Tap>
+          {fund === FUNDS[0] && <Bank />}
           <Foot>In the finished app, donations go straight to the masjid’s own account.</Foot>
         </View>}
 

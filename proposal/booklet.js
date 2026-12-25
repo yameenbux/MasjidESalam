@@ -1,7 +1,7 @@
 // Makes the picture booklet from mockups/app-screens. Run: NODE_PATH=$(npm root -g) node booklet.js
 const { chromium } = require('playwright'), fs = require('fs'), os = require('os'), path = require('path'), { execFileSync } = require('child_process');
 const HERE = __dirname, PICS = path.join(HERE, '../mockups/app-screens'), OUT = HERE + '/Masjid-e-Salaam App Booklet.pdf', tmp = fs.mkdtempSync(os.tmpdir() + '/booklet-');
-const NAMES = ['Home', 'Home, further down', 'Prayer times', 'Full month timetable', 'Events', 'Donate', 'Donate, monthly', 'Thank you', 'Gift Aid', 'The New Masjid-e-Salaam', 'Listen live', 'Announcements', 'Prayer reminders', 'More', 'More, further down', 'More, the end', 'About us', 'Contact us', 'Imams’ advice', 'Education', 'Notification settings', 'System preferences', 'Privacy notice'];
+const NAMES = ['Home', 'Home, further down', 'Prayer times', 'Full month timetable', 'Events', 'Donate', 'Donate, bank transfer', 'Donate, monthly', 'Thank you', 'Gift Aid', 'The New Masjid-e-Salaam', 'Listen live', 'Announcements', 'Prayer reminders', 'More', 'More, further down', 'More, the end', 'About us', 'Contact us', 'Imams’ advice', 'Education', 'Notification settings', 'System preferences', 'Privacy notice'];
 const files = fs.readdirSync(PICS).filter(f => f.endsWith('.png')).sort(), data = (f, type) => `data:${type};base64,${fs.readFileSync(f).toString('base64')}`;
 if (files.length !== NAMES.length) throw Error(`${files.length} pictures but ${NAMES.length} names`);
 const font = (n, f) => `@font-face{font-family:${n};src:url(${data(path.join(HERE, '../app/assets', f), 'font/ttf')})}`;
